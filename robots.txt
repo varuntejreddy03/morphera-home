@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://morphera-home.vercel.app/sitemap.xml
