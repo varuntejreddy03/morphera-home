@@ -542,3 +542,138 @@ section{padding:clamp(68px,9.5vh,112px) 0}
   .hero-ctas .btn{padding-left:18px;gap:12px}
   .hero-ctas .arrow-link{padding-left:16px;padding-right:16px}
 }
+
+/* ===== v6 — Our Place / Caraway style rebuild (2026-12-22, Varun approved) =====
+   Reference fonts: Our Place = Cheltenham light serif + Plaid sans, cream
+   #fcfaf6, terracotta CTA; Caraway = Suisse Works serif + Moderat, pill CTAs.
+   Free close match: Newsreader light (300/400, italic accents) display +
+   Public Sans body. Calm editorial hierarchy, food photography leads,
+   generous whitespace, one terracotta accent, no heavy dark blocks. */
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-300-italic.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --bone:#fcfaf6; --paper:#ffffff; --cream:#f4eee3; --panel:#f6f0e4;
+  --ink:#35312e; --ink70:rgba(53,49,46,.74); --ink55:rgba(53,49,46,.6);
+  --line:rgba(53,49,46,.14); --line-l:rgba(252,250,246,.24);
+  --clay:#af5a3c; --brass:#a87c3f;
+  --display:"Newsreader",Georgia,serif; --serif:"Newsreader",Georgia,serif;
+  --sans:"Public Sans",system-ui,-apple-system,sans-serif;
+}
+body{background:var(--bone);color:var(--ink);font-size:16.5px;line-height:1.7}
+::selection{background:var(--clay);color:#fff}
+.display{font-family:var(--display);font-weight:340;line-height:1.06;letter-spacing:-.01em}
+.display .accent,.accent{font-family:var(--serif);font-style:italic;font-weight:340;color:var(--clay)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.26em;color:var(--ink55)}
+.kicker::before{background:var(--clay)}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.7;color:var(--ink70)}
+.brand-name{font-family:var(--display);font-weight:450;font-size:27px;letter-spacing:0}
+.brand-name .accent{color:var(--clay);margin-left:.18em}
+.nav{background:rgba(252,250,246,.92);border-bottom:1px solid var(--line)}
+.nav-links a{font-weight:500}
+.nav-links a::after{background:var(--clay)}
+
+/* terracotta pill CTAs (Our Place SHOP NOW / Caraway pill) */
+.btn{background:var(--clay);border-color:var(--clay);color:#fff;min-height:54px;
+  font-weight:600;letter-spacing:.02em;box-shadow:0 16px 32px -16px rgba(175,90,60,.55)}
+.btn::before{background:#8f4630}
+.btn .arr{background:rgba(255,255,255,.22);color:#fff}
+.btn:hover{border-color:#8f4630;color:#fff}
+.btn:hover .arr{background:#fff;color:var(--clay)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(53,49,46,.35);box-shadow:none}
+.btn-ghost::before{background:var(--ink)}
+.btn-ghost .arr{background:var(--ink);color:var(--bone)}
+.btn-ghost:hover{color:var(--bone);border-color:var(--ink)}
+.btn-ghost:hover .arr{background:var(--clay);color:#fff}
+.arrow-link{background:transparent;border-color:rgba(53,49,46,.3);font-weight:600}
+.arrow-link .arr{background:var(--clay);color:#fff}
+.arrow-link:hover{background:var(--ink);border-color:var(--ink)}
+.nav-cta{background:var(--clay);border-color:var(--clay);color:#fff;font-weight:600;box-shadow:0 14px 28px -16px rgba(175,90,60,.6)}
+.nav-cta:hover{background:#8f4630;border-color:#8f4630;color:#fff}
+.btn:focus-visible,.arrow-link:focus-visible,.nav-cta:focus-visible{outline-color:var(--clay)}
+
+/* hero: light serif statement, food photo leads, calm */
+.hero{padding-top:clamp(48px,7vh,88px);padding-bottom:clamp(64px,9vh,104px);gap:clamp(40px,5vw,88px)}
+.hero-word{display:none}
+.hero h1{font-size:clamp(56px,6.4vw,96px);font-weight:320;line-height:1.04;margin:26px 0 28px}
+.hero-arch{border-radius:28px;background:var(--panel);border:1px solid var(--line);box-shadow:0 40px 80px -48px rgba(53,49,46,.35)}
+.badge-rot{background:var(--clay);color:#fff;box-shadow:0 20px 40px -18px rgba(175,90,60,.65)}
+.badge-rot svg text{fill:#fff}
+.badge-rot .badge-core{color:#fff;font-family:var(--serif)}
+.hero-cap{background:rgba(255,255,255,.94)}
+.hero-meta{border-top:1px solid var(--line)}
+.hero-meta b{font-family:var(--display);font-weight:450;font-size:28px}
+.hero-meta span{letter-spacing:.06em}
+
+/* quiet marquee instead of tilted black band */
+.marquee{background:transparent;color:var(--ink);transform:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.marquee span{font-family:var(--display);font-weight:360;font-size:clamp(22px,2.6vw,32px)}
+.marquee i{color:var(--clay);font-family:var(--serif)}
+
+section{padding:clamp(80px,11vh,128px) 0}
+.sec-head h2,.dark h2{font-size:clamp(44px,5.2vw,76px);font-weight:340;line-height:1.08}
+.panel h3{font-size:clamp(38px,3.9vw,56px);font-weight:380}
+.panel-idx{color:var(--clay)}
+.panel-img{background:var(--panel);border-radius:28px}
+.spec-row dd{font-weight:600}
+
+/* soft deep-brown section instead of black block */
+.dark{background:#3d3833;color:#f7f2e9;border-radius:clamp(24px,3vw,40px)}
+.dark .kicker{color:rgba(247,242,233,.6)}
+.dark .lede{color:rgba(247,242,233,.78)}
+.dark-fig{background:var(--panel)}
+.num{color:#d9a184}
+.num-row h3{font-family:var(--display);font-weight:420;font-size:34px}
+.num-row p{color:rgba(247,242,233,.78)}
+.chip b{color:#d9a184}
+.step-num{font-family:var(--serif);font-weight:340;-webkit-text-stroke:1.2px var(--clay)}
+.step h3,.value h3,.buy-box h3,.form-box h3,.other-shape h3,.compare th{font-family:var(--display);font-weight:450}
+.faq summary{font-family:var(--display);font-weight:420}
+.faq .pm{border-color:rgba(53,49,46,.4)}
+.faq details[open] .pm{background:var(--clay);border-color:var(--clay)}
+
+/* terracotta CTA band, white pill */
+.cta-band{background:var(--clay);color:#fff;border-radius:clamp(24px,3vw,40px)}
+.cta-band h2{font-weight:340;font-size:clamp(46px,5.8vw,84px)}
+.cta-band .accent{color:#ffe9dd}
+.cta-band .kicker{color:rgba(255,255,255,.75)}
+.cta-band .kicker::before{background:#fff}
+.cta-band .btn{background:#fff;color:var(--ink);border-color:#fff}
+.cta-band .btn::before{background:var(--ink)}
+.cta-band .btn .arr{background:var(--clay);color:#fff}
+.cta-band .btn:hover{color:#fff;border-color:var(--ink)}
+.cta-band .btn:hover .arr{background:#fff;color:var(--ink)}
+.cta-contact a{border-bottom-color:rgba(255,255,255,.55)}
+
+/* calm footer, no giant shout */
+footer{background:#35312e;color:#f7f2e9}
+.foot-word{font-family:var(--display);font-weight:380;font-size:clamp(52px,9vw,128px)}
+.foot-word .accent{color:#d9a184}
+.foot-grid h4{color:rgba(247,242,233,.55)}
+.foot-grid p,.foot-grid li{color:rgba(247,242,233,.8)}
+.foot-grid a:hover{color:#d9a184}
+.foot-bar{color:rgba(247,242,233,.62)}
+.foot-bar b{color:#fff}
+.mobile-menu{background:var(--bone)}
+.mobile-menu a{font-family:var(--display);font-weight:400}
+.page-head h1{font-weight:330;font-size:clamp(52px,6.4vw,96px)}
+.detail h1{font-weight:350;font-size:clamp(48px,5.4vw,80px)}
+.detail-fig,.detail-thumbs img,.two-col figure img,.page-fig img{background:var(--panel)}
+.buy-box,.form-box,.table-wrap{background:#fff}
+.fit-callout{border-left-color:var(--clay)}
+.field input,.field select,.field textarea{background:#fffdf9}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(175,90,60,.16)}
+.sticky-bar .call{background:#fff;color:var(--ink)}
+.sticky-bar .wa{background:var(--clay);color:#fff}
+@media(max-width:760px){
+  .hero{padding-top:34px}
+  .hero h1{font-size:clamp(50px,14.5vw,64px)}
+  .sec-head h2,.dark h2{font-size:clamp(38px,10.5vw,48px)}
+  section{padding:64px 0}
+}
+@media(max-width:760px){
+  .hero-meta b{font-size:19px;white-space:nowrap}
+  .hero-meta span{font-size:10px;letter-spacing:.04em}
+}
