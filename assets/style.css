@@ -874,3 +874,39 @@ img{height:auto}
   .btn::after{display:none}
   .hero-chip,.info-card,.panel-img{transition:none}
 }
+
+/* ===== v8 — premium logo lockup (2026-12-22, Varun: logo text more premium) =====
+   MH mark in a fine ring + hairline divider + refined two-line wordmark:
+   Newsreader Morphera / italic clay home / letterspaced descriptor. */
+.brand{gap:14px}
+.brand img{width:38px;height:38px;padding:5px;box-sizing:content-box;
+  border:1px solid rgba(53,49,46,.28);border-radius:50%;background:#fff;
+  box-shadow:0 10px 24px -18px rgba(53,49,46,.55);transition:transform .5s var(--ease),width .5s var(--ease),height .5s var(--ease)}
+.brand:hover img{transform:rotate(-6deg) scale(1.04)}
+.brand-text{display:flex;flex-direction:column;gap:3px;padding-left:14px;border-left:1px solid rgba(53,49,46,.22);line-height:1}
+.brand-name{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:.015em;line-height:1;color:var(--ink);white-space:nowrap}
+.brand-name .accent{font-style:italic;font-weight:300;color:var(--clay);margin-left:.22em;letter-spacing:0}
+.brand-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--clay);margin-left:5px;vertical-align:baseline}
+.brand-sub{font-family:var(--sans);font-size:8.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--ink55);white-space:nowrap}
+.nav.scrolled .brand img{width:28px;height:28px;padding:5px}
+.nav.scrolled .brand-name{font-size:23px}
+.nav.scrolled .brand-sub{font-size:7.5px}
+/* footer lockup */
+.foot-lockup{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.foot-lockup img{width:40px;height:40px;padding:8px;box-sizing:content-box;border:1px solid rgba(247,242,233,.4);
+  border-radius:50%;background:rgba(247,242,233,.06);filter:invert(1)}
+.foot-lockup .brand-sub{color:rgba(247,242,233,.62);font-size:9.5px}
+.foot-word{font-weight:400;letter-spacing:.005em;line-height:1}
+.foot-word .accent{font-style:italic;font-weight:300;margin-left:.14em}
+.foot-word .brand-dot{width:.07em;height:.07em;margin-left:.06em;background:#d9a184}
+@media(max-width:760px){
+  .brand{gap:10px}
+  .brand img{width:34px;height:34px;padding:4px}
+  .brand-text{padding-left:11px;gap:2px}
+  .brand-name{font-size:23px}
+  .brand-sub{font-size:7px;letter-spacing:.26em}
+  .nav.scrolled .brand img{width:26px;height:26px;padding:5px}
+  .nav.scrolled .brand-name{font-size:21px}
+  .foot-lockup img{width:34px;height:34px;padding:7px}
+  .foot-lockup .brand-sub{font-size:8px;letter-spacing:.24em}
+}

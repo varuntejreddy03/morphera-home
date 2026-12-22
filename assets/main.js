@@ -245,18 +245,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
   });
 
-  // Hero spec numbers count up
-  document.querySelectorAll('.hero-meta b').forEach(function (b) {
-    var match = b.textContent.match(/(\d+)/);
-    if (!match) return;
-    var target = parseInt(match[1], 10), prefix = b.textContent.slice(0, match.index),
-        suffix = b.textContent.slice(match.index + match[1].length), obj = { v: 0 };
-    gsap.to(obj, {
-      v: target, duration: 1.4, delay: 0.9, ease: 'power2.out',
-      onUpdate: function () { b.textContent = prefix + Math.round(obj.v) + suffix; },
-      onComplete: function () { b.closest('span').classList.add('in'); }
-    });
-  });
+  // Hero spec numbers: static (count-up showed wrong values like Ø218 mid-animation)
+  document.querySelectorAll('.hero-meta span').forEach(function (sp) { sp.classList.add('in'); });
 
   // Hero chips + gentle mouse parallax (desktop only)
   gsap.from('.hero-chip', { y: 18, autoAlpha: 0, scale: 0.9, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.14, delay: 1.15 });
