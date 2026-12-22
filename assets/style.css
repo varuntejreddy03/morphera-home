@@ -442,3 +442,103 @@ body{letter-spacing:0}
 .brand-name{letter-spacing:-.01em}
 .mobile-menu a.btn{padding:8px 8px 8px 28px;font-family:var(--sans);font-weight:700;letter-spacing:.005em;justify-content:space-between}
 body{word-spacing:.015em}.display{word-spacing:.035em}
+
+/* ===== v5 — design audit fix (2026-12-22): typography + image placement =====
+   Audit findings: Clash+Instrument Serif x-height mismatch, word-spacing hack
+   broke spaces after commas, arch crop cut the liner, white-bg product renders
+   were cover-cropped like lifestyle photos, hero image below fold on mobile,
+   badge overlapped spec row, hero image reused in round panel.
+   Fix: Fraunces 500/600 (proper weight, Our Place/Balmuda serif statement) +
+   Public Sans body; product renders treated Fellow/Caraway style — whole
+   object, contain + multiply on warm panel, never cropped. */
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-600-italic.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-800.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{
+  --display:"Fraunces",Georgia,serif;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Public Sans",system-ui,-apple-system,sans-serif;
+  --clay:#a03d1a; --ink70:rgba(22,19,14,.76); --ink55:rgba(22,19,14,.62);
+  --panel:#f7f1e3;
+}
+body{font-family:var(--sans);font-size:17px;font-weight:400;line-height:1.65;letter-spacing:0;word-spacing:0}
+.display{font-family:var(--display);font-weight:560;line-height:1.04;letter-spacing:-.012em;word-spacing:0}
+.display .accent,.accent{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1em;letter-spacing:-.01em;color:var(--clay)}
+.brand-name{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.01em}
+.brand-name .accent{margin-left:.16em;color:var(--brass)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.22em}
+.lede{font-size:clamp(17.5px,1.45vw,19.5px);line-height:1.62;font-weight:400;letter-spacing:0;max-width:50ch}
+.btn,.arrow-link,.nav-cta,.sticky-bar a{font-family:var(--sans)}
+.hero{grid-template-columns:.94fr 1.06fr;gap:clamp(36px,4.5vw,72px);padding-top:clamp(40px,6vh,72px)}
+.hero h1{font-size:clamp(58px,6.6vw,104px);line-height:1.02;letter-spacing:-.014em;margin:24px 0 26px}
+.sec-head h2,.dark h2{font-size:clamp(42px,5vw,72px);line-height:1.05}
+.cta-band h2{font-size:clamp(46px,5.8vw,84px)}
+.page-head h1{font-size:clamp(50px,6.2vw,92px)}
+.detail h1{font-size:clamp(46px,5vw,76px)}
+.panel h3{font-size:clamp(38px,3.8vw,54px)}
+.num-row h3,.step h3,.value h3,.buy-box h3,.form-box h3,.other-shape h3,.faq summary,.compare th,.mobile-menu a{font-family:var(--display);font-weight:560;letter-spacing:-.01em}
+.hero-word,.foot-word{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.hero-word{opacity:.55}
+.hero-meta b{font-family:var(--display);font-weight:600;font-size:27px;letter-spacing:-.01em}
+.marquee span{font-family:var(--display);font-weight:500;letter-spacing:-.01em}
+.marquee i{font-family:var(--serif)}
+section{padding:clamp(68px,9.5vh,112px) 0}
+.sec-head{margin-bottom:clamp(40px,5.5vh,60px)}
+
+/* image placement: whole product, warm panel, multiply — no cover crop */
+.hero-arch{aspect-ratio:16/11.5;border-radius:36px;background:var(--panel);box-shadow:0 36px 72px -36px rgba(22,19,14,.35)}
+.hero-arch img{object-fit:contain;object-position:center;padding:clamp(10px,1.6vw,24px);mix-blend-mode:multiply}
+.badge-rot{left:22px;bottom:22px;width:112px;height:112px}
+.hero-cap{right:22px;bottom:22px}
+.panel-img{aspect-ratio:16/10.5;background:var(--panel);border:1px solid var(--line)}
+.panel-img img{object-fit:contain;padding:clamp(14px,2vw,30px);mix-blend-mode:multiply}
+.panel:hover .panel-img img{transform:scale(1.03)}
+.dark-fig{aspect-ratio:16/10.5;background:var(--panel);padding:clamp(14px,2vw,28px)}
+.dark-fig img{object-fit:contain;mix-blend-mode:multiply}
+.detail-fig{aspect-ratio:4/3.1;background:var(--panel);border:1px solid var(--line)}
+.detail-fig img{object-fit:contain;padding:clamp(14px,2vw,28px);mix-blend-mode:multiply}
+.detail-thumbs img{aspect-ratio:4/2.9;object-fit:contain;padding:14px;background:var(--panel);border:1px solid var(--line);mix-blend-mode:normal}
+.strip-fig img{max-height:340px}
+.two-col figure img,.page-fig img{border-radius:28px;background:var(--panel);border:1px solid var(--line);object-fit:contain;padding:20px;mix-blend-mode:multiply;width:100%}
+
+@media(max-width:1020px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .hero-arch{aspect-ratio:16/11}
+  .badge-rot{left:18px;right:auto;top:auto;bottom:18px;width:96px;height:96px}
+}
+@media(max-width:760px){
+  body{font-size:16.5px}
+  .hero{padding-top:30px;gap:34px}
+  .hero h1{font-size:clamp(50px,14.5vw,64px);margin:18px 0 18px}
+  .hero .lede{font-size:16.5px;line-height:1.58}
+  .hero-ctas{margin-top:26px;flex-wrap:nowrap;gap:10px}
+  .hero-ctas .btn{flex:1;width:auto;padding-left:20px}
+  .hero-ctas .arrow-link{width:auto;padding-left:18px}
+  .hero-ctas .arrow-link .arr{display:none}
+  .hero-meta{margin-top:30px}
+  .hero-meta b{font-size:20px}
+  .hero-arch{border-radius:28px}
+  .badge-rot{width:84px;height:84px;left:14px;bottom:14px}
+  .badge-rot .badge-core{font-size:16px}
+  .hero-cap{right:14px;bottom:14px}
+  .sec-head h2,.dark h2{font-size:clamp(38px,10.5vw,48px)}
+  .panel-img{aspect-ratio:16/11}
+}
+.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 34px}
+.hero-meta span{padding:16px 0 0;margin:0;white-space:nowrap}
+.hero-arch{aspect-ratio:16/10.4}
+.hero-arch img{padding:12px}
+.badge-rot{width:100px;height:100px}
+@media(max-width:760px){
+  .hero-meta{grid-template-columns:repeat(3,1fr);gap:10px}
+  .hero-meta span{white-space:normal}
+  .hero-ctas .btn,.hero-ctas .arrow-link{white-space:nowrap;font-size:14px}
+  .hero-ctas .btn{padding-left:18px;gap:12px}
+  .hero-ctas .arrow-link{padding-left:16px;padding-right:16px}
+}
