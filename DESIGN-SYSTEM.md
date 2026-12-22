@@ -30,3 +30,29 @@ Fixes: **Fraunces 500/600 + italic** display (proper weight, Our Place/Balmuda s
 
 ## v6 — Our Place / Caraway style rebuild (2026-12-22, Varun approved after font research)
 Reference fonts checked: Our Place uses Cheltenham light serif + Plaid sans on cream `#fcfaf6` with terracotta CTA; Caraway uses Suisse Works serif + Moderat with pill CTAs. Both are paid/custom, so v6 uses the free close match: **Newsreader light 300/400 (+ italic accents)** display, self-hosted subset woff2, + **Public Sans** body/UI. Cream canvas `#fcfaf6`, ink `#35312e`, single terracotta `#af5a3c` for pill CTAs/badge/accents, food photography leads, generous whitespace, calm editorial hierarchy. Removed: giant outline MORPHERA word, tilted black marquee (now quiet hairline serif marquee), pure-black sections (soft deep brown `#3d3833`), Fraunces. Content unchanged: real facts only, no prices/stats/heat rating, StaffArc credit, +91 90598 78774.
+
+## v7 — premium polish pass (2026-12-22, Varun feedback)
+Varun asked: better buttons, layout fixes, all motion + text animation, hero
+improvement, scrolling theme, navbar fix, more info. Kept v6 Our Place
+direction (Newsreader light + Public Sans, cream, terracotta).
+- **Buttons:** sheen sweep on hover, deeper lift/press, arrow-chip shadow,
+  nav CTA fill-from-bottom, sticky bar blur + safe-area.
+- **Navbar fix:** compacts 72→60px with shadow on scroll (56px mobile),
+  burger morphs to X, mobile menu capped to viewport with body scroll-lock,
+  scroll progress bar, back-to-top (desktop).
+- **Hero:** warm clay-soft disc + dot texture behind, floating spec chips
+  (Side handles / 60 mm deep) with mouse parallax + gentle frame tilt
+  (fine-pointer only), inner hairline frame, spec numbers count up with
+  terracotta rule draw, animated scroll cue to #shapes.
+- **Motion/text:** word-by-word heading reveals (sec-head/page-head/CTA,
+  accent underline draw), kicker rule grows, steps light up in viewport,
+  info-card/checklist/fact-strip group stagger, dark/CTA band settle,
+  smooth FAQ height animation, gentler image parallax (contain-safe scale),
+  spec-row/num-row hover shifts. Reduced-motion stays fully static.
+- **More real info (no invented prices/stats/heat):** home "At a glance"
+  cards + fit checklist + 3 new FAQs; products compare table + choosing
+  checklist; how-to-use care cards + FAQs; round/square fit-cook-care cards;
+  about fact strip; contact "include these three things" card.
+- **Layout fixes:** other-shape/buy-box/form-box card shadows + wrap,
+  full-width form button, contact rows stack on mobile, footer word clip,
+  detail thumbs zoom, scroll-padding for sticky nav anchors.
