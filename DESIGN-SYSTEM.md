@@ -66,3 +66,6 @@ home, click product for gallery with thumbnails/arrows; (5) only 3 colours besid
 letters (#8a6508 / #c99700), cream/milk-white background (#fffaf0/#fffdf7), black letters only on
 golden background (#e9c766 buttons/pills). Reference specs now published: round Ø220mm 5L+, square
 22x23cm 5.5L+, 60mm deep, heat resistant up to 220°C. Stack: Vite + React + TypeScript + Tailwind.
+
+## v10 — proper website rebuild (2026-12-26 night, Varun: "I want proper Website not current one")
+Research: Our Place hero-product identity + job list; Caraway product-as-sculpture, set comparison; Amazon PDP white-bg gallery, dimension callouts, feature icons, specs table, FAQ. Hero rebuilt as client reference poster: LAUNCHING NOW pill, PREMIUM PLATINUM-CURE, gold SILICONE, black AIR FRYER LINER, both liners with dimension labels + gold shape pills, 6 feature icons. Home adds choose-your-shape cards, food lifestyle split, comparison table, how-to-use, FAQ accordion, final CTA. 3 colours only: gold letters, cream/milk background, black on gold (poster headline black as in reference). No call option; WhatsApp after payment / Amazon.

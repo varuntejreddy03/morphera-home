@@ -9,7 +9,7 @@ const amazonWa = wa('Hi Morphera Home, please share your Amazon buying link for 
 type Product = { slug: string; name: string; size: string; fit: string; base?: string; img: string; gallery: string[]; blurb: string }
 const products: Product[] = [
   { slug: 'round-liner', name: 'Round Liner', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', img: '/img/round-single.webp', gallery: ['/img/round-single.webp', '/img/round-side.webp', '/img/round-pair.webp', '/img/round-details.webp', '/img/hero-round-food.webp'], blurb: 'Matte-black round liner with side handles and a raised base, 60 mm deep.' },
-  { slug: 'square-liner', name: 'Square Liner', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', base: '19 × 19 cm base', img: '/img/square-size-clean.webp', gallery: ['/img/square-size-clean.webp', '/img/square-pair.webp', '/img/square-food-clean.webp', '/img/square-size.webp'], blurb: 'Matte-black square liner with side handles and a raised base, 60 mm deep.' },
+  { slug: 'square-liner', name: 'Square Liner', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', base: '19 × 19 cm base', img: '/img/square-size-clean.webp', gallery: ['/img/square-size-clean.webp', '/img/square-single.webp', '/img/square-pair.webp', '/img/square-food-clean.webp', '/img/square-size.webp'], blurb: 'Matte-black square liner with side handles and a raised base, 60 mm deep.' },
 ]
 const features = [
   { icon: ShieldCheck, label: '100% food-grade silicone' },
@@ -32,7 +32,7 @@ function Logo() {
 const nav = [['Home', '/'], ['Products', '/products'], ['How to use', '/how-to-use'], ['About', '/about'], ['Contact', '/contact']]
 function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
-  return <header className="sticky top-0 z-50 border-b border-gold/30 bg-cream/95 backdrop-blur">
+  return <><div className="bg-goldbg px-4 py-2 text-center text-[13px] font-bold uppercase tracking-[0.18em] text-black">Launching now · Order on WhatsApp after payment · Also on Amazon</div><header className="sticky top-0 z-50 border-b border-gold/30 bg-cream/95 backdrop-blur">
     <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
       <Logo />
       <nav className="hidden items-center gap-7 lg:flex">{nav.map(([l, h]) => <a key={h} href={h} className={`text-sm font-semibold uppercase tracking-[0.14em] text-gold hover:underline underline-offset-8 ${path === h ? 'underline' : ''}`}>{l}</a>)}</nav>
@@ -43,12 +43,12 @@ function Header({ path }: { path: string }) {
     </div>
     {open && <nav className="border-t border-gold/25 bg-cream px-5 py-4 lg:hidden">{nav.map(([l, h]) => <a key={h} href={h} className="block py-3 font-serif text-2xl text-gold">{l}</a>)}
       <a href={orderWa('silicone air fryer liner')} className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-goldbg font-bold text-black"><MessageCircle size={18} /> Order on WhatsApp</a></nav>}
-  </header>
+  </header></>
 }
 function OrderButtons({ product }: { product: string }) {
   return <div className="flex flex-wrap gap-3">
-    <a href={orderWa(product)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 whitespace-nowrap rounded-full bg-goldbg px-5 sm:px-6 font-bold text-black shadow hover:-translate-y-0.5 transition"><MessageCircle size={18} /> Order on WhatsApp <span className="font-medium">(after payment)</span></a>
-    <a href={amazonWa} target="_blank" rel="noreferrer" className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-gold px-5 sm:px-6 font-bold text-gold hover:bg-goldbg hover:text-black transition"><ShoppingCart size={18} /> Order on Amazon</a>
+    <a href={orderWa(product)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 whitespace-nowrap rounded-full bg-goldbg px-5 sm:px-6 font-bold text-black shadow hover:-translate-y-0.5 transition"><MessageCircle size={18} /> WhatsApp order</a>
+    <a href={amazonWa} target="_blank" rel="noreferrer" className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-gold px-5 sm:px-6 font-bold text-gold hover:bg-goldbg hover:text-black transition"><ShoppingCart size={18} /> Amazon order</a>
   </div>
 }
 function ProductCard({ p }: { p: Product }) {
@@ -66,36 +66,118 @@ function ProductCard({ p }: { p: Product }) {
   </article>
 }
 function Home() {
+  const faqs = [
+    ['Which shape should I buy?', 'Match your basket shape. Round basket: Round Liner Ø 220 mm, fits 5L+ air fryers. Square basket: Square Liner 22 × 23 cm, fits 5.5L+ air fryers. Both are 60 mm deep.'],
+    ['What should I measure before ordering?', 'Measure the inside width and depth of your air fryer basket. The liner should sit flat with a little space around it for hot air. Do not order by litre size alone.'],
+    ['Is it safe at high temperature?', 'The liner is premium platinum-cure, 100% food-grade silicone, BPA free and heat resistant up to 220°C.'],
+    ['How do I clean it?', 'Lift the liner out by the side handles, wash it or put it in the dishwasher, dry it fully, then fold it down for drawer storage.'],
+    ['How do I order?', 'Order on WhatsApp after payment, or buy on Amazon. There is no call option — send your air fryer model and basket size on WhatsApp and we will confirm round or square.'],
+  ]
   return <>
-    <section className="mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 lg:pt-16">
-      <div className="reveal text-center">
-        <p className="mx-auto w-fit rounded-full border border-gold/50 px-5 py-1.5 text-xs font-bold uppercase tracking-[0.3em] text-gold">Launching now</p>
-        <p className="mt-6 text-sm font-bold uppercase tracking-[0.34em] text-gold">Premium platinum-cure</p>
-        <h1 className="mt-2 font-serif text-[15vw] leading-[0.95] font-bold tracking-tight text-goldbright sm:text-8xl lg:text-9xl">SILICONE</h1>
-        <p className="font-serif text-[9vw] leading-none font-bold tracking-wide text-gold sm:text-6xl">AIR FRYER LINER</p>
-        <p className="mt-5 font-serif text-xl italic text-gold sm:text-2xl">Cook cleaner. Lift the batch out. Simplify your cleanup.</p>
-        <div className="mt-7 flex justify-center"><OrderButtons product="silicone air fryer liner" /></div>
-        <p className="mt-4 text-sm font-medium text-gold">No calls needed — order on WhatsApp after payment, or buy on Amazon.</p>
+    {/* HERO — reference poster */}
+    <section className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 lg:pt-12">
+      <div className="text-center">
+        <p className="mx-auto w-fit rounded-full border border-gold/60 px-5 py-1.5 text-xs font-bold uppercase tracking-[0.32em] text-gold">· Launching now ·</p>
+        <p className="mt-5 text-sm font-bold uppercase tracking-[0.38em] text-black sm:text-base">Premium platinum-cure</p>
+        <h1 className="mt-1 font-serif text-[16.5vw] leading-[0.92] font-bold tracking-tight text-goldbright sm:text-8xl lg:text-[9rem]">SILICONE</h1>
+        <p className="font-serif text-[9.5vw] leading-none font-bold tracking-[0.04em] text-black sm:text-6xl lg:text-7xl">AIR FRYER LINER</p>
+        <div className="mx-auto mt-4 flex max-w-xl items-center gap-3"><span className="h-px flex-1 bg-gold/60" /><Leaf className="text-gold" size={18} /><span className="h-px flex-1 bg-gold/60" /></div>
+        <p className="mt-3 font-serif text-xl italic text-gold sm:text-2xl">Elevate your cooking. Simplify your cleanup.</p>
       </div>
-      <div className="mt-12 grid gap-6 md:grid-cols-2">{products.map(p => <ProductCard key={p.slug} p={p} />)}</div>
-      <p className="mt-4 text-center text-sm text-gold">Tap a product photo to see more photos.</p>
+
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {products.map(p => <a key={p.slug} href={`/products/${p.slug}`} className="group overflow-hidden rounded-[28px] border border-gold/35 bg-white shadow-[0_18px_50px_rgba(138,101,8,0.12)]">
+          <div className="relative px-5 pt-5">
+            <p className="flex items-center gap-2 text-sm font-bold text-black"><span className="h-px flex-1 border-t border-dashed border-gold/70" />{p.slug === 'round-liner' ? 'Ø 220 mm' : '22 × 23 cm'}<span className="h-px flex-1 border-t border-dashed border-gold/70" /></p>
+            <img src={p.slug === 'round-liner' ? '/img/round-hero.webp' : '/img/square-size-clean.webp'} alt={`${p.name} silicone air fryer liner`} className="mx-auto aspect-[16/10] w-full object-contain transition duration-500 group-hover:scale-[1.04]" />
+            <span className="absolute bottom-3 left-5 rounded-full bg-goldbg px-3 py-1 text-xs font-bold text-black">60 mm deep</span>
+          </div>
+          <div className="pb-6 text-center">
+            <span className="inline-block rounded-full bg-goldbg px-6 py-2 font-serif text-xl font-bold text-black">{p.name}</span>
+            <p className="mt-2 font-serif text-lg text-black">{p.fit}</p>
+            <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-gold">Tap to see all photos →</p>
+          </div>
+        </a>)}
+      </div>
+
+      <div className="mt-7 flex justify-center"><OrderButtons product="silicone air fryer liner" /></div>
+      <p className="mt-3 text-center text-sm font-medium text-gold">WhatsApp order after payment · Amazon order · No call option</p>
     </section>
-    <section className="border-y border-gold/30 bg-milk"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:grid-cols-6">
-      {features.map(f => <div key={f.label} className="text-center"><f.icon className="mx-auto text-gold" size={38} strokeWidth={1.4} /><p className="mt-3 font-semibold leading-snug text-gold">{f.label}</p></div>)}
+
+    {/* FEATURES — poster icon strip */}
+    <section className="border-y border-gold/30 bg-milk"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:grid-cols-6">
+      {features.map(f => <div key={f.label} className="text-center lg:border-l lg:border-gold/25 lg:first:border-0"><f.icon className="mx-auto text-gold" size={38} strokeWidth={1.4} /><p className="mx-auto mt-3 max-w-[150px] font-semibold leading-snug text-gold">{f.label}</p></div>)}
     </div></section>
-    <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <div className="rounded-[28px] bg-goldbg px-6 py-8 text-center text-black shadow">
-        <p className="font-serif text-2xl font-bold">Important note</p>
-        <p className="mx-auto mt-2 max-w-2xl text-lg">Before purchasing, please check the dimensions of your air fryer basket to ensure a proper fit. Round: Ø 220 mm · Square: 22 × 23 cm · Both 60 mm deep.</p>
-        <a href="/how-to-use" className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-black px-6 py-3 font-bold text-black"><Ruler size={18} /> Size guide</a>
+
+    {/* CHOOSE SHAPE */}
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <p className="text-center text-xs font-bold uppercase tracking-[0.32em] text-gold">Choose your shape</p>
+      <h2 className="mt-3 text-center font-serif text-4xl text-gold sm:text-5xl">Round basket or square basket?</h2>
+      <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-gold">Your basket shape decides. Check the size, tap the product for every photo, then order.</p>
+      <div className="mt-10 grid gap-6 md:grid-cols-2">{products.map(p => <ProductCard key={p.slug} p={p} />)}</div>
+    </section>
+
+    {/* LIFESTYLE */}
+    <section className="border-y border-gold/30 bg-milk"><div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
+        <img src="/img/hero-round-food.webp" alt="Chicken wings cooking in round liner" className="aspect-[4/3] w-full rounded-[24px] object-cover" loading="lazy" />
+        <img src="/img/square-food-clean.webp" alt="Chicken cooking in square liner" className="mt-8 aspect-[4/3] w-full rounded-[24px] object-cover" loading="lazy" />
       </div>
-      <div className="mt-14 grid gap-10 md:grid-cols-3">
-        {[['Cook in it', 'Marinades, crumbs and drips collect in the liner instead of baking onto the basket.'], ['Lift it out', 'Side handles lift the whole batch out in one move. Keep hands protected — liner and food will be hot.'], ['Wash & fold', 'Dishwasher safe and easy to clean. Dry fully, then fold it down for drawer storage.']].map(([t, d], i) =>
-          <div key={t}><p className="font-serif text-5xl text-goldbright">0{i + 1}</p><h2 className="mt-2 font-serif text-3xl text-gold">{t}</h2><p className="mt-2 text-lg leading-relaxed text-gold">{d}</p></div>)}
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">Why a liner</p>
+        <h2 className="mt-3 font-serif text-4xl leading-tight text-gold sm:text-5xl">The mess stays in the liner.<br /><span className="italic">Not on your basket.</span></h2>
+        <ul className="mt-6 space-y-4">
+          {[['Cook in it', 'Marinades, crumbs and drips collect in the liner instead of baking onto the basket.'], ['Lift it out', 'Side handles lift the whole batch out in one move. Keep hands protected — liner and food will be hot.'], ['Wash & fold', 'Dishwasher safe, easy to clean, folds down for drawer storage.']].map(([t, d]) =>
+            <li key={t} className="flex gap-3"><span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-goldbg text-black"><Check size={16} /></span><p className="text-lg text-gold"><strong>{t}.</strong> {d}</p></li>)}
+        </ul>
+        <div className="mt-8"><OrderButtons product="silicone air fryer liner" /></div>
+      </div>
+    </div></section>
+
+    {/* COMPARISON */}
+    <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+      <h2 className="text-center font-serif text-4xl text-gold sm:text-5xl">Round vs square, side by side</h2>
+      <div className="mt-8 overflow-x-auto rounded-[28px] border border-gold/35 bg-milk p-5 sm:p-8">
+        <table className="w-full min-w-[540px] text-left text-gold">
+          <thead><tr><th className="py-3 pr-4" /><th className="py-3 pr-4"><span className="rounded-full bg-goldbg px-4 py-1.5 font-serif text-lg font-bold text-black">Round Liner</span></th><th className="py-3"><span className="rounded-full bg-goldbg px-4 py-1.5 font-serif text-lg font-bold text-black">Square Liner</span></th></tr></thead>
+          <tbody>{[['Size', 'Ø 220 mm', '22 × 23 cm top'], ['Base', '—', '19 × 19 cm'], ['Depth', '60 mm', '60 mm'], ['Fits', '5L+ air fryers', '5.5L+ air fryers'], ['Material', 'Premium platinum-cure silicone', 'Premium platinum-cure silicone'], ['Heat resistance', 'Up to 220°C', 'Up to 220°C'], ['Care', 'Dishwasher safe · BPA free', 'Dishwasher safe · BPA free']].map(r =>
+            <tr key={r[0]} className="border-t border-gold/25"><th className="py-3.5 pr-4 font-semibold uppercase tracking-wider">{r[0]}</th><td className="py-3.5 pr-4 text-lg">{r[1]}</td><td className="py-3.5 text-lg">{r[2]}</td></tr>)}
+          </tbody></table>
+      </div>
+      <div className="mt-6 rounded-[28px] bg-goldbg px-6 py-7 text-center text-black shadow">
+        <p className="font-serif text-2xl font-bold">⚠ Important note</p>
+        <p className="mx-auto mt-2 max-w-2xl text-lg">Before purchasing, please check the dimensions of your air fryer basket to ensure a proper fit.</p>
+        <a href="/how-to-use" className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-black px-6 py-3 font-bold text-black"><Ruler size={18} /> Open size guide</a>
+      </div>
+    </section>
+
+    {/* HOW TO USE */}
+    <section className="border-y border-gold/30 bg-milk"><div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <h2 className="text-center font-serif text-4xl text-gold sm:text-5xl">Measure. Place. Cook. Wash.</h2>
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {[['Measure inside', 'Width and depth inside the basket — not the outside, not litre size alone.'], ['Place it flat', 'Set the liner flat with a little space around it so hot air can move.'], ['Cook, then lift', 'Lift the batch out by the side handles. Protect your hands — it will be hot.'], ['Wash and fold', 'Dishwasher or hand wash, dry fully, fold down for storage.']].map(([t, d], i) =>
+          <div key={t} className="rounded-[24px] border border-gold/35 bg-cream p-6"><p className="font-serif text-5xl text-goldbright">0{i + 1}</p><h3 className="mt-2 font-serif text-2xl text-gold">{t}</h3><p className="mt-2 text-lg text-gold">{d}</p></div>)}
+      </div>
+    </div></section>
+
+    {/* FAQ */}
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+      <h2 className="text-center font-serif text-4xl text-gold sm:text-5xl">Questions, answered</h2>
+      <div className="mt-8 divide-y divide-gold/25 border-y border-gold/25">
+        {faqs.map(([q, a]) => <details key={q} className="group py-5"><summary className="cursor-pointer list-none font-serif text-2xl text-gold">{q}<span className="float-right text-goldbright group-open:rotate-45 transition">+</span></summary><p className="mt-2 text-lg leading-relaxed text-gold">{a}</p></details>)}
+      </div>
+      <div className="mt-12 rounded-[28px] bg-goldbg px-6 py-10 text-center text-black shadow">
+        <p className="font-serif text-3xl font-bold sm:text-4xl">Ready to cook cleaner?</p>
+        <p className="mx-auto mt-2 max-w-xl text-lg">Send your air fryer model and basket size on WhatsApp, complete payment, and confirm your order in chat — or buy on Amazon.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={orderWa('silicone air fryer liner')} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-black px-6 font-bold text-black"><MessageCircle size={18} /> WhatsApp order</a>
+          <a href={amazonWa} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-black px-6 font-bold text-black"><ShoppingCart size={18} /> Amazon order</a>
+        </div>
       </div>
     </section>
   </>
 }
+
 function Gallery({ p }: { p: Product }) {
   const [i, setI] = useState(0)
   return <div>
