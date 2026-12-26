@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import QRCode from 'qrcode'
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Flame, Leaf, Menu, MessageCircle, Recycle, Ruler, ShieldCheck, ShoppingCart, UtensilsCrossed, WashingMachine, X } from 'lucide-react'
 import { CONFIG, upiReady } from './config'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const wa = (m: string) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m)}`
 type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; gallery: string[]; desc: string }
@@ -11,16 +13,45 @@ const products: P[] = [
 ]
 const priceText = (p: P) => p.price ? `₹${p.price}` : 'Price confirmed on WhatsApp'
 
-function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
+function useInView<T extends HTMLElement>(threshold = .12) {
+  const ref = useRef<T>(null)
   useEffect(() => {
     const el = ref.current; if (!el) return
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect() } }), { threshold: .08, rootMargin: '0px 0px 120px 0px' })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('in'); return }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect() } }), { threshold, rootMargin: '0px 0px 8% 0px' })
     io.observe(el)
-    const t = setTimeout(() => el.classList.add('in'), 2500)
+    const t = setTimeout(() => el.classList.add('in'), 3000)
     return () => { io.disconnect(); clearTimeout(t) }
-  }, [])
-  return <div ref={ref} className={`reveal ${className}`}>{children}</div>
+  }, [threshold])
+  return ref
+}
+function Reveal({ children, className = '', variant = 'up', delay = 0 }: { children: ReactNode; className?: string; variant?: 'up'|'left'|'right'|'scale'|'clip'; delay?: number }) {
+  const ref = useInView<HTMLDivElement>()
+  return <div ref={ref} style={{ '--d': `${delay}ms` } as React.CSSProperties} className={`reveal reveal-${variant} ${className}`}>{children}</div>
+}
+/* Letter-by-letter heading. Original text stays the accessible name;
+   letters are decorative spans. Visible by default if JS/observer fails. */
+function Letters({ text, delay = 0 }: { text: string; delay?: number }) {
+  const ref = useInView<HTMLSpanElement>(.35)
+  let n = 0
+  return <span ref={ref} className="letters" role="text" aria-label={text}>
+    {text.split(' ').map((word, wi) => <span key={wi} className="letter-word" aria-hidden="true">
+      {[...word].map((ch, ci) => <span key={ci} className="letter" style={{ '--i': n++, '--d': `${delay}ms` } as React.CSSProperties}>{ch}</span>)}
+      {wi < text.split(' ').length - 1 ? '\u00A0' : ''}
+    </span>)}
+  </span>
+}
+function Words({ text, delay = 0 }: { text: string; delay?: number }) {
+  const ref = useInView<HTMLSpanElement>(.3)
+  return <span ref={ref} className="words" role="text" aria-label={text}>
+    {text.split(' ').map((word, i) => <span key={i} className="word" aria-hidden="true" style={{ '--i': i, '--d': `${delay}ms` } as React.CSSProperties}>{word}{i < text.split(' ').length - 1 ? '\u00A0' : ''}</span>)}
+  </span>
+}
+function Marquee() {
+  const row = 'Cook crisp \u00B7 Lift clean \u00B7 220\u00B0C \u00B7 BPA free \u00B7 Dishwasher safe \u00B7 '
+  return <div className="marquee" aria-hidden="true"><div className="marquee-track">
+    <span>{row.repeat(3)}</span><span>{row.repeat(3)}</span>
+  </div></div>
 }
 
 function Logo({ footer = false }: { footer?: boolean }) {
@@ -33,10 +64,11 @@ const nav = [['Round', '/products/round-liner'], ['Square', '/products/square-li
 function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
   return <>
-    <header className="sticky top-0 z-50 border-b hairline bg-cream/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-50 border-b hairline bg-cream/95 backdrop-blur">
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="mx-auto flex h-16 max-w-7xl sm:h-20 items-center justify-between px-4 sm:px-10">
         <Logo />
-        <nav className="hidden items-center gap-10 lg:flex">{nav.map(([l, h]) => <a key={h} href={h} className={`text-[12px] font-semibold uppercase tracking-[.18em] text-gold hover:text-goldbright ${path === h ? 'underline underline-offset-8 decoration-goldbright' : ''}`}>{l}</a>)}</nav>
+        <nav className="hidden items-center gap-10 lg:flex">{nav.map(([l, h]) => <a key={h} href={h} className={`nav-link text-[12px] font-semibold uppercase tracking-[.18em] text-gold hover:text-goldbright ${path === h ? 'underline underline-offset-8 decoration-goldbright' : ''}`}>{l}</a>)}</nav>
         <div className="flex items-center gap-2">
           <a href="/checkout" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 text-sm sm:!inline-flex"><ShoppingCart size={16} /> Buy now</a>
           <button onClick={() => setOpen(!open)} aria-label="Menu" className="grid h-11 w-11 place-items-center rounded-full border hairline text-gold lg:hidden">{open ? <X /> : <Menu />}</button>
@@ -61,10 +93,10 @@ function BuyButtons({ p, compact = false }: { p: P; compact?: boolean }) {
 function ProductPanel({ p }: { p: P; flip?: boolean }) {
   return <Reveal className="h-full"><article className="flex h-full flex-col bg-milk p-6 sm:p-9">
     <a href={`/products/${p.slug}`} className="img-zoom block overflow-hidden rounded-[12px] bg-white">
-      <img src={p.img} alt={`${p.name} silicone air fryer liner`} className="aspect-[4/3] w-full object-contain p-5 sm:p-8" loading="lazy" />
+      <img src={p.img} alt={`${p.name} silicone air fryer liner`} className="parallax-soft aspect-[4/3] w-full object-contain p-5 sm:p-8" loading="lazy" />
     </a>
     <p className="eyebrow mt-8 text-goldbright">{p.shape}</p>
-    <h3 className="mt-3 font-serif text-[34px] leading-tight tracking-[.03em] text-gold">{p.name}</h3>
+    <h3 className="mt-3 font-serif text-[34px] leading-tight tracking-[.03em] text-gold"><Letters text={p.name} /></h3>
     <p className="mt-2 text-[15px] leading-relaxed text-gold">{p.size} · 60 mm deep · {p.fit.toLowerCase()} · heat resistant up to 220°C.</p>
     <p className="mt-3 text-[15px] leading-relaxed text-gold">{p.desc}</p>
     <div className="mt-6 grid grid-cols-3 gap-2" aria-label={`${p.name} more photos`}>
@@ -95,7 +127,7 @@ function SizeFinder() {
     <div className="mt-6 grid grid-cols-2 gap-3" role="tablist" aria-label="Basket shape">
       {(['round', 'square'] as const).map(s => <button key={s} role="tab" aria-selected={shape === s} onClick={() => setShape(s)} className={`min-h-11 rounded-[4px] px-3 text-sm border-[1.5px] px-4 font-bold capitalize transition ${shape === s ? 'border-goldbg bg-goldbg text-black' : 'hairline text-gold hover:border-goldbright'}`}>{s} basket</button>)}
     </div>
-    <div className="mt-7 flex items-center gap-5">
+    <div key={shape} className="swap-in mt-7 flex items-center gap-5">
       <img src={p.img} alt={p.name} className="h-24 w-28 shrink-0 rounded-[12px] bg-white object-contain p-2" />
       <div>
         <p className="font-serif text-3xl text-gold">{p.name} · {p.size}</p>
@@ -119,13 +151,13 @@ function ImageGallery({ compact = false }: { compact?: boolean }) {
   return <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-24">
     <Reveal><div className="flex flex-wrap items-end justify-between gap-5">
       <div><p className="eyebrow text-goldbright">See it up close</p>
-        <h2 className="mt-4 font-serif text-[38px] leading-tight text-gold sm:text-5xl">In the basket, on the table</h2></div>
+        <h2 className="mt-4 font-serif text-[38px] leading-tight text-gold sm:text-5xl"><Letters text="In the basket, on the table" /></h2></div>
       <a href="/products" className="btn btn-line">View products <ArrowRight size={15} /></a>
     </div></Reveal>
     <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(([src, title, caption], i) => <Reveal key={src} className={i === 0 && !compact ? 'sm:col-span-2 lg:col-span-1' : ''}>
+      {items.map(([src, title, caption], i) => <Reveal key={src} variant="clip" delay={i * 90} className={i === 0 && !compact ? 'sm:col-span-2 lg:col-span-1' : ''}>
         <figure className="img-zoom group overflow-hidden rounded-[12px] border hairline bg-white">
-          <img src={src} alt={title} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <img src={src} alt={title} className="parallax-img aspect-[4/3] w-full object-cover" loading="lazy" />
           <figcaption className="bg-milk px-5 py-4">
             <strong className="font-serif text-[21px] font-normal text-gold">{title}</strong>
             <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span>
@@ -137,12 +169,12 @@ function ImageGallery({ compact = false }: { compact?: boolean }) {
 
 function Chapter({id,eyebrow,title,copy,img,alt,children,flip=false}:{id:string;eyebrow:string;title:string;copy:string;img:string;alt:string;children?:ReactNode;flip?:boolean}){
  return <section id={id} className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-32">
-  <Reveal><div className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-20 ${flip?'lg:[&>*:first-child]:order-2':''}`}>
+  <Reveal variant={flip ? 'right' : 'left'}><div className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-20 ${flip?'lg:[&>*:first-child]:order-2':''}`}>
    <div><p className="eyebrow text-goldbright">{eyebrow}</p>
-    <h2 className="mt-5 font-serif text-[44px] leading-[1.05] text-gold sm:text-6xl lg:text-[72px]">{title}</h2>
-    <p className="mt-6 max-w-[48ch] text-xl leading-relaxed text-gold">{copy}</p>{children}</div>
+    <h2 className="mt-5 font-serif text-[44px] leading-[1.05] text-gold sm:text-6xl lg:text-[72px]"><Letters text={title} /></h2>
+    <p className="mt-6 max-w-[48ch] text-xl leading-relaxed text-gold"><Words text={copy} delay={250} /></p>{children}</div>
    <figure className="img-zoom overflow-hidden rounded-[24px] bg-white">
-    <img src={img} alt={alt} className="aspect-[4/3] w-full object-cover" loading="lazy"/></figure>
+    <img src={img} alt={alt} className="parallax-img aspect-[4/3] w-full scale-[1.08] object-cover" loading="lazy"/></figure>
   </div></Reveal></section>
 }
 function Home(){
@@ -150,21 +182,22 @@ function Home(){
   <section id="overview" className="scroll-mt-32 px-5 pt-16 text-center sm:px-10 lg:pt-24">
    <div className="hero-in mx-auto max-w-5xl">
     <p className="eyebrow text-goldbright">Morphera Silicone Liner</p>
-    <h1 className="mt-5 font-serif text-[52px] leading-[1.02] text-gold sm:text-7xl lg:text-[96px]">Cook crisp.<br/>Lift clean.</h1>
-    <p className="mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold">Premium platinum-cure silicone for your air fryer. Round or square. One liner between dinner and the scrubbing.</p>
+    <h1 className="mt-5 font-serif text-[52px] leading-[1.02] text-gold sm:text-7xl lg:text-[96px]"><Letters text="Cook crisp." /><br/><Letters text="Lift clean." delay={350} /></h1>
+    <p className="mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold"><Words text="Premium platinum-cure silicone for your air fryer. Round or square. One liner between dinner and the scrubbing." delay={650} /></p>
     <div className="mt-8 flex flex-wrap justify-center gap-3">
      <a href="#buy" className="btn btn-gold">Buy now <ArrowRight size={15}/></a>
      <a href="#sizes" className="btn btn-line">Find your size</a>
     </div>
    </div>
    <figure className="hero-in-2 mx-auto mt-14 max-w-6xl overflow-hidden rounded-[24px] bg-white">
-    <img src="/img/v11/pair-white.webp" alt="Morphera round and square silicone air fryer liners" className="aspect-[16/10] w-full object-contain p-4 sm:aspect-[16/8] sm:p-8"/>
+    <img src="/img/v11/pair-white.webp" alt="Morphera round and square silicone air fryer liners" className="hero-product aspect-[16/10] w-full object-contain p-4 sm:aspect-[16/8] sm:p-8"/>
    </figure>
    <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-3 divide-x divide-[rgba(184,134,11,.32)] border-y hairline py-6">
     {[['Ø 220 mm','Round · 5L+'],['22 × 23 cm','Square · 5.5L+'],['220°C','Heat resistant']].map(([a,b],i)=>
-     <div key={a} className="px-2"><dt className="font-serif text-[19px] whitespace-nowrap text-gold sm:text-[30px]">{a}</dt><dd className="mt-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-[.12em] text-goldbright sm:text-[11px]">{b}</dd></div>)}
+     <div key={a} className="spec-in px-2" style={{ '--i': i } as React.CSSProperties}><dt className="font-serif text-[19px] whitespace-nowrap text-gold sm:text-[30px]">{a}</dt><dd className="mt-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-[.12em] text-goldbright sm:text-[11px]">{b}</dd></div>)}
    </dl>
   </section>
+  <Marquee />
 
   <Chapter id="design" eyebrow="Design" title="Shaped for the basket." copy="A 60 mm wall. Side handles. A raised ribbed base that lifts food above the drips. Nothing decorative. Everything earns its place."
    img="/img/round-details.webp" alt="Close-up of Morphera liner handles and depth">
@@ -174,8 +207,8 @@ function Home(){
   </Chapter>
 
   <section className="px-5 sm:px-10"><figure className="img-zoom relative mx-auto max-w-7xl overflow-hidden rounded-[24px]">
-   <img src="/img/board/round-food-crop.webp" alt="Food cooking in Morphera round liner" className="aspect-[4/3] w-full object-cover sm:aspect-[16/7]" loading="lazy"/>
-   <figcaption className="absolute bottom-5 left-5 rounded-[12px] bg-goldbg px-5 py-3 font-serif text-[22px] text-black sm:bottom-8 sm:left-8">Dinner in. Drips contained.</figcaption>
+   <img src="/img/board/round-food-crop.webp" alt="Food cooking in Morphera round liner" className="parallax-img aspect-[4/3] w-full scale-[1.08] object-cover sm:aspect-[16/7]" loading="lazy"/>
+   <figcaption className="float-caption absolute bottom-5 left-5 rounded-[12px] bg-goldbg px-5 py-3 font-serif text-[22px] text-black sm:bottom-8 sm:left-8">Dinner in. Drips contained.</figcaption>
   </figure></section>
 
   <Chapter id="cook" flip eyebrow="Cook" title="Heat, handled." copy="100% food-grade, BPA-free platinum-cure silicone, heat resistant up to 220°C. Cook the way you already cook. The liner takes the mess."
@@ -196,18 +229,18 @@ function Home(){
 
   <section aria-label="Product gallery" className="py-10">
    <div className="mx-auto max-w-7xl px-5 sm:px-10"><p className="eyebrow text-goldbright">Gallery</p>
-    <h2 className="mt-4 font-serif text-[40px] text-gold sm:text-5xl">Every side. Up close.</h2></div>
+    <h2 className="mt-4 font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Every side. Up close." /></h2></div>
    <div className="mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:px-10">
-    {homeGallery.map(([src,title,caption])=><figure key={src} className="w-[82vw] max-w-[520px] shrink-0 snap-center overflow-hidden rounded-[20px] border hairline bg-white sm:w-[520px]">
+    {homeGallery.map(([src,title,caption],i)=><Reveal key={src} variant="clip" delay={i*70} className="shrink-0 snap-center"><figure className="w-[82vw] max-w-[520px] shrink-0 snap-center overflow-hidden rounded-[20px] border hairline bg-white sm:w-[520px]">
      <img src={src} alt={title} className="aspect-[4/3] w-full object-cover" loading="lazy"/>
      <figcaption className="bg-milk px-5 py-4"><strong className="font-serif text-[22px] font-normal text-gold">{title}</strong>
-      <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span></figcaption></figure>)}
+      <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span></figcaption></figure></Reveal>)}
    </div>
   </section>
 
   <section id="sizes" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-28">
    <Reveal><div className="text-center"><p className="eyebrow text-goldbright">Sizes</p>
-    <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl">Two shapes.<br/>Your basket decides.</h2></div></Reveal>
+    <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl"><Letters text="Two shapes." /><br/><Letters text="Your basket decides." delay={300} /></h2></div></Reveal>
    <div className="mt-14 grid gap-px border hairline bg-[rgba(184,134,11,.32)] md:grid-cols-2">
     <ProductPanel p={products[0]}/><ProductPanel p={products[1]}/>
    </div>
@@ -217,7 +250,7 @@ function Home(){
   <section id="specs" className="border-y hairline bg-milk">
    <div className="mx-auto max-w-6xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-28">
     <Reveal><p className="eyebrow text-center text-goldbright">Tech specs</p>
-     <h2 className="mt-4 text-center font-serif text-[44px] text-gold sm:text-6xl">Compare the two.</h2></Reveal>
+     <h2 className="mt-4 text-center font-serif text-[44px] text-gold sm:text-6xl"><Letters text="Compare the two." /></h2></Reveal>
     <div className="mt-14 overflow-x-auto"><table className="w-full min-w-[560px] text-left text-[17px] text-gold">
      <thead><tr className="border-b hairline"><th className="py-4 pr-4 font-semibold text-goldbright"></th>
       <th className="py-4 pr-4 font-serif text-[26px] font-normal">Round Liner</th>
@@ -232,10 +265,10 @@ function Home(){
 
   <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
    <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera</p>
-    <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl">Six reasons it stays in the basket</h2></Reveal>
+    <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Six reasons it stays in the basket" /></h2></Reveal>
    <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-    {features.map(([Icon,t,d])=><Reveal key={t}><div className="border-t hairline pt-6">
-     <Icon size={24} className="text-goldbright" strokeWidth={1.5}/>
+    {features.map(([Icon,t,d],i)=><Reveal key={t} delay={i*80}><div className="border-t hairline pt-6">
+     <Icon size={24} className="icon-pop text-goldbright" strokeWidth={1.5}/>
      <h3 className="mt-4 font-serif text-[24px] text-gold">{t}</h3><p className="mt-1.5 leading-relaxed text-gold">{d}</p>
     </div></Reveal>)}
    </div>
@@ -244,7 +277,7 @@ function Home(){
   <section id="buy" className="mx-auto max-w-5xl scroll-mt-32 px-5 pb-24 text-center sm:px-10">
    <Reveal>
     <img src="/img/v11/pair-white.webp" alt="Morphera round and square liners" className="mx-auto aspect-[16/8] w-full max-w-3xl rounded-[24px] bg-white object-contain p-6" loading="lazy"/>
-    <h2 className="mt-12 font-serif text-[48px] leading-tight text-gold sm:text-7xl">Yours, in three steps.</h2>
+    <h2 className="mt-12 font-serif text-[48px] leading-tight text-gold sm:text-7xl"><Letters text="Yours, in three steps." /></h2>
     <p className="mx-auto mt-5 max-w-[52ch] text-xl leading-relaxed text-gold">Enter delivery details. Pay by UPI QR and enter the UTR number. Submit — your order reaches Morphera on WhatsApp for confirmation. Also available on Amazon.</p>
     <div className="mt-9 flex flex-wrap justify-center gap-3">
      <a href="/checkout" className="btn btn-gold">Buy now <ArrowRight size={15}/></a>
@@ -267,7 +300,7 @@ function Gallery({ p }: { p: P }) {
   const [i, setI] = useState(0)
   return <div>
     <div className="relative overflow-hidden rounded-[12px] border hairline bg-white">
-      <img src={p.gallery[i]} alt={`${p.name} photo ${i + 1} of ${p.gallery.length}`} className="aspect-[4/3] w-full object-contain p-6 sm:p-10" />
+      <img key={p.gallery[i]} src={p.gallery[i]} alt={`${p.name} photo ${i + 1} of ${p.gallery.length}`} className="gallery-swap aspect-[4/3] w-full object-contain p-6 sm:p-10" />
       <button aria-label="Previous photo" onClick={() => setI((i - 1 + p.gallery.length) % p.gallery.length)} className="absolute top-1/2 left-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-goldbg text-black transition hover:scale-105"><ChevronLeft /></button>
       <button aria-label="Next photo" onClick={() => setI((i + 1) % p.gallery.length)} className="absolute top-1/2 right-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-goldbg text-black transition hover:scale-105"><ChevronRight /></button>
       <span className="absolute right-4 bottom-4 rounded-full bg-goldbg px-3 py-1 text-[12px] font-bold text-black">{i + 1} / {p.gallery.length}</span>
@@ -289,7 +322,7 @@ function ProductPage({ p }: { p: P }) {
         <Gallery p={p} />
         <div className="lg:sticky lg:top-32">
           <p className="eyebrow text-goldbright">{p.shape} · {p.fit}</p>
-          <h1 className="mt-4 font-serif text-[52px] leading-[1.05] tracking-[.02em] text-gold sm:text-6xl">{p.name}</h1>
+          <h1 className="mt-4 font-serif text-[52px] leading-[1.05] tracking-[.02em] text-gold sm:text-6xl"><Letters text={p.name} /></h1>
           <p className="mt-4 font-serif text-[28px] text-goldbright">{p.size} · 60 mm deep</p>
           <p className="mt-6 max-w-lg text-xl leading-relaxed text-gold">{p.desc} 100% food-grade, BPA free and reusable — made to protect your air fryer basket.</p>
           <p className="mt-6 text-xl font-bold text-gold">{priceText(p)}</p>
@@ -310,11 +343,11 @@ function ProductPage({ p }: { p: P }) {
     </section>
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
       <p className="eyebrow text-goldbright">More views</p>
-      <h2 className="mt-3 font-serif text-[36px] text-gold">{p.name} from every side</h2>
+      <h2 className="mt-3 font-serif text-[36px] text-gold"><Letters text={`${p.name} from every side`} /></h2>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {p.gallery.slice(1).map((g, i) => <figure key={g} className="img-zoom overflow-hidden rounded-[12px] border hairline bg-white">
-          <img src={g} alt={`${p.name} detail view ${i + 2}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-        </figure>)}
+        {p.gallery.slice(1).map((g, i) => <Reveal key={g} variant="clip" delay={i*70}><figure className="img-zoom overflow-hidden rounded-[12px] border hairline bg-white">
+          <img src={g} alt={`${p.name} detail view ${i + 2}`} className="parallax-img aspect-[4/3] w-full object-cover" loading="lazy" />
+        </figure></Reveal>)}
       </div>
     </section>
     <section className="border-t hairline bg-milk">
@@ -358,14 +391,14 @@ function Checkout() {
   const label = 'block font-bold text-gold'
   return <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 lg:py-16">
     <p className="eyebrow text-goldbright">Morphera Home</p>
-    <h1 className="mt-4 font-serif text-[48px] leading-tight text-gold sm:text-6xl">Checkout</h1>
+    <h1 className="mt-4 font-serif text-[48px] leading-tight text-gold sm:text-6xl"><Letters text="Checkout" /></h1>
     <ol className="mt-9 grid grid-cols-3 gap-2 sm:gap-3">
       {['Your details', 'Pay by UPI QR', 'UTR & submit'].map((s, i) =>
         <li key={s} className={`rounded-[4px] px-2 py-3 text-center text-[13px] font-bold sm:text-sm ${step >= i + 1 ? 'bg-goldbg text-black' : 'border hairline text-gold'}`}>{i + 1}. {s}</li>)}
     </ol>
     {err && <p role="alert" className="mt-6 rounded-[4px] bg-goldbg px-4 py-3.5 font-bold text-black">{err}</p>}
     <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_340px]">
-      <div className="rounded-[12px] border hairline bg-milk p-6 sm:p-10">
+      <div key={step} className="swap-in rounded-[12px] border hairline bg-milk p-6 sm:p-10">
         {step === 1 && <>
           <h2 className="font-serif text-4xl text-gold">Delivery details</h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -437,7 +470,7 @@ function Checkout() {
 function Head({ t, s }: { t: string; s: string }) {
   return <div className="mx-auto max-w-3xl px-4 pt-16 text-center sm:px-10 lg:pt-24">
     <p className="eyebrow text-goldbright">Morphera Home</p>
-    <h1 className="mt-5 font-serif text-[44px] leading-[1.1] tracking-[.02em] text-gold sm:text-6xl">{t}</h1>
+    <h1 className="mt-5 font-serif text-[44px] leading-[1.1] tracking-[.02em] text-gold sm:text-6xl"><Letters text={t} /></h1>
     <p className="mt-4 text-xl leading-relaxed text-gold">{s}</p>
   </div>
 }
@@ -561,6 +594,28 @@ export default function App() {
   const path = location.pathname.replace(/\/$/, '') || '/'
   const product = products.find(p => path === `/products/${p.slug}`)
   useEffect(() => { document.title = product ? `${product.name} ${product.size} — Morphera Home` : 'Morphera Home — Silicone Air Fryer Liners' }, [product])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    gsap.registerPlugin(ScrollTrigger)
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.parallax-img').forEach(img => {
+        gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none',
+          scrollTrigger: { trigger: img.parentElement || img, start: 'top bottom', end: 'bottom top', scrub: true } })
+      })
+      gsap.utils.toArray<HTMLElement>('.parallax-soft').forEach(img => {
+        gsap.fromTo(img, { y: 10 }, { y: -10, ease: 'none',
+          scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } })
+      })
+      const bar = document.querySelector('.scroll-progress')
+      if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none',
+        scrollTrigger: { start: 0, end: 'max', scrub: .3 } })
+      const hero = document.querySelector('.hero-product')
+      if (hero) gsap.to(hero, { y: -18, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top 80%', end: 'bottom top', scrub: true } })
+    })
+    const t = setTimeout(() => ScrollTrigger.refresh(), 600)
+    return () => { clearTimeout(t); ctx.revert() }
+  }, [path])
   return <div className={`min-h-screen bg-cream sm:pb-0 ${path === '/checkout' ? '' : 'pb-[64px]'}`}>
     <Header path={path} />
     <main>

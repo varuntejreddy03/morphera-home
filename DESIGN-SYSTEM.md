@@ -103,3 +103,9 @@ gold letters, cream/milk, black only on gold. Marcellus+Manrope kept (logo match
 compact 44px buttons, many client images, checkout details->QR->UTR->WhatsApp unchanged.
 Home flow: chapter nav -> hero -> design close-up -> full-bleed cook -> heat -> clean ->
 horizontal gallery -> sizes + size finder -> tech specs compare -> features -> buy + FAQ.
+
+## v15 — text + scroll motion (2026-12-27, Varun: animations, text motion, scrolling letter view)
+- Letter-by-letter heading reveals (blur+rise+slight rotate, 38ms stagger) on hero, chapters, sizes/specs/why/buy, product + inner-page titles; word-by-word paragraph reveals.
+- Reveal variants up/left/right/scale/clip with stagger delays; gallery/feature cards clip-reveal staggered.
+- GSAP ScrollTrigger: image parallax scrub, hero product drift, gold scroll-progress bar. CSS marquee (pause on hover), button shine + arrow slide, nav underline, floating caption, gallery/size/checkout swap transitions.
+- Content never hidden: hidden states only under html.motion (set pre-render, skipped for prefers-reduced-motion); observer fallback timeout reveals everything; reduced motion fully static verified.
