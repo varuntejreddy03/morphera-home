@@ -146,13 +146,7 @@ function Chapter({id,eyebrow,title,copy,img,alt,children,flip=false}:{id:string;
   </div></Reveal></section>
 }
 function Home(){
- const chapters=[['Overview','#overview'],['Design','#design'],['Cook','#cook'],['Clean','#clean'],['Sizes','#sizes'],['Specs','#specs'],['Buy','#buy']]
  return <>
-  <nav aria-label="Product chapters" className="sticky top-16 z-40 border-b hairline bg-cream/95 backdrop-blur sm:top-20">
-   <div className="mx-auto flex max-w-7xl gap-7 overflow-x-auto px-5 py-3 sm:justify-center sm:px-10">
-    {chapters.map(([l,h])=><a key={h} href={h} className="shrink-0 text-[13px] font-semibold text-gold hover:underline hover:underline-offset-4">{l}</a>)}
-   </div></nav>
-
   <section id="overview" className="scroll-mt-32 px-5 pt-16 text-center sm:px-10 lg:pt-24">
    <div className="hero-in mx-auto max-w-5xl">
     <p className="eyebrow text-goldbright">Morphera Silicone Liner</p>
