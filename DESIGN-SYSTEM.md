@@ -74,3 +74,14 @@ Research: Our Place hero-product identity + job list; Caraway product-as-sculptu
 Zip re-extracted: 11 client images + MH logo PNG/SVG + chat. Latest reference (26 Dec) overrides older posters: heat 220°C (older 240°C posters not published), round Ø220 5L+, square 22x23 5.5L+, 60mm.
 Research: Our Place editorial cream + serif statement + food-first hero + product-family nav; Caraway cream canvas, product-as-sculpture on white, 4px buttons, 12-18px cards, modest type weights, hairlines; Amazon PDP white-bg gallery/thumbs/specs/size help beside buy box.
 System: Playfair Display (logo-match serif) + Jost; only 3 colours besides photos — antique gold letters #755207/#b8860b, cream/milk #fffaf0/#fffdf7, black only on gold #e9c766. Arch food hero with gold product tag, marquee, alternating editorial product panels (white-bg), interactive size finder, numbered how-it-works, gold order-process band (details -> UPI QR -> UTR -> WhatsApp), FAQ hairlines. Checkout logic/config unchanged (UPI ID, prices, Amazon URL still client-pending). No call option, StaffArc credit.
+
+## v12 — B direction built site-wide (2026-12-26 night, Varun picked B)
+Varun rejected v11 font/UX, picked B from A/B/C board: Caraway minimal product.
+System: Marcellus (display/logo, 400 only — no italic/bold) + Manrope Variable body/UI,
+self-hosted via Fontsource. Centred hero "The liner your air fryer was missing", product-as-
+sculpture stage (pair on white, rounded 18), hairline spec row, hairline-divided product
+grid (gap-px gold hairlines, milk cards, white photo wells rounded 12), square 4px buttons,
+nav Round/Square/Care/Company, wordmark MORPHERA only, no announcement bar/marquee/arch.
+Only 3 colours besides photos: gold letters #755207/#b8860b, cream/milk #fffaf0/#fffdf7,
+black only on gold #e9c766. Checkout unchanged: details -> UPI QR -> UTR -> WhatsApp
+919059878774. Design-options board removed. Client-pending: UPI ID, prices, Amazon URL.
