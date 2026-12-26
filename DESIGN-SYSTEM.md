@@ -93,3 +93,13 @@ client views only: 6-image captioned home gallery, 3-photo strips on product car
 food collage in How-it-works, 7-photo galleries + More Views grid on product pages,
 gallery on Products, step photos on Care, photo rows on Company/Contact. B system,
 3 colours and checkout flow unchanged.
+
+## v14 — Apple-style product explainer (2026-12-27, Varun)
+Research: Apple product pages — slim sticky nav + chapter nav, one idea per section,
+quiet hero (name, one line, Buy/Learn), full-bleed product image, feature close-ups,
+horizontal gallery, comparison/tech specs, buy finale. Prompt libraries checked first
+per skill (Superdesign, Claude Code library, cursorrules). Applied in Morphera 3 colours:
+gold letters, cream/milk, black only on gold. Marcellus+Manrope kept (logo match),
+compact 44px buttons, many client images, checkout details->QR->UTR->WhatsApp unchanged.
+Home flow: chapter nav -> hero -> design close-up -> full-bleed cook -> heat -> clean ->
+horizontal gallery -> sizes + size finder -> tech specs compare -> features -> buy + FAQ.
