@@ -12,7 +12,7 @@ html{scroll-behavior:smooth}
 body{background:#fffaf0;color:#755207;font-family:"Manrope Variable",Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:#e9c766;color:#000}
 .eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
-.btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;gap:.55rem;border-radius:4px;padding:.8rem 1.7rem;font-weight:600;letter-spacing:.04em;transition:transform .25s ease,background .25s ease,color .25s ease}
+.btn{display:inline-flex;white-space:nowrap;min-height:44px;align-items:center;justify-content:center;gap:.45rem;border-radius:4px;padding:.58rem 1.1rem;font-size:.92rem;line-height:1.2;font-weight:600;letter-spacing:.03em;transition:transform .25s ease,background .25s ease,color .25s ease}
 .btn:active{transform:scale(.98)}
 .btn-gold{background:#e9c766;color:#000}
 .btn-gold:hover{background:#dcb84f;transform:translateY(-2px)}
@@ -29,3 +29,5 @@ body{background:#fffaf0;color:#755207;font-family:"Manrope Variable",Manrope,sys
 details summary::-webkit-details-marker{display:none}
 input,select,textarea{font:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media(max-width:640px){.btn{padding:.55rem .85rem;font-size:.88rem}}

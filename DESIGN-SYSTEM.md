@@ -85,3 +85,11 @@ nav Round/Square/Care/Company, wordmark MORPHERA only, no announcement bar/marqu
 Only 3 colours besides photos: gold letters #755207/#b8860b, cream/milk #fffaf0/#fffdf7,
 black only on gold #e9c766. Checkout unchanged: details -> UPI QR -> UTR -> WhatsApp
 919059878774. Design-options board removed. Client-pending: UPI ID, prices, Amazon URL.
+
+## v13 — compact buttons + more imagery (2026-12-27, Varun: "Buttons so big and less images")
+Buttons site-wide normalised to 44px height (40px header), tighter padding/font/icons,
+sticky mobile Buy is a compact corner button not full-width. Imagery expanded with clean
+client views only: 6-image captioned home gallery, 3-photo strips on product cards,
+food collage in How-it-works, 7-photo galleries + More Views grid on product pages,
+gallery on Products, step photos on Care, photo rows on Company/Contact. B system,
+3 colours and checkout flow unchanged.

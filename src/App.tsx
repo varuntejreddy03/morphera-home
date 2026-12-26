@@ -6,8 +6,8 @@ import { CONFIG, upiReady } from './config'
 const wa = (m: string) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m)}`
 type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; gallery: string[]; desc: string }
 const products: P[] = [
-  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v11/round-single.webp', food: '/img/v11/round-food.webp', gallery: ['/img/v11/round-single.webp', '/img/v11/round-food.webp', '/img/v11/round-white.webp', '/img/v11/pair-white.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.' },
-  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/square-single.webp', food: '/img/v11/square-food.webp', gallery: ['/img/square-single.webp', '/img/v11/square-size.webp', '/img/v11/square-food.webp', '/img/v11/pair-white.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.' },
+  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v11/round-single.webp', food: '/img/board/round-food-crop.webp', gallery: ['/img/v11/round-single.webp', '/img/board/round-food-crop.webp', '/img/round-hero.webp', '/img/round-side.webp', '/img/round-details.webp', '/img/round-pair.webp', '/img/v11/pair-folded.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.' },
+  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/square-single.webp', food: '/img/board/square-food-crop.webp', gallery: ['/img/square-single.webp', '/img/board/square-food-crop.webp', '/img/square-size-clean.webp', '/img/square-pair.webp', '/img/square-food-clean.webp', '/img/v11/pair-folded.webp', '/img/v11/pair-white.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.' },
 ]
 const priceText = (p: P) => p.price ? `₹${p.price}` : 'Price confirmed on WhatsApp'
 
@@ -25,8 +25,8 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
 
 function Logo({ footer = false }: { footer?: boolean }) {
   return <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Morphera Home">
-    <img src="/img/logo-mark-gold.png" alt="" className={footer ? 'h-14 w-auto object-contain' : 'h-11 w-auto object-contain sm:h-12'} />
-    <span className={`font-serif tracking-[.14em] text-gold ${footer ? 'text-[30px]' : 'text-[22px] sm:text-[25px]'}`}>MORPHERA</span>
+    <img src="/img/logo-mark-gold.png" alt="" className={footer ? 'h-14 w-auto object-contain' : 'h-10 w-auto object-contain sm:h-12'} />
+    <span className={`font-serif tracking-[.14em] text-gold ${footer ? 'text-[30px]' : 'text-[20px] sm:text-[25px]'}`}>MORPHERA</span>
   </a>
 }
 const nav = [['Round', '/products/round-liner'], ['Square', '/products/square-liner'], ['Care', '/how-to-use'], ['Company', '/about']]
@@ -34,27 +34,27 @@ function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
   return <>
     <header className="sticky top-0 z-50 border-b hairline bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-10">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-10">
         <Logo />
         <nav className="hidden items-center gap-10 lg:flex">{nav.map(([l, h]) => <a key={h} href={h} className={`text-[12px] font-semibold uppercase tracking-[.18em] text-gold hover:text-goldbright ${path === h ? 'underline underline-offset-8 decoration-goldbright' : ''}`}>{l}</a>)}</nav>
         <div className="flex items-center gap-2">
-          <a href="/checkout" className="btn btn-gold !hidden !min-h-11 !px-6 text-sm sm:!inline-flex"><ShoppingCart size={16} /> Buy now</a>
+          <a href="/checkout" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 text-sm sm:!inline-flex"><ShoppingCart size={16} /> Buy now</a>
           <button onClick={() => setOpen(!open)} aria-label="Menu" className="grid h-11 w-11 place-items-center rounded-full border hairline text-gold lg:hidden">{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && <nav className="border-t hairline bg-cream px-6 py-4 lg:hidden">
         {nav.map(([l, h]) => <a key={h} href={h} className="block border-b hairline py-4 font-serif text-[28px] text-gold last:border-0">{l}</a>)}
         <a href="/contact" className="block py-4 font-serif text-[28px] text-gold">Contact</a>
-        <a href="/checkout" className="btn btn-gold my-4 w-full">Buy now</a>
+        <a href="/checkout" className="btn btn-gold my-4">Buy now</a>
       </nav>}
     </header>
   </>
 }
 
 function BuyButtons({ p, compact = false }: { p: P; compact?: boolean }) {
-  return <div className="flex flex-wrap gap-3">
-    <a href={`/checkout?product=${p.slug}`} className={`btn btn-gold flex-1 sm:flex-none ${compact ? '!min-h-12 !px-6' : ''}`}>Buy now <ArrowRight size={17} /></a>
-    <a href={CONFIG.AMAZON_URL || wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className={`btn btn-line flex-1 sm:flex-none ${compact ? '!min-h-12 !px-6' : ''}`}>Amazon <ArrowUpRight size={16} /></a>
+  return <div className="flex flex-wrap gap-2 sm:gap-3">
+    <a href={`/checkout?product=${p.slug}`} className="btn btn-gold">Buy now <ArrowRight size={15} /></a>
+    <a href={CONFIG.AMAZON_URL || wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className="btn btn-line">Amazon <ArrowUpRight size={14} /></a>
   </div>
 }
 
@@ -67,6 +67,10 @@ function ProductPanel({ p }: { p: P; flip?: boolean }) {
     <h3 className="mt-3 font-serif text-[34px] leading-tight tracking-[.03em] text-gold">{p.name}</h3>
     <p className="mt-2 text-[15px] leading-relaxed text-gold">{p.size} · 60 mm deep · {p.fit.toLowerCase()} · heat resistant up to 220°C.</p>
     <p className="mt-3 text-[15px] leading-relaxed text-gold">{p.desc}</p>
+    <div className="mt-6 grid grid-cols-3 gap-2" aria-label={`${p.name} more photos`}>
+      {p.gallery.slice(1, 4).map((g, i) => <a key={g} href={`/products/${p.slug}`} className="img-zoom overflow-hidden rounded-[8px] bg-white">
+        <img src={g} alt={`${p.name} view ${i + 2}`} className="aspect-[4/3] w-full object-cover" loading="lazy" /></a>)}
+    </div>
     <p className="mt-4 font-normal text-gold">{priceText(p)}</p>
     <div className="mt-auto pt-7"><BuyButtons p={p} compact /></div>
     <a href={`/products/${p.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-normal text-gold underline decoration-goldbright underline-offset-6">All photos &amp; details <ArrowRight size={15} /></a>
@@ -85,11 +89,11 @@ const features = [
 function SizeFinder() {
   const [shape, setShape] = useState<'round' | 'square'>('round')
   const p = products[shape === 'round' ? 0 : 1]
-  return <div className="rounded-[6px] border hairline bg-milk p-7 sm:p-10">
+  return <div className="rounded-[6px] border hairline bg-milk p-5 sm:p-10">
     <p className="eyebrow text-goldbright">Size finder</p>
     <h3 className="mt-3 font-serif text-[34px] leading-tight text-gold">What shape is your basket?</h3>
     <div className="mt-6 grid grid-cols-2 gap-3" role="tablist" aria-label="Basket shape">
-      {(['round', 'square'] as const).map(s => <button key={s} role="tab" aria-selected={shape === s} onClick={() => setShape(s)} className={`min-h-14 rounded-[4px] border-[1.5px] px-4 font-bold capitalize transition ${shape === s ? 'border-goldbg bg-goldbg text-black' : 'hairline text-gold hover:border-goldbright'}`}>{s} basket</button>)}
+      {(['round', 'square'] as const).map(s => <button key={s} role="tab" aria-selected={shape === s} onClick={() => setShape(s)} className={`min-h-11 rounded-[4px] px-3 text-sm border-[1.5px] px-4 font-bold capitalize transition ${shape === s ? 'border-goldbg bg-goldbg text-black' : 'hairline text-gold hover:border-goldbright'}`}>{s} basket</button>)}
     </div>
     <div className="mt-7 flex items-center gap-5">
       <img src={p.img} alt={p.name} className="h-24 w-28 shrink-0 rounded-[12px] bg-white object-contain p-2" />
@@ -100,6 +104,35 @@ function SizeFinder() {
     </div>
     <div className="mt-7"><BuyButtons p={p} compact /></div>
   </div>
+}
+
+const homeGallery: [string, string, string][] = [
+  ['/img/board/round-food-crop.webp', 'Round liner, loaded', 'Wings sit above the drips on the raised ribbed base.'],
+  ['/img/board/square-food-crop.webp', 'Square liner, loaded', 'More corner room for family-size batches.'],
+  ['/img/round-details.webp', 'Handles and depth', 'Side handles and a 60 mm wall keep lifting controlled.'],
+  ['/img/square-size-clean.webp', 'Measure before you order', 'Square: 22 × 23 cm outside, 19 × 19 cm base.'],
+  ['/img/v11/pair-folded.webp', 'Folded for storage', 'Flexible silicone folds down after washing and drying.'],
+  ['/img/round-pair.webp', 'Both shapes', 'Round Ø 220 mm and square 22 × 23 cm.'],
+]
+function ImageGallery({ compact = false }: { compact?: boolean }) {
+  const items = compact ? homeGallery.slice(0, 3) : homeGallery
+  return <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-24">
+    <Reveal><div className="flex flex-wrap items-end justify-between gap-5">
+      <div><p className="eyebrow text-goldbright">See it up close</p>
+        <h2 className="mt-4 font-serif text-[38px] leading-tight text-gold sm:text-5xl">In the basket, on the table</h2></div>
+      <a href="/products" className="btn btn-line">View products <ArrowRight size={15} /></a>
+    </div></Reveal>
+    <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(([src, title, caption], i) => <Reveal key={src} className={i === 0 && !compact ? 'sm:col-span-2 lg:col-span-1' : ''}>
+        <figure className="img-zoom group overflow-hidden rounded-[12px] border hairline bg-white">
+          <img src={src} alt={title} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption className="bg-milk px-5 py-4">
+            <strong className="font-serif text-[21px] font-normal text-gold">{title}</strong>
+            <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span>
+          </figcaption>
+        </figure></Reveal>)}
+    </div>
+  </section>
 }
 
 function Home() {
@@ -115,8 +148,8 @@ function Home() {
           Premium platinum-cure silicone. Two shapes, one job: crisp food, clean basket, no scrubbing.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <a href="/products" className="btn btn-gold">Buy now <ArrowRight size={17} /></a>
-          <a href="/how-to-use" className="btn btn-line"><Ruler size={17} /> Check your size</a>
+          <a href="/products" className="btn btn-gold">Buy now <ArrowRight size={15} /></a>
+          <a href="/how-to-use" className="btn btn-line"><Ruler size={15} /> Check your size</a>
         </div>
       </div>
       <div className="hero-in-2 mx-auto mt-14 max-w-[880px] overflow-hidden rounded-[12px] bg-white">
@@ -141,6 +174,8 @@ function Home() {
       </div>
     </section>
 
+    <ImageGallery />
+
     {/* FEATURES */}
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
       <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera</p>
@@ -158,8 +193,14 @@ function Home() {
     {/* FOOD + HOW */}
     <section className="border-y hairline bg-milk">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-10 lg:grid-cols-2 lg:py-28">
-        <Reveal><div className="img-zoom overflow-hidden rounded-[12px]">
-          <img src="/img/v11/round-food.webp" alt="Food cooking in Morphera round silicone liner" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+        <Reveal><div className="grid gap-4">
+          <div className="img-zoom overflow-hidden rounded-[12px]">
+            <img src="/img/board/round-food-crop.webp" alt="Food cooking in Morphera round silicone liner" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="img-zoom overflow-hidden rounded-[12px] bg-white"><img src="/img/board/square-food-crop.webp" alt="Food cooking in Morphera square silicone liner" className="aspect-[4/3] w-full object-cover" loading="lazy" /></div>
+            <div className="img-zoom overflow-hidden rounded-[12px] bg-white"><img src="/img/v11/pair-folded.webp" alt="Morphera liners folded for storage" className="aspect-[4/3] w-full object-contain p-3" loading="lazy" /></div>
+          </div>
         </div></Reveal>
         <Reveal><div>
           <p className="eyebrow text-goldbright">How it works</p>
@@ -193,8 +234,8 @@ function Home() {
           </div></Reveal>)}
       </div>
       <div className="mt-12 flex flex-wrap justify-center gap-3">
-        <a href="/checkout" className="btn btn-gold">Start checkout <ArrowRight size={17} /></a>
-        <a href={CONFIG.AMAZON_URL || wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className="btn btn-line">Order on Amazon <ArrowUpRight size={16} /></a>
+        <a href="/checkout" className="btn btn-gold">Start checkout <ArrowRight size={15} /></a>
+        <a href={CONFIG.AMAZON_URL || wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className="btn btn-line">Order on Amazon <ArrowUpRight size={14} /></a>
       </div>
     </section>
 
@@ -222,8 +263,8 @@ function Gallery({ p }: { p: P }) {
   return <div>
     <div className="relative overflow-hidden rounded-[12px] border hairline bg-white">
       <img src={p.gallery[i]} alt={`${p.name} photo ${i + 1} of ${p.gallery.length}`} className="aspect-[4/3] w-full object-contain p-6 sm:p-10" />
-      <button aria-label="Previous photo" onClick={() => setI((i - 1 + p.gallery.length) % p.gallery.length)} className="absolute top-1/2 left-3 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-goldbg text-black transition hover:scale-105"><ChevronLeft /></button>
-      <button aria-label="Next photo" onClick={() => setI((i + 1) % p.gallery.length)} className="absolute top-1/2 right-3 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-goldbg text-black transition hover:scale-105"><ChevronRight /></button>
+      <button aria-label="Previous photo" onClick={() => setI((i - 1 + p.gallery.length) % p.gallery.length)} className="absolute top-1/2 left-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-goldbg text-black transition hover:scale-105"><ChevronLeft /></button>
+      <button aria-label="Next photo" onClick={() => setI((i + 1) % p.gallery.length)} className="absolute top-1/2 right-3 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-goldbg text-black transition hover:scale-105"><ChevronRight /></button>
       <span className="absolute right-4 bottom-4 rounded-full bg-goldbg px-3 py-1 text-[12px] font-bold text-black">{i + 1} / {p.gallery.length}</span>
     </div>
     <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
@@ -260,6 +301,15 @@ function ProductPage({ p }: { p: P }) {
             <p className="mt-1">Measure the inside of your basket. Leave a little space around the liner for hot air to circulate.</p>
           </div>
         </div>
+      </div>
+    </section>
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
+      <p className="eyebrow text-goldbright">More views</p>
+      <h2 className="mt-3 font-serif text-[36px] text-gold">{p.name} from every side</h2>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {p.gallery.slice(1).map((g, i) => <figure key={g} className="img-zoom overflow-hidden rounded-[12px] border hairline bg-white">
+          <img src={g} alt={`${p.name} detail view ${i + 2}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+        </figure>)}
       </div>
     </section>
     <section className="border-t hairline bg-milk">
@@ -335,7 +385,7 @@ function Checkout() {
             <label className={label}>Note (optional)
               <input className={input} value={f.note} onChange={e => set('note', e.target.value)} placeholder="Air fryer model / size" /></label>
           </div>
-          <button onClick={next} className="btn btn-gold mt-8 w-full">Continue to payment <ArrowRight size={17} /></button>
+          <button onClick={next} className="btn btn-gold mt-8 w-full">Continue to payment <ArrowRight size={15} /></button>
         </>}
         {step === 2 && <>
           <h2 className="font-serif text-4xl text-gold">Pay by UPI</h2>
@@ -393,7 +443,7 @@ function ProductsPage() {
         <ProductPanel p={products[0]} /><ProductPanel p={products[1]} />
       </div>
       <Reveal className="mx-auto mt-14 max-w-3xl"><SizeFinder /></Reveal>
-    </section></>
+    </section><ImageGallery compact /></>
 }
 function How() {
   return <><Head t="Size guide" s="Most liner problems are size problems. Measure the inside of your basket before ordering." />
@@ -414,6 +464,13 @@ function How() {
           {['Measure the inside width and depth of your basket, not the outside.', 'Leave a little space around the liner for hot air to circulate.', 'Not sure? Send your air fryer model and measurements on WhatsApp first.'].map(x =>
             <li key={x} className="flex gap-3"><Check className="mt-1 shrink-0" size={19} />{x}</li>)}
         </ul>
+      </div></Reveal>
+      <Reveal><div className="mt-10 grid gap-4 sm:grid-cols-3">
+        {[['/img/v11/pair-white.webp', 'Place the liner in the basket'], ['/img/board/round-food-crop.webp', 'Cook without basket drips'], ['/img/v11/pair-folded.webp', 'Wash, dry and fold away']].map(([src, alt]) =>
+          <figure key={src} className="img-zoom overflow-hidden rounded-[12px] border hairline bg-white">
+            <img src={src} alt={alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            <figcaption className="bg-milk px-4 py-3 font-serif text-[19px] text-gold">{alt}</figcaption>
+          </figure>)}
       </div></Reveal>
       <Reveal><div className="mt-10 grid gap-6 sm:grid-cols-3">
         {[['Place', 'Liner flat in the basket, handles clear of food.'], ['Cook', 'As usual, up to 220°C.'], ['Wash & fold', 'Soap and water or dishwasher. Dry fully, fold away.']].map(([t, d], i) =>
@@ -438,7 +495,7 @@ function CompanyTable({ rows }: { rows: [string, string][] }) {
   return <dl className="divide-y divide-[rgba(184,134,11,.32)] border-y hairline">
     {rows.map(([k, v]) => <div key={k} className="grid gap-1 py-5 sm:grid-cols-[220px_1fr]">
       <dt className="text-[12px] font-bold uppercase tracking-[.2em] text-goldbright">{k}</dt>
-      <dd className="text-lg font-medium text-gold">{v}</dd></div>)}
+      <dd className="min-w-0 text-lg font-medium break-words text-gold [overflow-wrap:anywhere]">{v}</dd></div>)}
   </dl>
 }
 function About() {
@@ -447,22 +504,32 @@ function About() {
       <Reveal><div className="img-zoom mb-12 overflow-hidden rounded-[12px] border hairline bg-white">
         <img src="/img/v11/pair-white.webp" alt="Morphera round and square silicone liners" className="aspect-[16/9] w-full object-contain p-6" loading="lazy" />
       </div></Reveal>
+      <div className="mb-12 grid gap-4 sm:grid-cols-3">
+        {[['/img/board/round-food-crop.webp', 'Round liner with food'], ['/img/board/square-food-crop.webp', 'Square liner with food'], ['/img/round-details.webp', 'Liner handles and depth']].map(([src, alt]) =>
+          <figure key={src} className="img-zoom overflow-hidden rounded-[12px] border hairline bg-white">
+            <img src={src} alt={alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+          </figure>)}
+      </div>
       <CompanyTable rows={company} />
       <p className="mt-9 text-xl leading-relaxed text-gold">
         Current range: matte-black premium platinum-cure silicone air fryer liners in round and square shapes, with clear size guidance so the liner you order is the liner that fits. Orders are placed on this website or Amazon and confirmed on WhatsApp after UPI payment.
       </p>
       <div className="mt-9 flex flex-wrap gap-3">
-        <a href="/products" className="btn btn-gold">Shop liners <ArrowRight size={17} /></a>
-        <a href={wa('Hi Morphera Home, I have a question about the silicone air fryer liner.')} target="_blank" rel="noreferrer" className="btn btn-line"><MessageCircle size={17} /> WhatsApp us</a>
+        <a href="/products" className="btn btn-gold">Shop liners <ArrowRight size={15} /></a>
+        <a href={wa('Hi Morphera Home, I have a question about the silicone air fryer liner.')} target="_blank" rel="noreferrer" className="btn btn-line"><MessageCircle size={15} /> WhatsApp us</a>
       </div>
     </section></>
 }
 function Contact() {
   return <><Head t="Contact" s="Orders and questions are handled on WhatsApp — no call option." />
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-8 lg:py-20">
+      <div className="mb-10 grid gap-4 sm:grid-cols-2">
+        <figure className="img-zoom overflow-hidden rounded-[12px] bg-white"><img src="/img/board/round-food-crop.webp" alt="Morphera round liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
+        <figure className="img-zoom overflow-hidden rounded-[12px] bg-white"><img src="/img/board/square-food-crop.webp" alt="Morphera square liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
+      </div>
       <CompanyTable rows={company.slice(1, 7)} />
       <div className="mt-10 flex flex-wrap gap-3">
-        <a href={wa('Hi Morphera Home, I have a question about the silicone air fryer liner.')} target="_blank" rel="noreferrer" className="btn btn-gold"><MessageCircle size={17} /> WhatsApp us</a>
+        <a href={wa('Hi Morphera Home, I have a question about the silicone air fryer liner.')} target="_blank" rel="noreferrer" className="btn btn-gold"><MessageCircle size={15} /> WhatsApp us</a>
         <a href="/checkout" className="btn btn-line">Buy now</a>
       </div>
       <p className="mt-8 max-w-2xl text-lg leading-relaxed text-gold">For a faster answer, include your air fryer model, basket shape and inside measurements in your first message.</p>
@@ -480,8 +547,8 @@ function Footer({ path = '' }: { path?: string }) {
           <a key={h} href={h} className="mt-3 block text-lg text-gold hover:underline hover:underline-offset-4">{l}</a>)}</div>
     </div>
     <div className="border-t hairline py-6 text-center text-sm font-medium text-gold">© 2026 Morphera Home · Website by StaffArc</div>
-    {path !== '/checkout' && <div className="fixed inset-x-3 bottom-3 z-50 sm:hidden">
-      <a href="/checkout" className="btn btn-gold w-full shadow-2xl"><ShoppingCart size={18} /> Buy now</a>
+    {path !== '/checkout' && <div className="fixed right-3 bottom-3 z-50 sm:hidden">
+      <a href="/checkout" className="btn btn-gold !min-h-11 !px-5 shadow-2xl"><ShoppingCart size={16} /> Buy now</a>
     </div>}
   </footer>
 }
@@ -489,7 +556,7 @@ export default function App() {
   const path = location.pathname.replace(/\/$/, '') || '/'
   const product = products.find(p => path === `/products/${p.slug}`)
   useEffect(() => { document.title = product ? `${product.name} ${product.size} — Morphera Home` : 'Morphera Home — Silicone Air Fryer Liners' }, [product])
-  return <div className={`min-h-screen bg-cream sm:pb-0 ${path === '/checkout' ? '' : 'pb-[76px]'}`}>
+  return <div className={`min-h-screen bg-cream sm:pb-0 ${path === '/checkout' ? '' : 'pb-[64px]'}`}>
     <Header path={path} />
     <main>
       {path === '/' && <Home />}
