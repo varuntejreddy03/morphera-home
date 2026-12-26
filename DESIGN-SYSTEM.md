@@ -56,3 +56,13 @@ direction (Newsreader light + Public Sans, cream, terracotta).
 - **Layout fixes:** other-shape/buy-box/form-box card shadows + wrap,
   full-width form button, contact rows stack on mobile, footer word clip,
   detail thumbs zoom, scroll-padding for sticky nav anchors.
+
+## v9 — client feedback + Vite React migration (2026-12-26)
+Client points: (1) logo fits navbar, no containing shape, gold transparent mark + wordmark;
+(2) fonts match logo/reference: Playfair Display serif display + Jost geometric sans (MH mark match);
+(3) call option removed everywhere — order on WhatsApp after payment, or Amazon (Amazon URL still
+unconfirmed, button asks on WhatsApp for the buying link); (4) white-background product photos on
+home, click product for gallery with thumbnails/arrows; (5) only 3 colours besides photos: golden
+letters (#8a6508 / #c99700), cream/milk-white background (#fffaf0/#fffdf7), black letters only on
+golden background (#e9c766 buttons/pills). Reference specs now published: round Ø220mm 5L+, square
+22x23cm 5.5L+, 60mm deep, heat resistant up to 220°C. Stack: Vite + React + TypeScript + Tailwind.
