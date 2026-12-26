@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import QRCode from 'qrcode'
-import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Flame, Leaf, Menu, MessageCircle, Recycle, Ruler, ShieldCheck, ShoppingCart, UtensilsCrossed, WashingMachine, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Droplets, Feather, Flame, Leaf, Menu, MessageCircle, Recycle, Ruler, ShieldCheck, ShoppingCart, UtensilsCrossed, WashingMachine, X } from 'lucide-react'
 import { CONFIG, upiReady } from './config'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -110,12 +110,15 @@ function ProductPanel({ p }: { p: P; flip?: boolean }) {
 }
 
 const features = [
+  [BadgeCheck, 'LFGB certified', 'Premium LFGB silicone, as stated by Morphera'],
   [ShieldCheck, '100% food-grade', 'Premium platinum-cure silicone'],
   [Flame, 'Up to 220°C', 'Heat resistant for daily cooking'],
   [Leaf, 'BPA free', 'Made for food contact'],
   [Recycle, 'Reusable', 'Wash, dry, fold, use again'],
   [WashingMachine, 'Dishwasher safe', 'No scrubbing the basket'],
   [UtensilsCrossed, 'Protects basket', 'Drips stay in the liner'],
+  [Feather, 'Sturdy, lightweight', 'Space-saving design that folds for storage'],
+  [Droplets, 'Easy clean', 'Rinse, wash or dishwasher — then dry and fold'],
 ] as const
 
 function SizeFinder() {
@@ -183,7 +186,7 @@ function Home(){
    <div className="hero-in mx-auto max-w-5xl">
     <p className="eyebrow text-goldbright">Morphera Silicone Liner</p>
     <h1 className="mt-5 font-serif text-[52px] leading-[1.02] text-gold sm:text-7xl lg:text-[96px]"><Letters text="Cook crisp." /><br/><Letters text="Lift clean." delay={350} /></h1>
-    <p className="mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold"><Words text="Premium platinum-cure silicone for your air fryer. Round or square. One liner between dinner and the scrubbing." delay={650} /></p>
+    <p className="mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold"><Words text="Elevate your cooking. Simplify your cleanup. Engineered matte-black silicone liners for cleaner, crisper everyday cooking." delay={650} /></p>
     <div className="mt-8 flex flex-wrap justify-center gap-3">
      <a href="#buy" className="btn btn-gold">Buy now <ArrowRight size={15}/></a>
      <a href="#sizes" className="btn btn-line">Find your size</a>
@@ -256,7 +259,7 @@ function Home(){
       <th className="py-4 pr-4 font-serif text-[26px] font-normal">Round Liner</th>
       <th className="py-4 font-serif text-[26px] font-normal">Square Liner</th></tr></thead>
      <tbody>
-      {[['Size','Ø 220 mm','22 × 23 cm'],['Base','Ø 220 mm','19 × 19 cm'],['Depth','60 mm','60 mm'],['Fits','5L+ air fryers','5.5L+ air fryers'],['Material','Platinum-cure silicone','Platinum-cure silicone'],['Heat','Up to 220°C','Up to 220°C'],['Care','Dishwasher safe','Dishwasher safe'],['Price',priceText(products[0]),priceText(products[1])]].map(([k,a,b])=>
+      {[['Size','Ø 220 mm','22 × 23 cm'],['Base','Ø 220 mm','19 × 19 cm'],['Depth','60 mm','60 mm'],['Fits','5L+ air fryers','5.5L+ air fryers'],['Material','LFGB platinum-cure silicone','LFGB platinum-cure silicone'],['Design','Sturdy, lightweight, space-saving','Sturdy, lightweight, space-saving'],['Heat','Up to 220°C','Up to 220°C'],['Care','Dishwasher safe','Dishwasher safe'],['Price',priceText(products[0]),priceText(products[1])]].map(([k,a,b])=>
        <tr key={k} className="border-b hairline"><th className="py-4 pr-4 text-[12px] font-bold uppercase tracking-[.16em] text-goldbright">{k}</th><td className="py-4 pr-4">{a}</td><td className="py-4">{b}</td></tr>)}
      </tbody></table></div>
     <p className="mt-8 rounded-[12px] bg-goldbg p-5 text-black"><strong className="font-serif text-xl">Check dimensions before purchasing.</strong> Measure the inside of your basket and leave a little space for hot air.</p>
@@ -265,8 +268,8 @@ function Home(){
 
   <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
    <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera</p>
-    <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Six reasons it stays in the basket" /></h2></Reveal>
-   <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Eight reasons it stays in the basket" /></h2></Reveal>
+   <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
     {features.map(([Icon,t,d],i)=><Reveal key={t} delay={i*80}><div className="border-t hairline pt-6">
      <Icon size={24} className="icon-pop text-goldbright" strokeWidth={1.5}/>
      <h3 className="mt-4 font-serif text-[24px] text-gold">{t}</h3><p className="mt-1.5 leading-relaxed text-gold">{d}</p>
@@ -286,7 +289,7 @@ function Home(){
    </Reveal>
    <div className="mt-20 text-left">
     {[['Which size should I buy?','Round basket: Round Liner Ø 220 mm, fits 5L+. Square basket: Square Liner 22 × 23 cm (19 × 19 cm base), fits 5.5L+. Measure the inside first.'],
-      ['Is it safe at high temperature?','Premium platinum-cure, 100% food-grade silicone, BPA free, heat resistant up to 220°C.'],
+      ['Is it safe at high temperature?','Premium LFGB platinum-cure, 100% food-grade silicone, BPA free, heat resistant up to 220°C.'],
       ['How does ordering work?','Buy now: delivery details, UPI QR payment, UTR number, submit to WhatsApp. Or order on Amazon.']].map(([q,a])=>
      <details key={q} className="group border-t hairline last:border-b">
       <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 font-serif text-[23px] text-gold">{q}<span className="text-[28px] leading-none text-goldbright transition group-open:rotate-45">+</span></summary>
@@ -314,7 +317,7 @@ function Gallery({ p }: { p: P }) {
 
 function ProductPage({ p }: { p: P }) {
   const other = products.find(x => x.slug !== p.slug)!
-  const specs: [string, string][] = [['Size', p.size], ['Depth', '60 mm'], ['Fit', p.fit], ['Material', 'Premium platinum-cure silicone'], ['Heat resistance', 'Up to 220°C'], ['Colour', 'Matte black'], ['Care', 'Dishwasher safe · BPA free']]
+  const specs: [string, string][] = [['Size', p.size], ['Depth', '60 mm'], ['Fit', p.fit], ['Material', 'Premium LFGB platinum-cure silicone'], ['Design', 'Sturdy · lightweight · space-saving, folds for storage'], ['Heat resistance', 'Up to 220°C'], ['Colour', 'Matte black'], ['Care', 'Dishwasher safe · BPA free']]
   return <>
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8 lg:py-16">
       <p className="text-[12px] font-bold uppercase tracking-[.22em] text-goldbright"><a href="/products" className="underline underline-offset-4">Shop</a> &nbsp;/&nbsp; {p.name}</p>
@@ -533,7 +536,7 @@ function CompanyTable({ rows }: { rows: [string, string][] }) {
   return <dl className="divide-y divide-[rgba(184,134,11,.32)] border-y hairline">
     {rows.map(([k, v]) => <div key={k} className="grid gap-1 py-5 sm:grid-cols-[220px_1fr]">
       <dt className="text-[12px] font-bold uppercase tracking-[.2em] text-goldbright">{k}</dt>
-      <dd className="min-w-0 text-lg font-medium break-words text-gold [overflow-wrap:anywhere]">{v}</dd></div>)}
+      <dd className="min-w-0 text-lg font-medium break-words text-gold [overflow-wrap:anywhere]">{k === 'Email' ? <a className="underline decoration-goldbright underline-offset-4" href={`mailto:${v}`}>{v}</a> : k === 'Instagram' ? <a className="underline decoration-goldbright underline-offset-4" href="https://www.instagram.com/morphera.home" target="_blank" rel="noreferrer">{v}</a> : k === 'Website' ? <a className="underline decoration-goldbright underline-offset-4" href="https://www.morpherahome.in" target="_blank" rel="noreferrer">{v}</a> : k === 'WhatsApp orders' ? <a className="underline decoration-goldbright underline-offset-4" href={wa('Hi Morphera Home, I have a question about the silicone air fryer liner.')} target="_blank" rel="noreferrer">{v}</a> : v}</dd></div>)}
   </dl>
 }
 function About() {
@@ -550,7 +553,7 @@ function About() {
       </div>
       <CompanyTable rows={company} />
       <p className="mt-9 text-xl leading-relaxed text-gold">
-        Current range: matte-black premium platinum-cure silicone air fryer liners in round and square shapes, with clear size guidance so the liner you order is the liner that fits. Orders are placed on this website or Amazon and confirmed on WhatsApp after UPI payment.
+        Engineered matte-black silicone air fryer liners built for cleaner, crisper everyday cooking. Current range: premium LFGB platinum-cure liners in round and square shapes, with clear size guidance so the liner you order is the liner that fits. Orders are placed on this website or Amazon and confirmed on WhatsApp after UPI payment.
       </p>
       <div className="mt-9 flex flex-wrap gap-3">
         <a href="/products" className="btn btn-gold">Shop liners <ArrowRight size={15} /></a>
@@ -579,7 +582,7 @@ function Footer({ path = '' }: { path?: string }) {
       <div><Logo footer />
         <p className="mt-6 max-w-sm text-lg leading-relaxed text-gold">Premium platinum-cure silicone air fryer liners. Round Ø 220 mm and square 22 × 23 cm.</p></div>
       <div><p className="eyebrow text-goldbright">Company</p>
-        <p className="mt-5 leading-loose text-gold">Morphera Home<br />New Hafeezpet, Miyapur, Hyderabad<br />support.morpherahome@gmail.com<br />WhatsApp +91 90598 78774<br />@morphera.home</p></div>
+        <p className="mt-5 leading-loose text-gold">Morphera Home<br />New Hafeezpet, Miyapur, Hyderabad<br /><a className="underline decoration-goldbright underline-offset-4" href="mailto:support.morpherahome@gmail.com">support.morpherahome@gmail.com</a><br />WhatsApp +91 90598 78774<br /><a className="underline decoration-goldbright underline-offset-4" href="https://www.instagram.com/morphera.home" target="_blank" rel="noreferrer">@morphera.home</a><br /><a className="underline decoration-goldbright underline-offset-4" href="https://www.morpherahome.in" target="_blank" rel="noreferrer">www.morpherahome.in</a></p></div>
       <div><p className="eyebrow text-goldbright">Shop</p>
         {[...nav, ['Contact', '/contact'], ['Checkout', '/checkout']].map(([l, h]) =>
           <a key={h} href={h} className="mt-3 block text-lg text-gold hover:underline hover:underline-offset-4">{l}</a>)}</div>
