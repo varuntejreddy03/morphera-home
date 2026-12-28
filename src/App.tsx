@@ -55,29 +55,49 @@ function Marquee() {
 }
 
 function Logo({ footer = false }: { footer?: boolean }) {
-  return <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Morphera Home">
-    <img src="/img/logo-mark-gold.png" alt="" className={footer ? 'h-14 w-auto object-contain' : 'h-10 w-auto object-contain sm:h-12'} />
-    <span className={`font-serif tracking-[.14em] text-gold ${footer ? 'text-[30px]' : 'text-[20px] sm:text-[25px]'}`}>MORPHERA</span>
+  return <a href="/" className="brand-logo group flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Morphera Home">
+    <span className="brand-mark"><img src="/img/logo-mark-gold.png" alt="" className={footer ? 'h-12 w-auto object-contain' : 'h-9 w-auto object-contain sm:h-11'} /></span>
+    <span className="leading-none">
+      <span className={`brand-word block font-serif ${footer ? 'text-[30px]' : 'text-[19px] sm:text-[26px]'}`}>MORPHERA</span>
+      <span className="brand-sub mt-1 block">Home &amp; Kitchen Essentials</span>
+    </span>
   </a>
 }
 const nav = [['Round', '/products/round-liner'], ['Square', '/products/square-liner'], ['Care', '/how-to-use'], ['Company', '/about']]
 function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true })
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('keydown', onKey) }
+  }, [])
+  const linkCls = (h: string) => `nav-pill ${path === h ? 'nav-pill-active' : ''}`
   return <>
-    <header className="site-header sticky top-0 z-50 border-b hairline bg-cream/95 backdrop-blur">
+    <div className="announce-bar" aria-hidden="true">
+      <span className="hidden sm:inline">Premium Platinum-Cure Silicone</span><i className="hidden sm:inline">◆</i><span>Heat Resistant 220°C</span><i>◆</i><span>BPA Free</span><i className="hidden md:inline">◆</i><span className="hidden md:inline">Dishwasher Safe</span>
+    </div>
+    <header className={`site-header sticky top-0 z-50 ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="scroll-progress" aria-hidden="true" />
-      <div className="mx-auto flex h-16 max-w-7xl sm:h-20 items-center justify-between px-4 sm:px-10">
+      <div className="nav-shell mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
         <Logo />
-        <nav className="hidden items-center gap-10 lg:flex">{nav.map(([l, h]) => <a key={h} href={h} className={`nav-link text-[12px] font-semibold uppercase tracking-[.18em] text-gold hover:text-goldbright ${path === h ? 'underline underline-offset-8 decoration-goldbright' : ''}`}>{l}</a>)}</nav>
-        <div className="flex items-center gap-2">
-          <a href="/checkout" className="btn btn-gold !hidden !min-h-10 !px-4 !py-2 text-sm sm:!inline-flex"><ShoppingCart size={16} /> Buy now</a>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="grid h-11 w-11 place-items-center rounded-full border hairline text-gold lg:hidden">{open ? <X /> : <Menu />}</button>
+        <nav className="nav-track hidden items-center lg:flex" aria-label="Primary">
+          {nav.map(([l, h]) => <a key={h} href={h} aria-current={path === h ? 'page' : undefined} className={linkCls(h)}>{l}</a>)}
+          <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} className={linkCls('/contact')}>Contact</a>
+        </nav>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a href="/checkout" className="nav-buy"><span className="nav-buy-icon"><ShoppingCart size={15} /></span><span className="hidden min-[420px]:inline">Buy now</span><span className="min-[420px]:hidden">Buy</span></a>
+          <button onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} className="nav-menu-btn lg:hidden">{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
-      {open && <nav className="border-t hairline bg-cream px-6 py-4 lg:hidden">
-        {nav.map(([l, h]) => <a key={h} href={h} className="block border-b hairline py-4 font-serif text-[28px] text-gold last:border-0">{l}</a>)}
-        <a href="/contact" className="block py-4 font-serif text-[28px] text-gold">Contact</a>
-        <a href="/checkout" className="btn btn-gold my-4">Buy now</a>
+      {open && <nav className="mobile-nav lg:hidden" aria-label="Mobile">
+        {[...nav, ['Contact', '/contact']].map(([l, h], i) => <a key={h} href={h} aria-current={path === h ? 'page' : undefined} className={`mobile-nav-link ${path === h ? 'is-active' : ''}`}>
+          <span className="mobile-nav-num">0{i + 1}</span><span className="font-serif">{l}</span><ArrowRight size={18} className="ml-auto opacity-60" />
+        </a>)}
+        <a href="/checkout" className="btn btn-gold mt-5 w-full !min-h-12 text-base"><ShoppingCart size={17} /> Buy now</a>
+        <p className="mobile-nav-note">Order on WhatsApp after payment · Also on Amazon</p>
       </nav>}
     </header>
   </>
