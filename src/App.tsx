@@ -442,104 +442,144 @@ function Checkout() {
   const initial = products.find(p => p.slug === q.get('product')) || products[0]
   const [slug, setSlug] = useState(initial.slug); const [qty, setQty] = useState(1)
   const [f, setF] = useState({ name: '', phone: '', address: '', city: '', state: '', pin: '', note: '' })
-  const [utr, setUtr] = useState(''); const [step, setStep] = useState(1); const [err, setErr] = useState(''); const [qr, setQr] = useState('')
+  const [utr, setUtr] = useState(''); const [step, setStep] = useState(1); const [qr, setQr] = useState('')
+  const [tried, setTried] = useState(false); const [utrTried, setUtrTried] = useState(false)
   const p = products.find(x => x.slug === slug)!; const total = p.price ? p.price * qty : null
   const upiLink = useMemo(() => upiReady()
     ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera ' + p.name + ' x' + qty)}`
     : 'Morphera Home — UPI ID pending. Please confirm payment on WhatsApp.', [p, qty, total])
   useEffect(() => { QRCode.toDataURL(upiLink, { width: 520, margin: 2, color: { dark: '#000000', light: '#ffffff' } }).then(setQr).catch(() => setQr('')) }, [upiLink])
   const set = (k: string, v: string) => setF({ ...f, [k]: v })
-  const validDetails = () => {
-    if (f.name.trim().length < 3) return 'Enter your full name'
-    if (!/^[6-9]\d{9}$/.test(f.phone.trim())) return 'Enter a valid 10-digit mobile number'
-    if (f.address.trim().length < 10) return 'Enter full address with house / street'
-    if (!f.city.trim()) return 'Enter city'
-    if (!f.state.trim()) return 'Enter state'
-    if (!/^\d{6}$/.test(f.pin.trim())) return 'Enter 6-digit PIN code'
-    return ''
-  }
-  const next = () => { const e = validDetails(); setErr(e); if (!e) { setStep(2); scrollTo(0, 0) } }
+  const errors: Record<string, string> = {}
+  if (f.name.trim().length < 3) errors.name = 'Enter your full name'
+  if (!/^[6-9]\d{9}$/.test(f.phone.trim())) errors.phone = 'Enter a valid 10-digit mobile number starting 6–9'
+  if (f.address.trim().length < 10) errors.address = 'Enter full address with house number and street'
+  if (!f.city.trim()) errors.city = 'Enter your city'
+  if (!f.state.trim()) errors.state = 'Enter your state'
+  if (!/^\d{6}$/.test(f.pin.trim())) errors.pin = 'Enter the 6-digit PIN code'
+  const utrOk = /^[A-Za-z0-9]{12}$/.test(utr.trim())
+  const next = () => { setTried(true); if (!Object.keys(errors).length) { setStep(2); scrollTo(0, 0) } }
   const submit = () => {
-    if (!/^[A-Za-z0-9]{12}$/.test(utr.trim())) { setErr('Enter the 12-digit UTR / reference number from your UPI app'); return }
-    setErr('')
+    setUtrTried(true); if (!utrOk) return
     const msg = `New Morphera order\n\nProduct: ${p.name} (${p.size}, ${p.fit})\nQuantity: ${qty}\n${total ? `Amount paid: ₹${total}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity: ${f.city}\nState: ${f.state}\nPIN: ${f.pin}${f.note ? `\nNote: ${f.note}` : ''}\n\nPlease confirm my order.`
     window.open(wa(msg), '_blank'); setStep(3); scrollTo(0, 0)
   }
-  const input = 'mt-1.5 w-full rounded-[4px] border hairline bg-cream px-4 py-3.5 text-lg text-gold outline-none transition focus:border-goldbright'
+  const field = (k: string) => `mt-1.5 w-full rounded-[10px] border bg-cream px-4 py-3.5 text-lg text-gold outline-none transition placeholder:text-gold/40 focus:border-goldbright focus:ring-2 focus:ring-goldbg/60 ${tried && errors[k] ? 'border-red-700' : 'hairline'}`
   const label = 'block font-bold text-gold'
-  return <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 lg:py-16">
-    <p className="eyebrow text-goldbright">Morphera Home</p>
+  const errText = (k: string) => tried && errors[k]
+    ? <span role="alert" className="mt-1.5 block text-sm font-bold text-red-800">{errors[k]}</span> : null
+  const steps = ['Your details', 'Pay by UPI QR', 'UTR & submit']
+  return <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 lg:py-16">
+    <p className="eyebrow text-goldbright">Morphera Home · Secure order</p>
     <h1 className="mt-4 font-serif text-[48px] leading-tight text-gold sm:text-6xl"><Letters text="Checkout" /></h1>
-    <ol className="mt-9 grid grid-cols-3 gap-2 sm:gap-3">
-      {['Your details', 'Pay by UPI QR', 'UTR & submit'].map((s, i) =>
-        <li key={s} className={`rounded-[4px] px-2 py-3 text-center text-[13px] font-bold sm:text-sm ${step >= i + 1 ? 'bg-goldbg text-black' : 'border hairline text-gold'}`}>{i + 1}. {s}</li>)}
+    <p className="mt-3 max-w-xl text-lg text-gold">Three steps: your details, pay by UPI QR, then send the UTR on WhatsApp. We confirm every order in chat.</p>
+    <ol className="mt-9 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Checkout progress">
+      {steps.map((s, i) => <li key={s} aria-current={step === i + 1 ? 'step' : undefined}
+        className={`flex items-center justify-center gap-2 rounded-full px-2 py-3 text-center text-[12px] font-bold sm:text-sm ${step > i + 1 ? 'bg-black text-goldbg' : step === i + 1 ? 'bg-goldbg text-black shadow-lg' : 'border hairline bg-milk/70 text-gold/70'}`}>
+        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs ${step > i + 1 ? 'bg-goldbg text-black' : 'bg-black/10'}`}>{step > i + 1 ? <Check size={13} /> : i + 1}</span>
+        <span className="hidden min-[420px]:inline">{s}</span><span className="min-[420px]:hidden">{['Details', 'Pay', 'Submit'][i]}</span>
+      </li>)}
     </ol>
-    {err && <p role="alert" className="mt-6 rounded-[4px] bg-goldbg px-4 py-3.5 font-bold text-black">{err}</p>}
-    <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_340px]">
-      <div key={step} className="swap-in rounded-[12px] border hairline bg-milk p-6 sm:p-10">
+    <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_360px]">
+      <div key={step} className="swap-in order-2 rounded-[18px] border hairline bg-milk p-5 shadow-[0_24px_60px_rgba(90,64,20,.14)] sm:p-10 lg:order-1">
         {step === 1 && <>
-          <h2 className="font-serif text-4xl text-gold">Delivery details</h2>
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
-            <label className={`${label} sm:col-span-2`}>Product
-              <select className={input} value={slug} onChange={e => setSlug(e.target.value)}>
-                {products.map(x => <option key={x.slug} value={x.slug}>{x.name} — {x.size} · {x.fit}</option>)}
-              </select></label>
-            <label className={label}>Quantity
-              <select className={input} value={qty} onChange={e => setQty(+e.target.value)}>
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => <option key={n}>{n}</option>)}
-              </select></label>
-            <label className={label}>Full name
-              <input className={input} value={f.name} onChange={e => set('name', e.target.value)} autoComplete="name" /></label>
-            <label className={label}>Mobile / WhatsApp number
-              <input className={input} inputMode="numeric" maxLength={10} value={f.phone} onChange={e => set('phone', e.target.value.replace(/\D/g, ''))} autoComplete="tel" placeholder="10-digit number" /></label>
-            <label className={`${label} sm:col-span-2`}>Full address
-              <textarea className={input} rows={3} value={f.address} onChange={e => set('address', e.target.value)} placeholder="House no, street, area, landmark" /></label>
-            <label className={label}>City<input className={input} value={f.city} onChange={e => set('city', e.target.value)} /></label>
-            <label className={label}>State<input className={input} value={f.state} onChange={e => set('state', e.target.value)} /></label>
-            <label className={label}>PIN code
-              <input className={input} inputMode="numeric" maxLength={6} value={f.pin} onChange={e => set('pin', e.target.value.replace(/\D/g, ''))} /></label>
-            <label className={label}>Note (optional)
-              <input className={input} value={f.note} onChange={e => set('note', e.target.value)} placeholder="Air fryer model / size" /></label>
+          <h2 className="font-serif text-4xl text-gold">Choose your liner</h2>
+          <div className="mt-6 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Product">
+            {products.map(x => <button key={x.slug} type="button" role="radio" aria-checked={slug === x.slug} onClick={() => setSlug(x.slug)}
+              className={`overflow-hidden rounded-[14px] border-2 text-left transition ${slug === x.slug ? 'border-goldbright bg-cream shadow-lg' : 'hairline bg-cream/60 opacity-80 hover:opacity-100'}`}>
+              <span className="block bg-[#eadfc9]"><img src={x.img} alt="" className="aspect-[4/3] w-full object-contain p-3" /></span>
+              <span className="block p-3.5">
+                <span className="flex items-center justify-between gap-2 font-serif text-xl text-gold">{x.name}{slug === x.slug && <span className="grid h-6 w-6 place-items-center rounded-full bg-goldbg text-black"><Check size={14} /></span>}</span>
+                <span className="mt-1 block text-sm text-gold/80">{x.size} · {x.fit}</span>
+                <span className="mt-1 block text-sm font-bold text-gold">{priceText(x)}</span>
+              </span></button>)}
           </div>
-          <button onClick={next} className="btn btn-gold mt-8 w-full">Continue to payment <ArrowRight size={15} /></button>
+          <div className="mt-6 flex items-center justify-between rounded-[14px] border hairline bg-cream px-4 py-3">
+            <span className="font-bold text-gold">Quantity</span>
+            <span className="flex items-center gap-3">
+              <button type="button" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-10 w-10 place-items-center rounded-full border hairline text-xl font-bold text-gold disabled:opacity-40" disabled={qty <= 1}>−</button>
+              <strong className="w-8 text-center text-xl text-gold" aria-live="polite">{qty}</strong>
+              <button type="button" aria-label="Increase quantity" onClick={() => setQty(Math.min(10, qty + 1))} className="grid h-10 w-10 place-items-center rounded-full bg-goldbg text-xl font-bold text-black disabled:opacity-40" disabled={qty >= 10}>+</button>
+            </span>
+          </div>
+          <h2 className="mt-10 font-serif text-4xl text-gold">Delivery details</h2>
+          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            <label className={label}>Full name
+              <input className={field('name')} value={f.name} onChange={e => set('name', e.target.value)} autoComplete="name" placeholder="Your full name" />{errText('name')}</label>
+            <label className={label}>Mobile / WhatsApp number
+              <input className={field('phone')} inputMode="numeric" maxLength={10} value={f.phone} onChange={e => set('phone', e.target.value.replace(/\D/g, ''))} autoComplete="tel" placeholder="10-digit number" />{errText('phone')}</label>
+            <label className={`${label} sm:col-span-2`}>Full address
+              <textarea className={field('address')} rows={3} value={f.address} onChange={e => set('address', e.target.value)} autoComplete="street-address" placeholder="House no, street, area, landmark" />{errText('address')}</label>
+            <label className={label}>City<input className={field('city')} value={f.city} onChange={e => set('city', e.target.value)} autoComplete="address-level2" />{errText('city')}</label>
+            <label className={label}>State<input className={field('state')} value={f.state} onChange={e => set('state', e.target.value)} autoComplete="address-level1" />{errText('state')}</label>
+            <label className={label}>PIN code
+              <input className={field('pin')} inputMode="numeric" maxLength={6} value={f.pin} onChange={e => set('pin', e.target.value.replace(/\D/g, ''))} autoComplete="postal-code" placeholder="6-digit PIN" />{errText('pin')}</label>
+            <label className={label}>Note (optional)
+              <input className={field('note')} value={f.note} onChange={e => set('note', e.target.value)} placeholder="Air fryer model / size" /></label>
+          </div>
+          {tried && Object.keys(errors).length > 0 && <p role="alert" className="mt-6 rounded-[10px] bg-red-50 px-4 py-3 font-bold text-red-900">Please fix the highlighted fields above.</p>}
+          <button onClick={next} className="btn btn-gold mt-8 w-full !min-h-14 text-lg">Continue to payment <ArrowRight size={17} /></button>
+          <p className="mt-3 text-center text-sm text-gold/80">No payment yet — next step shows the UPI QR.</p>
         </>}
         {step === 2 && <>
           <h2 className="font-serif text-4xl text-gold">Pay by UPI</h2>
-          <p className="mt-3 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? ` Amount: ₹${total}.` : ' Confirm the amount on WhatsApp before paying.'}</p>
-          <div className="relative mx-auto mt-8 w-fit rounded-[12px] border hairline bg-white p-5">
-            {qr && <img src={qr} alt="UPI payment QR code" className="h-64 w-64" />}
-            {!upiReady() && <p className="absolute inset-x-5 bottom-5 rounded-[4px] bg-goldbg px-3 py-2.5 text-center text-sm font-bold text-black">UPI ID pending from company — confirm on WhatsApp before paying</p>}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border hairline bg-cream px-4 py-3.5">
+            <p className="text-gold"><strong>{f.name}</strong> · {f.phone}<br /><span className="text-sm">{f.address}, {f.city}, {f.state} {f.pin}</span></p>
+            <button onClick={() => setStep(1)} className="font-bold text-gold underline underline-offset-4">Edit details</button>
           </div>
-          <p className="mt-5 text-center text-gold">{upiReady()
-            ? <>UPI ID: <strong>{CONFIG.UPI_ID}</strong> · {CONFIG.UPI_PAYEE_NAME}</>
-            : 'Payment QR will activate once Morphera shares its UPI ID.'}</p>
-          {upiReady() && <a href={upiLink} className="btn btn-line mx-auto mt-5 flex w-fit">Open UPI app to pay</a>}
+          <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>₹{total}</strong>.</> : ' Confirm the amount on WhatsApp before paying.'}</p>
+          {!upiReady() && <p role="alert" className="mt-5 rounded-[12px] bg-black px-5 py-4 text-center font-bold leading-relaxed text-goldbg">UPI ID pending from company — do not pay yet. Confirm payment on WhatsApp first; the QR activates once Morphera shares its UPI ID.</p>}
+          <div className="relative mx-auto mt-8 w-fit rounded-[18px] border-2 border-goldbright/60 bg-white p-5 shadow-[0_20px_50px_rgba(90,64,20,.18)]">
+            {qr && <img src={qr} alt={upiReady() ? 'UPI payment QR code' : 'Placeholder QR — UPI ID pending'} className={`h-64 w-64 ${upiReady() ? '' : 'opacity-30 blur-[1px]'}`} />}
+            {!upiReady() && <p className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-[10px] bg-goldbg px-3 py-3 text-center font-bold text-black">QR not active yet</p>}
+          </div>
+          {upiReady()
+            ? <div className="mt-6 text-center">
+                <p className="text-gold">UPI ID: <strong>{CONFIG.UPI_ID}</strong> · {CONFIG.UPI_PAYEE_NAME}</p>
+                <a href={upiLink} className="btn btn-line mx-auto mt-4 flex w-fit">Open UPI app to pay</a>
+              </div>
+            : <a href={wa(`Hi Morphera, I want to order ${p.name} x${qty}. Please confirm the amount and payment details.`)} target="_blank" rel="noreferrer" className="btn btn-gold mx-auto mt-6 flex w-fit"><MessageCircle size={17} /> Confirm amount on WhatsApp</a>}
           <div className="mt-10 border-t hairline pt-8">
             <label className={label}>UTR / reference number after payment
-              <input className={input} value={utr} onChange={e => setUtr(e.target.value.trim())} placeholder="12-digit UTR from your UPI app" maxLength={12} /></label>
-            <p className="mt-2 text-gold">Find it in your UPI app payment history. We verify payment with this number.</p>
-            <button onClick={submit} className="btn btn-gold mt-6 w-full"><MessageCircle size={18} /> Submit order on WhatsApp</button>
+              <input className={`${field('utr')} tracking-[.18em] ${utrTried && !utrOk ? '!border-red-700' : ''} ${utrOk ? '!border-green-700' : ''}`}
+                value={utr} onChange={e => setUtr(e.target.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 12))} placeholder="12-digit UTR" maxLength={12} autoComplete="off" /></label>
+            <p className="mt-2 flex justify-between text-sm text-gold/80"><span>Find it in your UPI app payment history. We verify payment with this number.</span><span className="shrink-0 font-bold">{utr.length}/12</span></p>
+            {utrTried && !utrOk && <p role="alert" className="mt-2 font-bold text-red-800">Enter the full 12-digit UTR / reference number from your UPI app.</p>}
+            {utrOk && <p className="mt-2 flex items-center gap-1.5 font-bold text-green-800"><Check size={16} /> UTR looks complete.</p>}
+            <button onClick={submit} className="btn btn-gold mt-6 w-full !min-h-14 text-lg"><MessageCircle size={19} /> Submit order on WhatsApp</button>
             <button onClick={() => setStep(1)} className="mt-3 w-full py-2 font-bold text-gold underline underline-offset-4">Back to details</button>
           </div>
         </>}
-        {step === 3 && <div className="py-10 text-center">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-goldbg text-black"><Check size={30} /></span>
+        {step === 3 && <div className="py-8 text-center">
+          <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-goldbg text-black shadow-lg"><Check size={38} /></span>
           <h2 className="mt-6 font-serif text-5xl text-gold">Order sent to WhatsApp</h2>
-          <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gold">Press send in WhatsApp if the message is not sent yet. Morphera will verify your UTR <strong>{utr}</strong> and confirm dispatch in chat.</p>
+          <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gold">Press send in WhatsApp if the message is not sent yet. Morphera will verify your UTR and confirm dispatch in chat.</p>
+          <dl className="mx-auto mt-7 max-w-sm space-y-2 rounded-[14px] border hairline bg-cream p-5 text-left text-gold">
+            <div className="flex justify-between"><dt>Product</dt><dd className="font-bold">{p.name} × {qty}</dd></div>
+            <div className="flex justify-between"><dt>UTR</dt><dd className="font-bold tracking-wider">{utr}</dd></div>
+            <div className="flex justify-between"><dt>Deliver to</dt><dd className="font-bold">{f.city} {f.pin}</dd></div>
+          </dl>
           <a href="/" className="btn btn-gold mt-8">Back to home</a>
         </div>}
       </div>
-      <aside className="rounded-[12px] border hairline bg-milk p-6 sm:p-7">
+      <aside className="order-1 rounded-[18px] border hairline bg-milk p-5 shadow-[0_24px_60px_rgba(90,64,20,.14)] sm:p-7 lg:order-2 lg:sticky lg:top-28">
         <h2 className="font-serif text-3xl text-gold">Order summary</h2>
-        <div className="mt-5 overflow-hidden rounded-[12px] bg-[#eadfc9]">
-          <img src={p.img} alt={p.name} className="aspect-[4/3] w-full object-contain p-4" /></div>
-        <dl className="mt-5 space-y-2.5 text-lg text-gold">
-          <div className="flex justify-between"><dt>{p.name}</dt><dd className="font-bold">{p.size}</dd></div>
-          <div className="flex justify-between"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
-          <div className="flex justify-between border-t hairline pt-3"><dt>Amount</dt><dd className="font-bold">{total ? `₹${total}` : 'On WhatsApp'}</dd></div>
-        </dl>
-        <p className="mt-5 flex gap-2.5 leading-relaxed text-gold"><ShieldCheck className="mt-0.5 shrink-0 text-goldbright" size={19} />
-          Your details go only to Morphera on WhatsApp. Nothing is stored on this website.</p>
+        <div className="mt-5 flex gap-4 lg:block">
+          <div className="w-28 shrink-0 overflow-hidden rounded-[14px] bg-[#eadfc9] lg:w-full">
+            <img src={p.img} alt={p.name} className="aspect-square w-full object-contain p-3 lg:aspect-[4/3] lg:p-4" /></div>
+          <dl className="min-w-0 flex-1 space-y-2.5 text-gold lg:mt-5">
+            <div className="flex justify-between gap-3"><dt className="font-serif text-xl">{p.name}</dt><dd className="font-bold">{p.size}</dd></div>
+            <div className="flex justify-between"><dt>{p.fit}</dt><dd>60 mm deep</dd></div>
+            <div className="flex justify-between"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
+            <div className="flex justify-between border-t hairline pt-3 text-lg"><dt>Amount</dt><dd className="font-bold">{total ? `₹${total}` : 'On WhatsApp'}</dd></div>
+          </dl>
+        </div>
+        {!total && <p className="mt-3 rounded-[10px] bg-cream px-3.5 py-2.5 text-sm font-bold text-gold">Price is confirmed on WhatsApp before you pay — no hidden amount.</p>}
+        <ul className="mt-5 space-y-2.5 border-t hairline pt-5 text-gold">
+          <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 shrink-0 text-goldbright" size={19} /> 100% food-grade platinum-cure silicone</li>
+          <li className="flex gap-2.5"><Flame className="mt-0.5 shrink-0 text-goldbright" size={19} /> Heat resistant up to 220°C · BPA free</li>
+          <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 shrink-0 text-goldbright" size={19} /> Details go only to Morphera on WhatsApp. Nothing is stored on this website.</li>
+        </ul>
       </aside>
     </div>
   </section>
