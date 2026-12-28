@@ -225,18 +225,23 @@ function Chapter({id,eyebrow,title,copy,img,alt,children,flip=false}:{id:string;
 }
 function Home(){
  return <>
-  <section id="overview" className="scroll-mt-32 px-5 pt-16 text-center sm:px-10 lg:pt-24">
-   <div className="hero-in mx-auto max-w-5xl">
-    <p className="eyebrow text-goldbright">Morphera Silicone Liner</p>
-    <h1 className="mt-5 font-serif text-[52px] leading-[1.02] text-gold sm:text-7xl lg:text-[96px]"><Letters text="Cook crisp." /><br/><Letters text="Lift clean." delay={350} /></h1>
-    <p className="mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold"><Words text="Elevate your cooking. Simplify your cleanup. Engineered matte-black silicone liners for cleaner, crisper everyday cooking." delay={650} /></p>
+  <section id="overview" className="hero-stage relative scroll-mt-32 overflow-hidden px-5 pt-16 text-center sm:px-10 lg:pt-24">
+   <div className="hero-glow hero-glow-left" aria-hidden="true" />
+   <div className="hero-glow hero-glow-right" aria-hidden="true" />
+   <div className="hero-ring" aria-hidden="true" />
+   <div className="hero-copy relative z-10 mx-auto max-w-5xl">
+    <p className="eyebrow hero-eyebrow text-goldbright">Morphera Silicone Liner</p>
+    <h1 className="hero-title mt-5 font-serif text-[52px] leading-[1.02] text-gold sm:text-7xl lg:text-[96px]"><Letters text="Cook crisp." delay={90} /><br/><Letters text="Lift clean." delay={430} /></h1>
+    <div className="hero-rule" aria-hidden="true"><i /></div>
+    <p className="hero-sub mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold"><Words text="Elevate your cooking. Simplify your cleanup. Engineered matte-black silicone liners for cleaner, crisper everyday cooking." delay={760} /></p>
     <div className="mt-8 flex flex-wrap justify-center gap-3">
-     <a href="#buy" className="btn btn-gold">Buy now <ArrowRight size={15}/></a>
-     <a href="#sizes" className="btn btn-line">Find your size</a>
+     <a href="#buy" className="btn btn-gold hero-action" style={{ '--i': 0 } as React.CSSProperties}>Buy now <ArrowRight size={15}/></a>
+     <a href="#sizes" className="btn btn-line hero-action" style={{ '--i': 1 } as React.CSSProperties}>Find your size</a>
     </div>
    </div>
-   <figure className="hero-in-2 mx-auto mt-14 max-w-6xl overflow-hidden rounded-[24px] bg-[#eadfc9]">
+   <figure className="hero-figure relative z-10 mx-auto mt-14 max-w-6xl overflow-hidden rounded-[24px] bg-[#eadfc9]">
     <img src="/img/v15/pair-taupe.webp" alt="Morphera round and square silicone air fryer liners" className="hero-product aspect-[16/10] w-full object-cover sm:aspect-[16/8]"/>
+    <span className="hero-sheen" aria-hidden="true" />
    </figure>
    <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-3 divide-x divide-[rgba(122,96,58,.34)] border-y hairline py-6">
     {[['Ø 220 mm','Round · 5L+'],['22 × 23 cm','Square · 5.5L+'],['220°C','Heat resistant']].map(([a,b],i)=>
@@ -790,8 +795,8 @@ function Loader() {
   const [phase, setPhase] = useState<'show' | 'leaving' | 'gone'>(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'gone' : 'show')
   useEffect(() => {
-    if (phase === 'gone') return
-    const leave = () => setPhase(p => p === 'show' ? 'leaving' : p)
+    if (phase === 'gone') { document.documentElement.classList.add('hero-ready'); return }
+    const leave = () => { document.documentElement.classList.add('hero-ready'); setPhase(p => p === 'show' ? 'leaving' : p) }
     const t1 = setTimeout(leave, 1150)
     const events: (keyof WindowEventMap)[] = ['pointerdown', 'wheel', 'touchmove', 'keydown']
     events.forEach(e => window.addEventListener(e, leave, { passive: true }))
@@ -819,6 +824,10 @@ export default function App() {
   const product = products.find(p => path === `/products/${p.slug}`)
   useEffect(() => { document.title = product ? `${product.name} ${product.size} — Morphera Home` : 'Morphera Home — Silicone Air Fryer Liners' }, [product])
   useEffect(() => {
+    const t = setTimeout(() => document.documentElement.classList.add('hero-ready'), 1900)
+    return () => clearTimeout(t)
+  }, [])
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.registerPlugin(ScrollTrigger)
     const ctx = gsap.context(() => {
@@ -833,9 +842,16 @@ export default function App() {
       const bar = document.querySelector('.scroll-progress')
       if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none',
         scrollTrigger: { start: 0, end: 'max', scrub: .3 } })
-      const hero = document.querySelector('.hero-product')
-      if (hero) gsap.to(hero, { y: -18, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top 80%', end: 'bottom top', scrub: true } })
+      const hero = document.querySelector('.hero-figure')
+      if (hero) gsap.to(hero, { y: -16, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top 85%', end: 'bottom top', scrub: .6 } })
+      const heroCopy = document.querySelector('.hero-copy')
+      if (heroCopy) gsap.to(heroCopy, { y: -26, ease: 'none',
+        scrollTrigger: { trigger: '.hero-stage', start: 'top top', end: 'bottom top', scrub: .6 } })
+      gsap.utils.toArray<HTMLElement>('.hero-glow').forEach((glow, i) => {
+        gsap.to(glow, { y: i ? 54 : -38, x: i ? -24 : 28, ease: 'none',
+          scrollTrigger: { trigger: '.hero-stage', start: 'top top', end: 'bottom top', scrub: .8 } })
+      })
     })
     const t = setTimeout(() => ScrollTrigger.refresh(), 600)
     return () => { clearTimeout(t); ctx.revert() }
