@@ -694,6 +694,34 @@ function Footer({ path = '' }: { path?: string }) {
     </div>}
   </footer>
 }
+function Loader() {
+  const [phase, setPhase] = useState<'show' | 'leaving' | 'gone'>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'gone' : 'show')
+  useEffect(() => {
+    if (phase === 'gone') return
+    const leave = () => setPhase(p => p === 'show' ? 'leaving' : p)
+    const t1 = setTimeout(leave, 1150)
+    const events: (keyof WindowEventMap)[] = ['pointerdown', 'wheel', 'touchmove', 'keydown']
+    events.forEach(e => window.addEventListener(e, leave, { passive: true }))
+    return () => { clearTimeout(t1); events.forEach(e => window.removeEventListener(e, leave)) }
+  }, [phase])
+  useEffect(() => {
+    if (phase !== 'leaving') return
+    const t = setTimeout(() => setPhase('gone'), 480)
+    return () => clearTimeout(t)
+  }, [phase])
+  if (phase === 'gone') return null
+  return <div className={`site-loader ${phase === 'leaving' ? 'is-leaving' : ''}`} role="status" aria-label="Loading Morphera Home">
+    <div className="loader-inner">
+      <span className="loader-ring"><img src="/img/logo-mark-gold.png" alt="" /></span>
+      <span className="loader-word font-serif" aria-hidden="true">
+        {[...'MORPHERA'].map((ch, i) => <span key={i} className="loader-letter" style={{ '--i': i } as React.CSSProperties}>{ch}</span>)}
+      </span>
+      <span className="loader-sub">Home &amp; Kitchen Essentials</span>
+      <span className="loader-line" aria-hidden="true"><i /></span>
+    </div>
+  </div>
+}
 export default function App() {
   const path = location.pathname.replace(/\/$/, '') || '/'
   const product = products.find(p => path === `/products/${p.slug}`)
@@ -721,6 +749,7 @@ export default function App() {
     return () => { clearTimeout(t); ctx.revert() }
   }, [path])
   return <div className={`min-h-screen bg-cream sm:pb-0 ${path === '/checkout' ? '' : 'pb-[64px]'}`}>
+    <Loader />
     <Header path={path} />
     <main>
       {path === '/' && <Home />}
