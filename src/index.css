@@ -88,3 +88,39 @@ details[open] p{animation:swapIn .45s ease both}
   html.motion .reveal,html.motion .letters .letter,html.motion .words .word{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
   .scroll-progress{display:none}
 }
+
+/* ---- v16 premium reference: rich gold letters, warm marble ivory, black accents ---- */
+body{
+ background:
+  radial-gradient(1100px 520px at 12% -4%,rgba(255,255,255,.95),transparent 60%),
+  radial-gradient(900px 480px at 92% 8%,rgba(233,199,102,.28),transparent 55%),
+  linear-gradient(115deg,transparent 0 46%,rgba(176,141,87,.10) 47%,transparent 48% 72%,rgba(176,141,87,.08) 73%,transparent 74%),
+  linear-gradient(180deg,#fdf8ec 0,#f7ecd4 38%,#f1e2c6 72%,#ead9b8 100%);
+ color:#21180d;
+}
+.site-header{background:rgba(253,248,236,.92)!important;border-bottom:1px solid rgba(154,106,6,.35);box-shadow:0 10px 34px rgba(122,82,10,.10)}
+h1 .letter{
+ background:linear-gradient(180deg,#e9c766 0%,#c9971c 45%,#8a5c04 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2,h3{color:#14100a!important;letter-spacing:.01em}
+h2 .letter{color:#14100a}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem 1rem;border-radius:999px;
+ background:linear-gradient(135deg,#f2d06b,#d9a92f 55%,#b9820d);color:#171106!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px rgba(154,106,6,.22);font-weight:800}
+.btn{border-radius:999px;padding:.72rem 1.45rem;font-weight:800;letter-spacing:.02em}
+.btn-gold{background:linear-gradient(180deg,#f6d878,#d9a92f 48%,#b9820d);border:1px solid rgba(122,82,10,.45);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 30px rgba(154,106,6,.28);color:#171106}
+.btn-gold:hover{background:linear-gradient(180deg,#ffe08a,#e3b83f 48%,#c9971c)}
+.btn-line{border:1.5px solid #14100a;color:#14100a;background:rgba(255,252,244,.72)}
+.btn-line:hover{background:#14100a;color:#f6d878}
+article,figure{box-shadow:0 22px 48px rgba(122,82,10,.13)}
+article{border:1px solid rgba(154,106,6,.28)}
+.bg-milk{background:linear-gradient(180deg,#fffaf0,#f8eed8)!important}
+.bg-goldbg{background:linear-gradient(180deg,#f6d878,#d9a92f 55%,#c9971c)!important}
+.marquee{background:linear-gradient(90deg,#171106,#2a1d08,#171106);border-block:1px solid rgba(217,169,47,.55)}
+.marquee-track span{background:linear-gradient(180deg,#f6d878,#c9971c);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{background:linear-gradient(180deg,#fffaf0,#f3e5c8)!important;border-top:2px solid rgba(154,106,6,.4)}
+input,select,textarea{border-radius:12px!important;background:#fffdf7!important}
+section{scroll-margin-top:110px}
+@media(max-width:640px){.btn{padding:.68rem 1.1rem}h1{font-size:54px!important}}
