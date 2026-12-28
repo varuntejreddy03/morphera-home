@@ -245,6 +245,26 @@ function Home(){
   </section>
   <Marquee />
 
+  <section id="products" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-24">
+   <Reveal><div className="text-center"><p className="eyebrow text-goldbright">Products</p>
+    <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl"><Letters text="Two shapes." /><br/><Letters text="Your basket decides." delay={300} /></h2>
+    <p className="mx-auto mt-5 max-w-[52ch] text-lg leading-relaxed text-gold">Round for round baskets, square for square baskets. Same 60 mm depth, handles and ribbed base.</p></div></Reveal>
+   <div className="mt-14 grid gap-px border hairline bg-[rgba(122,96,58,.34)] md:grid-cols-2">
+    <ProductPanel p={products[0]}/><ProductPanel p={products[1]}/>
+   </div>
+  </section>
+
+  <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
+   <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera</p>
+    <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Eight reasons it stays in the basket" /></h2></Reveal>
+   <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    {features.map(([Icon,t,d],i)=><Reveal key={t} delay={i*80}><div className="border-t hairline pt-6">
+     <Icon size={24} className="icon-pop text-goldbright" strokeWidth={1.5}/>
+     <h3 className="mt-4 font-serif text-[24px] text-gold">{t}</h3><p className="mt-1.5 leading-relaxed text-gold">{d}</p>
+    </div></Reveal>)}
+   </div>
+  </section>
+
   <Chapter id="design" eyebrow="Design" title="Shaped for the basket." copy="A 60 mm wall. Side handles. A raised ribbed base that lifts food above the drips. Nothing decorative. Everything earns its place."
    img="/img/v15/closeup-white.webp" alt="Close-up of Morphera liner handles and depth">
    <ul className="mt-8 space-y-3 text-lg text-gold">
@@ -265,7 +285,7 @@ function Home(){
    </div>
   </Chapter>
 
-  <Chapter id="clean" eyebrow="Clean" title="The basket stays clean." copy="Lift the batch out by the handles. Wash the liner with soap and water, or put it in the dishwasher. Dry it. Fold it into a drawer."
+  <Chapter id="clean" eyebrow="How to use" title="The basket stays clean." copy="Lift the batch out by the handles. Wash the liner with soap and water, or put it in the dishwasher. Dry it. Fold it into a drawer."
    img="/img/v15/round-hand.webp" alt="Morphera liners folded for storage">
    <ol className="mt-8 space-y-4">
     {[['Place','Flat in the basket, a little space around it.'],['Cook','As usual, up to 220°C.'],['Lift & wash','Handles out. Liner washed. Basket untouched.']].map(([t,d],i)=>
@@ -273,24 +293,11 @@ function Home(){
    </ol>
   </Chapter>
 
-  <section aria-label="Product gallery" className="py-10">
-   <div className="mx-auto max-w-7xl px-5 sm:px-10"><p className="eyebrow text-goldbright">Gallery</p>
-    <h2 className="mt-4 font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Every side. Up close." /></h2></div>
-   <div className="mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:px-10">
-    {homeGallery.map(([src,title,caption],i)=><Reveal key={src} variant="clip" delay={i*70} className="shrink-0 snap-center"><figure className="w-[82vw] max-w-[520px] shrink-0 snap-center overflow-hidden rounded-[20px] border hairline bg-[#eadfc9] sm:w-[520px]">
-     <img src={src} alt={title} className="aspect-[4/3] w-full object-cover" loading="lazy"/>
-     <figcaption className="bg-milk px-5 py-4"><strong className="font-serif text-[22px] font-normal text-gold">{title}</strong>
-      <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span></figcaption></figure></Reveal>)}
-   </div>
-  </section>
-
-  <section id="sizes" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-28">
+  <section id="sizes" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-24">
    <Reveal><div className="text-center"><p className="eyebrow text-goldbright">Sizes</p>
-    <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl"><Letters text="Two shapes." /><br/><Letters text="Your basket decides." delay={300} /></h2></div></Reveal>
-   <div className="mt-14 grid gap-px border hairline bg-[rgba(122,96,58,.34)] md:grid-cols-2">
-    <ProductPanel p={products[0]}/><ProductPanel p={products[1]}/>
-   </div>
-   <Reveal className="mx-auto mt-14 max-w-3xl"><SizeFinder/></Reveal>
+    <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl"><Letters text="Measure once." /><br/><Letters text="Fit right." delay={300} /></h2>
+    <p className="mx-auto mt-5 max-w-[52ch] text-lg leading-relaxed text-gold">Check your basket size before ordering, and leave a little space around the liner for hot air.</p></div></Reveal>
+   <Reveal className="mx-auto mt-12 max-w-3xl"><SizeFinder/></Reveal>
   </section>
 
   <section id="specs" className="border-y hairline bg-milk">
@@ -309,15 +316,21 @@ function Home(){
    </div>
   </section>
 
-  <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
-   <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera</p>
-    <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Eight reasons it stays in the basket" /></h2></Reveal>
-   <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-    {features.map(([Icon,t,d],i)=><Reveal key={t} delay={i*80}><div className="border-t hairline pt-6">
-     <Icon size={24} className="icon-pop text-goldbright" strokeWidth={1.5}/>
-     <h3 className="mt-4 font-serif text-[24px] text-gold">{t}</h3><p className="mt-1.5 leading-relaxed text-gold">{d}</p>
-    </div></Reveal>)}
+  <section aria-label="Product gallery" className="py-10">
+   <div className="mx-auto max-w-7xl px-5 sm:px-10"><p className="eyebrow text-goldbright">Gallery</p>
+    <h2 className="mt-4 font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Every side. Up close." /></h2></div>
+   <div className="mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:px-10">
+    {homeGallery.map(([src,title,caption],i)=><Reveal key={src} variant="clip" delay={i*70} className="shrink-0 snap-center"><figure className="w-[82vw] max-w-[520px] shrink-0 snap-center overflow-hidden rounded-[20px] border hairline bg-[#eadfc9] sm:w-[520px]">
+     <img src={src} alt={title} className="aspect-[4/3] w-full object-cover" loading="lazy"/>
+     <figcaption className="bg-milk px-5 py-4"><strong className="font-serif text-[22px] font-normal text-gold">{title}</strong>
+      <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span></figcaption></figure></Reveal>)}
    </div>
+  </section>
+
+  <section id="faq" className="mx-auto max-w-4xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-24">
+   <Reveal><p className="eyebrow text-center text-goldbright">FAQ</p>
+    <h2 className="mt-4 text-center font-serif text-[44px] text-gold sm:text-6xl"><Letters text="Questions, answered." /></h2></Reveal>
+   <div className="mt-12"><Faqs /></div>
   </section>
 
   <section id="buy" className="mx-auto max-w-5xl scroll-mt-32 px-5 pb-24 text-center sm:px-10">
@@ -330,11 +343,23 @@ function Home(){
      <a href={CONFIG.AMAZON_URL||wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className="btn btn-line">Amazon <ArrowUpRight size={14}/></a>
     </div>
    </Reveal>
-   <div className="mt-20"><Faqs /></div>
+  </section>
+
+  <section id="company" className="border-y hairline bg-milk">
+   <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-10 lg:grid-cols-[1.2fr_.8fr] lg:py-20">
+    <Reveal><p className="eyebrow text-goldbright">Company</p>
+     <h2 className="mt-4 font-serif text-[40px] leading-tight text-gold sm:text-5xl"><Letters text="Morphera Home, Hyderabad." /></h2>
+     <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-gold">Premium home and kitchen essentials, operated by TARAPRIME GLOBAL from New Hafeezpet, Miyapur, Hyderabad. Order on WhatsApp after payment, or buy on Amazon.</p>
+     <div className="mt-7 flex flex-wrap gap-3">
+      <a href="/about" className="btn btn-line">About the company</a>
+      <a href={wa('Hi Morphera Home, I have a question about your liners.')} target="_blank" rel="noreferrer" className="btn btn-gold">WhatsApp us <ArrowUpRight size={14}/></a>
+     </div></Reveal>
+    <Reveal variant="scale"><figure className="img-zoom overflow-hidden rounded-[24px] bg-[#eadfc9]">
+     <img src="/img/v15/pair-hand.webp" alt="Morphera liners held in hand" className="aspect-[4/3] w-full object-cover" loading="lazy"/></figure></Reveal>
+   </div>
   </section>
  </>
 }
-
 const faqs: [string,string][] = [
   ['Which size should I buy?','Round basket: Round Liner Ø 220 mm, fits 5L+. Square basket: Square Liner 22 × 23 cm (19 × 19 cm base), fits 5.5L+. Measure the inside first and use the compatibility checker.'],
   ['What does platinum-cure mean?','Morphera describes the liner as premium platinum-cure, LFGB, 100% food-grade silicone. It is BPA free and heat resistant up to 220°C. Use it only within the stated temperature and follow the care and safety guidance.'],
@@ -678,17 +703,44 @@ function PolicyPage({path}:{path:string}) {
     </section></>
 }
 function Footer({ path = '' }: { path?: string }) {
-  return <footer className="border-t hairline bg-milk">
-    <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
-      <div><Logo footer />
-        <p className="mt-6 max-w-sm text-lg leading-relaxed text-gold">Premium platinum-cure silicone air fryer liners. Round Ø 220 mm and square 22 × 23 cm.</p></div>
-      <div><p className="eyebrow text-goldbright">Company</p>
-        <p className="mt-5 leading-loose text-gold">Morphera Home · Operated by TARAPRIME GLOBAL<br />New Hafeezpet, Miyapur, Hyderabad<br /><a className="underline decoration-goldbright underline-offset-4" href="mailto:support.morpherahome@gmail.com">support.morpherahome@gmail.com</a><br />WhatsApp +91 90598 78774<br /><a className="underline decoration-goldbright underline-offset-4" href="https://www.instagram.com/morphera.home" target="_blank" rel="noreferrer">@morphera.home</a><br /><a className="underline decoration-goldbright underline-offset-4" href="https://www.morpherahome.in" target="_blank" rel="noreferrer">www.morpherahome.in</a></p></div>
-      <div><p className="eyebrow text-goldbright">Shop</p>
-        {[...nav, ['Contact', '/contact'], ['Checkout', '/checkout'], ['Shipping', '/shipping-policy'], ['Returns', '/returns-policy'], ['Cancellation', '/cancellation-policy'], ['Privacy', '/privacy-policy'], ['Terms', '/terms']].map(([l, h]) =>
-          <a key={h} href={h} className="mt-3 block text-lg text-gold hover:underline hover:underline-offset-4">{l}</a>)}</div>
+  const col = (title: string, links: [string, string][]) => <div>
+    <p className="footer-head">{title}</p>
+    {links.map(([l, h]) => <a key={h} href={h} className="footer-link">{l}</a>)}
+  </div>
+  return <footer className="site-footer">
+    <div className="footer-cta">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-8 sm:px-10">
+        <p className="font-serif text-[26px] leading-tight text-black sm:text-[32px]">Cook crisp. <span className="footer-cta-gold">Lift clean.</span></p>
+        <div className="flex flex-wrap gap-3">
+          <a href="/checkout" className="btn btn-gold">Buy now <ArrowRight size={15} /></a>
+          <a href={wa('Hi Morphera Home, I have a question about your liners.')} target="_blank" rel="noreferrer" className="btn footer-btn-dark">WhatsApp <ArrowUpRight size={14} /></a>
+        </div>
+      </div>
     </div>
-    <div className="border-t hairline py-6 text-center text-sm font-medium text-gold">© 2026 Morphera Home · Website by StaffArc</div>
+    <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.5fr_.8fr_.8fr_.9fr]">
+      <div><Logo footer />
+        <p className="mt-6 max-w-sm text-lg leading-relaxed text-gold">Premium platinum-cure silicone air fryer liners. Round Ø 220 mm for 5L+ baskets, square 22 × 23 cm for 5.5L+ baskets. Heat resistant up to 220°C.</p>
+        <p className="footer-badge">100% Food-Grade · BPA Free · Dishwasher Safe</p></div>
+      {col('Shop', [['Round Liner', '/products/round-liner'], ['Square Liner', '/products/square-liner'], ['All products', '/products'], ['Checkout', '/checkout'], ['How to use', '/how-to-use']])}
+      {col('Company', [['About', '/about'], ['Contact', '/contact'], ['Instagram', 'https://www.instagram.com/morphera.home'], ['www.morpherahome.in', 'https://www.morpherahome.in']])}
+      <div><p className="footer-head">Support</p>
+        <p className="footer-contact">Morphera Home<br />Operated by TARAPRIME GLOBAL<br />New Hafeezpet, Miyapur, Hyderabad</p>
+        <a className="footer-link" href="mailto:support.morpherahome@gmail.com">support.morpherahome@gmail.com</a>
+        <a className="footer-link" href={wa('Hi Morphera Home, I have a question about your liners.')} target="_blank" rel="noreferrer">WhatsApp +91 90598 78774</a>
+        <p className="footer-note">Bulk / GST orders: taraprimeglobal@gmail.com</p></div>
+    </div>
+    <div className="footer-policies">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2 px-5 py-4 sm:px-10">
+        {[['Shipping', '/shipping-policy'], ['Returns', '/returns-policy'], ['Cancellation', '/cancellation-policy'], ['Privacy', '/privacy-policy'], ['Terms', '/terms']].map(([l, h]) =>
+          <a key={h} href={h} className="footer-policy-link">{l}</a>)}
+      </div>
+    </div>
+    <div className="footer-bottom">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm font-medium sm:px-10">
+        <span>© 2026 Morphera Home · Premium Home &amp; Kitchen Essentials</span>
+        <span>Website by <strong>StaffArc</strong></span>
+      </div>
+    </div>
     {path !== '/checkout' && <div className="fixed right-3 bottom-3 z-50 sm:hidden">
       <a href="/checkout" className="btn btn-gold !min-h-11 !px-5 shadow-2xl"><ShoppingCart size={16} /> Buy now</a>
     </div>}
