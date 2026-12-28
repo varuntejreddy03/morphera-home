@@ -562,16 +562,16 @@ function Checkout() {
           <a href="/" className="btn btn-gold mt-8">Back to home</a>
         </div>}
       </div>
-      <aside className="order-1 rounded-[18px] border hairline bg-milk p-5 shadow-[0_24px_60px_rgba(90,64,20,.14)] sm:p-7 lg:order-2 lg:sticky lg:top-28">
+      <aside className="order-1 min-w-0 rounded-[18px] border hairline bg-milk p-4 shadow-[0_24px_60px_rgba(90,64,20,.14)] sm:p-7 lg:order-2 lg:sticky lg:top-28">
         <h2 className="font-serif text-3xl text-gold">Order summary</h2>
-        <div className="mt-5 flex gap-4 lg:block">
-          <div className="w-28 shrink-0 overflow-hidden rounded-[14px] bg-[#eadfc9] lg:w-full">
-            <img src={p.img} alt={p.name} className="aspect-square w-full object-contain p-3 lg:aspect-[4/3] lg:p-4" /></div>
-          <dl className="min-w-0 flex-1 space-y-2.5 text-gold lg:mt-5">
-            <div className="flex justify-between gap-3"><dt className="font-serif text-xl">{p.name}</dt><dd className="font-bold">{p.size}</dd></div>
-            <div className="flex justify-between"><dt>{p.fit}</dt><dd>60 mm deep</dd></div>
-            <div className="flex justify-between"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
-            <div className="flex justify-between border-t hairline pt-3 text-lg"><dt>Amount</dt><dd className="font-bold">{total ? `₹${total}` : 'On WhatsApp'}</dd></div>
+        <div className="mt-5 flex items-start gap-3 min-[380px]:gap-4 lg:block">
+          <div className="aspect-square w-[72px] shrink-0 self-start overflow-hidden rounded-[14px] bg-[#eadfc9] min-[380px]:w-28 lg:w-full lg:aspect-[4/3]">
+            <img src={p.img} alt={p.name} className="h-full w-full object-contain p-2.5 lg:p-4" /></div>
+          <dl className="min-w-0 flex-1 text-gold lg:mt-5">
+            <div><dt className="font-serif text-xl leading-tight min-[380px]:text-[22px]">{p.name}</dt>
+              <dd className="mt-1 text-sm leading-snug min-[380px]:text-[15px] opacity-90">{p.size} · 60 mm deep<br />{p.fit}</dd></div>
+            <div className="mt-3 flex items-baseline justify-between gap-4"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
+            <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t hairline pt-3 text-base min-[380px]:text-lg"><dt>Amount</dt><dd className="whitespace-nowrap font-bold">{total ? `₹${total}` : 'On WhatsApp'}</dd></div>
           </dl>
         </div>
         {!total && <p className="mt-3 rounded-[10px] bg-cream px-3.5 py-2.5 text-sm font-bold text-gold">Price is confirmed on WhatsApp before you pay — no hidden amount.</p>}
