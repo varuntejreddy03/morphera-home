@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import QRCode from 'qrcode'
 import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Droplets, Feather, Flame, Leaf, Menu, MessageCircle, Recycle, Ruler, ShieldCheck, ShoppingCart, UtensilsCrossed, WashingMachine, X } from 'lucide-react'
-import { CONFIG, upiReady } from './config'
+import { CONFIG } from './config'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const wa = (m: string) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m)}`
-type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; gallery: string[]; desc: string; oneLiner: string }
+type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; measure: string; gallery: string[]; desc: string; oneLiner: string }
 const products: P[] = [
-  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v15/round-folded-white.webp', food: '/img/v15/round-wings.webp', gallery: ['/img/v15/round-folded-white.webp', '/img/round-single.webp', '/img/v15/round-basket.webp', '/img/v15/round-wings.webp', '/img/v15/round-hand.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.', oneLiner: 'Round Ø 220 mm liner for 5L+ baskets — cook crisp, lift clean.' },
-  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/v15/square-folded-white.webp', food: '/img/v15/square-fries.webp', gallery: ['/img/v15/square-folded-white.webp', '/img/square-size-clean.webp', '/img/v15/square-basket.webp', '/img/v15/square-fries.webp', '/img/v15/square-mug.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.', oneLiner: 'Square 22 × 23 cm liner for 5.5L+ baskets — more room, less cleanup.' },
+  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v15/round-wings.webp', food: '/img/v15/round-wings.webp', measure: '/img/round-single.webp', gallery: ['/img/v15/round-wings.webp', '/img/v15/round-folded-white.webp', '/img/v15/round-basket.webp', '/img/round-single.webp', '/img/round-hero.webp', '/img/v15/round-hand.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.', oneLiner: 'Round Ø 220 mm liner for 5L+ baskets — cook crisp, lift clean.' },
+  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/v15/square-fries.webp', food: '/img/v15/square-fries.webp', measure: '/img/square-size-clean.webp', gallery: ['/img/v15/square-fries.webp', '/img/v15/square-folded-white.webp', '/img/v15/square-basket.webp', '/img/square-size-clean.webp', '/img/square-single.webp', '/img/v15/square-mug.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.', oneLiner: 'Square 22 × 23 cm liner for 5.5L+ baskets — more room, less cleanup.' },
 ]
 const priceText = (p: P) => p.price ? `₹${p.price}/-` : 'Price confirmed on WhatsApp'
 const inr = (n:number) => `₹${n.toLocaleString('en-IN')}/-`
@@ -482,7 +481,7 @@ function Checkout() {
   const initial = products.find(p => p.slug === q.get('product')) || products[0]
   const [qtys, setQtys] = useState<Record<string, number>>(() => Object.fromEntries(products.map(x => [x.slug, x.slug === initial.slug ? 1 : 0])))
   const [f, setF] = useState({ name: '', phone: '', address: '', cityPin: '' })
-  const [utr, setUtr] = useState(''); const [step, setStep] = useState(1); const [qr, setQr] = useState('')
+  const [utr, setUtr] = useState(''); const [step, setStep] = useState(1)
   const [tried, setTried] = useState(false); const [utrTried, setUtrTried] = useState(false)
   const selected = products.filter(x => (qtys[x.slug] || 0) > 0)
   const totalQty = selected.reduce((sum, x) => sum + qtys[x.slug], 0)
@@ -490,10 +489,7 @@ function Checkout() {
   const orderLines = selected.map(x => `${x.name} (${x.size}, ${x.fit}) × ${qtys[x.slug]}${x.price ? ` — ${inr(x.price * qtys[x.slug])}` : ''}`)
   const setQtyFor = (slug: string, next: number) => setQtys(prev => ({ ...prev, [slug]: Math.max(0, Math.min(10, next)) }))
   const toggleProduct = (slug: string) => setQtys(prev => ({ ...prev, [slug]: (prev[slug] || 0) > 0 ? 0 : 1 }))
-  const upiLink = useMemo(() => upiReady()
-    ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera Home ' + selected.map(x => `${x.name} x${qtys[x.slug]}`).join(', '))}`
-    : 'Morphera Home — UPI ID pending. Please confirm payment on WhatsApp.', [qtys, total])
-  useEffect(() => { QRCode.toDataURL(upiLink, { width: 520, margin: 2, color: { dark: '#000000', light: '#ffffff' } }).then(setQr).catch(() => setQr('')) }, [upiLink])
+  const upiLink = useMemo(() => `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera Home ' + selected.map(x => `${x.name} x${qtys[x.slug]}`).join(', '))}`, [qtys, total])
   const set = (k: string, v: string) => setF({ ...f, [k]: v })
   const errors: Record<string, string> = {}
   if (!selected.length) errors.selection = 'Select at least one liner — Round, Square, or both'
@@ -578,17 +574,14 @@ function Checkout() {
             <button onClick={() => setStep(1)} className="font-bold text-gold underline underline-offset-4">Edit details</button>
           </div>
           <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>{inr(total)}</strong> ({selected.map(x => `${x.name} ${priceText(x)} × ${qtys[x.slug]}`).join(' + ')}).</> : ' Confirm the amount on WhatsApp before paying.'}</p>
-          {!upiReady() && <p role="alert" className="mt-5 rounded-[12px] bg-black px-5 py-4 text-center font-bold leading-relaxed text-goldbg">UPI ID pending from company — do not pay yet. Confirm payment on WhatsApp first; the QR activates once Morphera Home shares its UPI ID.</p>}
-          <div className="relative mx-auto mt-8 w-fit rounded-[18px] border-2 border-goldbright/60 bg-white p-5 shadow-[0_20px_50px_rgba(90,64,20,.18)]">
-            {qr && <img src={qr} alt={upiReady() ? 'UPI payment QR code' : 'Placeholder QR — UPI ID pending'} className={`h-64 w-64 ${upiReady() ? '' : 'opacity-30 blur-[1px]'}`} />}
-            {!upiReady() && <p className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-[10px] bg-goldbg px-3 py-3 text-center font-bold text-black">QR not active yet</p>}
+          <div className="mx-auto mt-8 w-fit overflow-hidden rounded-[18px] border-2 border-goldbright/60 bg-black shadow-[0_20px_50px_rgba(90,64,20,.18)]">
+            <img src={CONFIG.UPI_QR_IMAGE} alt={`UPI payment QR code for ${CONFIG.UPI_PAYEE_NAME}`} className="h-auto w-72 max-w-[82vw]" />
           </div>
-          {upiReady()
-            ? <div className="mt-6 text-center">
-                <p className="text-gold">UPI ID: <strong>{CONFIG.UPI_ID}</strong> · {CONFIG.UPI_PAYEE_NAME}</p>
-                <a href={upiLink} className="btn btn-line mx-auto mt-4 flex w-fit">Open UPI app to pay</a>
-              </div>
-            : <a href={wa(`Hi Morphera Home, I want to order:\n${orderLines.map(line => `- ${line}`).join('\n')}\n${total ? `Total: ${inr(total)}\n` : ''}Please confirm the amount and payment details.`)} target="_blank" rel="noreferrer" className="btn btn-gold mx-auto mt-6 flex w-fit"><MessageCircle size={17} /> Confirm payment on WhatsApp</a>}
+          <p className="mx-auto mt-4 max-w-md text-center font-bold leading-relaxed text-gold">Pay {total ? inr(total) : 'the order amount'} to {CONFIG.UPI_PAYEE_NAME}. Enter the amount in your UPI app after scanning, then add the UTR below.</p>
+          <div className="mt-6 text-center">
+            <p className="text-gold">UPI ID: <strong>{CONFIG.UPI_ID}</strong> · {CONFIG.UPI_PAYEE_NAME}</p>
+            <a href={upiLink} className="btn btn-line mx-auto mt-4 flex w-fit">Open UPI app to pay {total ? inr(total) : ''}</a>
+          </div>
           <div className="mt-10 border-t hairline pt-8">
             <label className={label}>UTR / reference number after payment
               <input className={`${field('utr')} tracking-[.18em] ${utrTried && !utrOk ? '!border-red-700' : ''} ${utrOk ? '!border-green-700' : ''}`}
@@ -662,7 +655,7 @@ function How() {
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-8 lg:py-20">
       <div className="grid gap-6 sm:grid-cols-2">
         {products.map(p => <Reveal key={p.slug}><article className="overflow-hidden rounded-[12px] border hairline bg-milk">
-          <div className="bg-[#eadfc9]"><img src={p.gallery[1]} alt={`${p.name} size`} className="aspect-[4/3] w-full object-contain p-6" loading="lazy" /></div>
+          <div className="bg-[#eadfc9]"><img src={p.measure} alt={`${p.name} size`} className="aspect-[4/3] w-full object-contain p-6" loading="lazy" /></div>
           <div className="p-7">
             <h2 className="font-serif text-4xl text-gold">{p.name}</h2>
             <p className="mt-2 font-serif text-2xl text-goldbright">{p.size} · 60 mm deep</p>

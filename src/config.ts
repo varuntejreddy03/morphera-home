@@ -1,9 +1,9 @@
-// EDIT THESE when client shares them — one place only.
+// Client payment details decoded from the supplied UPI QR (29 Dec 2026).
 export const CONFIG = {
-  // Client UPI ID for payment QR. Replace placeholder with real e.g. "morpherahome@okhdfcbank"
-  UPI_ID: "REPLACE_WITH_CLIENT_UPI_ID",
-  UPI_PAYEE_NAME: "Morphera Home",
-  // Product prices in INR. null = "price confirmed on WhatsApp" (no invented price)
+  UPI_ID: "9059878774@ibl",
+  UPI_PAYEE_NAME: "GADDAM RAJMANI",
+  UPI_QR_IMAGE: "/img/payment-qr.webp",
+  // Product prices in INR.
   PRICE_ROUND: 999 as number | null,
   PRICE_SQUARE: 999 as number | null,
   // Amazon shape mapping confirmed by Varun (screenshot, 29 Dec 2026): link 1 = Round, link 2 = Square
