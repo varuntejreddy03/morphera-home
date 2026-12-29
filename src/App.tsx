@@ -8,8 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 const wa = (m: string) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m)}`
 type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; gallery: string[]; desc: string; oneLiner: string }
 const products: P[] = [
-  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v15/round-folded-white.webp', food: '/img/v15/round-wings.webp', gallery: ['/img/v15/round-folded-white.webp', '/img/v15/round-basket.webp', '/img/v15/round-wings.webp', '/img/v15/round-hand.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.', oneLiner: 'Round Ø 220 mm liner for 5L+ baskets — cook crisp, lift clean.' },
-  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/v15/square-folded-white.webp', food: '/img/v15/square-fries.webp', gallery: ['/img/v15/square-folded-white.webp', '/img/v15/square-basket.webp', '/img/v15/square-fries.webp', '/img/v15/square-mug.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.', oneLiner: 'Square 22 × 23 cm liner for 5.5L+ baskets — more room, less cleanup.' },
+  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v15/round-folded-white.webp', food: '/img/v15/round-wings.webp', gallery: ['/img/v15/round-folded-white.webp', '/img/round-single.webp', '/img/v15/round-basket.webp', '/img/v15/round-wings.webp', '/img/v15/round-hand.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.', oneLiner: 'Round Ø 220 mm liner for 5L+ baskets — cook crisp, lift clean.' },
+  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/v15/square-folded-white.webp', food: '/img/v15/square-fries.webp', gallery: ['/img/v15/square-folded-white.webp', '/img/square-size-clean.webp', '/img/v15/square-basket.webp', '/img/v15/square-fries.webp', '/img/v15/square-mug.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.', oneLiner: 'Square 22 × 23 cm liner for 5.5L+ baskets — more room, less cleanup.' },
 ]
 const priceText = (p: P) => p.price ? `₹${p.price}/-` : 'Price confirmed on WhatsApp'
 const inr = (n:number) => `₹${n.toLocaleString('en-IN')}/-`
@@ -222,19 +222,22 @@ function ImageGallery({ compact = false }: { compact?: boolean }) {
 
 function Measurements() {
   const cards = [
-    { p: products[0], title: 'Round measurements', dims: [['Diameter', 'Ø 220 mm'], ['Depth', '60 mm'], ['Fits', '5L+ round baskets']], shape: <svg viewBox="0 0 260 190" role="img" aria-label="Round liner diameter 220 millimetres and depth 60 millimetres" className="mx-auto w-full max-w-[300px]"><circle cx="130" cy="82" r="62" fill="#171310"/><circle cx="130" cy="82" r="46" fill="none" stroke="#d9a92f" strokeWidth="3" strokeDasharray="5 6"/><path d="M68 82h124" stroke="#f6d878" strokeWidth="2"/><path d="M68 76v12M192 76v12" stroke="#f6d878" strokeWidth="2"/><text x="130" y="76" textAnchor="middle" fill="#fff7df" fontSize="17" fontWeight="700">Ø 220 mm</text><path d="M218 35v94" stroke="#9a6a06" strokeWidth="2"/><path d="M211 35h14M211 129h14" stroke="#9a6a06" strokeWidth="2"/><text x="232" y="86" fill="#6e4c07" fontSize="15" fontWeight="700" transform="rotate(90 232 86)">60 mm deep</text></svg> },
-    { p: products[1], title: 'Square measurements', dims: [['Top size', '22 × 23 cm'], ['Base', '19 × 19 cm'], ['Depth', '60 mm'], ['Fits', '5.5L+ square baskets']], shape: <svg viewBox="0 0 260 190" role="img" aria-label="Square liner 22 by 23 centimetres, 19 by 19 centimetre base and 60 millimetres deep" className="mx-auto w-full max-w-[300px]"><rect x="58" y="28" width="144" height="118" rx="24" fill="#171310"/><rect x="82" y="48" width="96" height="78" rx="16" fill="none" stroke="#d9a92f" strokeWidth="3" strokeDasharray="5 6"/><path d="M58 162h144" stroke="#9a6a06" strokeWidth="2"/><path d="M58 155v14M202 155v14" stroke="#9a6a06" strokeWidth="2"/><text x="130" y="185" textAnchor="middle" fill="#6e4c07" fontSize="16" fontWeight="700">22 × 23 cm</text><text x="130" y="91" textAnchor="middle" fill="#fff7df" fontSize="15" fontWeight="700">Base 19 × 19 cm</text><path d="M224 28v118" stroke="#9a6a06" strokeWidth="2"/><text x="240" y="91" fill="#6e4c07" fontSize="15" fontWeight="700" transform="rotate(90 240 91)">60 mm deep</text></svg> },
+    { p: products[0], photo: '/img/round-single.webp', photoAlt: 'Round liner measurement photo, diameter 220 millimetres', badges: ['Ø 220 mm across', '60 mm deep', 'Fits 5L+'], title: 'Round measurements', dims: [['Diameter', 'Ø 220 mm'], ['Depth', '60 mm'], ['Fits', '5L+ round baskets']], shape: <svg viewBox="0 0 260 190" role="img" aria-label="Round liner diameter 220 millimetres and depth 60 millimetres" className="mx-auto w-full max-w-[300px]"><circle cx="130" cy="82" r="62" fill="#171310"/><circle cx="130" cy="82" r="46" fill="none" stroke="#d9a92f" strokeWidth="3" strokeDasharray="5 6"/><path d="M68 82h124" stroke="#f6d878" strokeWidth="2"/><path d="M68 76v12M192 76v12" stroke="#f6d878" strokeWidth="2"/><text x="130" y="76" textAnchor="middle" fill="#fff7df" fontSize="17" fontWeight="700">Ø 220 mm</text><path d="M218 35v94" stroke="#9a6a06" strokeWidth="2"/><path d="M211 35h14M211 129h14" stroke="#9a6a06" strokeWidth="2"/><text x="232" y="86" fill="#6e4c07" fontSize="15" fontWeight="700" transform="rotate(90 232 86)">60 mm deep</text></svg> },
+    { p: products[1], photo: '/img/square-size-clean.webp', photoAlt: 'Square liner measurement photo, 22 by 23 centimetres with 19 by 19 centimetre base', badges: ['22 × 23 cm top', 'Base 19 × 19 cm', '60 mm deep · Fits 5.5L+'], title: 'Square measurements', dims: [['Top size', '22 × 23 cm'], ['Base', '19 × 19 cm'], ['Depth', '60 mm'], ['Fits', '5.5L+ square baskets']], shape: <svg viewBox="0 0 260 190" role="img" aria-label="Square liner 22 by 23 centimetres, 19 by 19 centimetre base and 60 millimetres deep" className="mx-auto w-full max-w-[300px]"><rect x="58" y="28" width="144" height="118" rx="24" fill="#171310"/><rect x="82" y="48" width="96" height="78" rx="16" fill="none" stroke="#d9a92f" strokeWidth="3" strokeDasharray="5 6"/><path d="M58 162h144" stroke="#9a6a06" strokeWidth="2"/><path d="M58 155v14M202 155v14" stroke="#9a6a06" strokeWidth="2"/><text x="130" y="185" textAnchor="middle" fill="#6e4c07" fontSize="16" fontWeight="700">22 × 23 cm</text><text x="130" y="91" textAnchor="middle" fill="#fff7df" fontSize="15" fontWeight="700">Base 19 × 19 cm</text><path d="M224 28v118" stroke="#9a6a06" strokeWidth="2"/><text x="240" y="91" fill="#6e4c07" fontSize="15" fontWeight="700" transform="rotate(90 240 91)">60 mm deep</text></svg> },
   ]
   return <section id="measurements" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-24">
-    <Reveal><div className="text-center"><p className="eyebrow text-goldbright">Measurements</p>
+    <Reveal><div className="text-center"><p className="eyebrow text-goldbright">Measurements — both sizes</p>
       <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl"><Letters text="Check the fit." /></h2>
       <p className="mx-auto mt-5 max-w-[56ch] text-lg leading-relaxed text-gold">Measure the inside of your basket, not the outside. Leave a little space around the liner for hot air to circulate.</p></div></Reveal>
     <div className="mt-12 grid gap-5 md:grid-cols-2">
-      {cards.map(({p,title,dims,shape}) => <Reveal key={p.slug}><article className="h-full overflow-hidden rounded-[20px] border hairline bg-milk">
-        <div className="grid sm:grid-cols-2">
-          <figure className="bg-[#eadfc9]"><img src={p.gallery[1]} alt={`${p.name} in the basket`} className="aspect-[4/3] h-full w-full object-contain p-4 sm:aspect-auto sm:min-h-[260px]" loading="lazy" /></figure>
-          <div className="flex items-center bg-cream p-5">{shape}</div>
-        </div>
+      {cards.map(({p,photo,photoAlt,badges,title,dims,shape}) => <Reveal key={p.slug}><article className="h-full overflow-hidden rounded-[20px] border-2 border-goldbright/60 bg-milk shadow-[0_24px_60px_rgba(90,64,20,.16)]">
+        <figure className="relative bg-white">
+          <img src={photo} alt={photoAlt} className="aspect-[4/3] w-full object-contain p-3 sm:p-5" loading="lazy" />
+          <figcaption className="absolute inset-x-3 bottom-3 flex flex-wrap gap-2">
+            {badges.map(b => <span key={b} className="rounded-full bg-black px-3.5 py-1.5 text-[13px] font-bold text-goldbg shadow-lg sm:text-sm">{b}</span>)}
+          </figcaption>
+        </figure>
+        <div className="flex items-center justify-center bg-cream px-5 py-2">{shape}</div>
         <div className="p-6 sm:p-8"><h3 className="font-serif text-[32px] text-gold">{title}</h3>
           <dl className="mt-5 divide-y divide-[rgba(122,96,58,.28)] border-y hairline">{dims.map(([k,v]) => <div key={k} className="flex items-baseline justify-between gap-5 py-3"><dt className="text-[12px] font-bold uppercase tracking-[.16em] text-goldbright">{k}</dt><dd className="text-right text-lg font-bold text-gold">{v}</dd></div>)}</dl>
           <p className="mt-5 font-serif text-[26px] text-gold">Price: {priceText(p)}</p>
@@ -251,7 +254,7 @@ function Chapter({id,eyebrow,title,copy,img,alt,children,flip=false}:{id:string;
     <h2 className="mt-5 font-serif text-[44px] leading-[1.05] text-gold sm:text-6xl lg:text-[72px]"><Letters text={title} /></h2>
     <p className="mt-6 max-w-[48ch] text-xl leading-relaxed text-gold"><Words text={copy} delay={250} /></p>{children}</div>
    <figure className="img-zoom overflow-hidden rounded-[24px] bg-[#eadfc9]">
-    <img src={img} alt={alt} className="parallax-img aspect-[4/3] w-full scale-[1.08] object-cover" loading="lazy"/></figure>
+    <img src={img} alt={alt} className="parallax-img aspect-[4/3] w-full object-contain p-3" loading="lazy"/></figure>
   </div></Reveal></section>
 }
 function Home(){
@@ -271,7 +274,7 @@ function Home(){
     </div>
    </div>
    <figure className="hero-figure relative z-10 mx-auto mt-14 max-w-6xl overflow-hidden rounded-[24px] bg-[#eadfc9]">
-    <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square silicone air fryer liners" className="hero-product aspect-[16/10] w-full object-cover object-center sm:aspect-[16/8]"/>
+    <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square silicone air fryer liners" className="hero-product aspect-[16/10] w-full object-contain object-center p-3 sm:aspect-[16/8] sm:p-6"/>
     <span className="hero-sheen" aria-hidden="true" />
    </figure>
    <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-3 divide-x divide-[rgba(122,96,58,.34)] border-y hairline py-6">
@@ -290,6 +293,7 @@ function Home(){
    </div>
   </section>
 
+  <Measurements />
   <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
    <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera Home</p>
     <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Eight reasons it stays in the basket" /></h2></Reveal>
@@ -309,7 +313,7 @@ function Home(){
   </Chapter>
 
   <section className="px-5 sm:px-10"><figure className="img-zoom relative mx-auto max-w-7xl overflow-hidden rounded-[24px]">
-   <img src="/img/v15/round-wings.webp" alt="Food cooking in Morphera Home round liner" className="parallax-img aspect-[4/3] w-full scale-[1.08] object-cover sm:aspect-[16/7]" loading="lazy"/>
+   <img src="/img/v15/round-wings.webp" alt="Food cooking in Morphera Home round liner" className="parallax-img aspect-[4/3] w-full object-contain sm:aspect-[16/7]" loading="lazy"/>
    <figcaption className="float-caption absolute bottom-5 left-5 rounded-[12px] bg-goldbg px-5 py-3 font-serif text-[22px] text-black sm:bottom-8 sm:left-8">Dinner in. Drips contained.</figcaption>
   </figure></section>
 
@@ -336,7 +340,6 @@ function Home(){
    <Reveal className="mx-auto mt-12 max-w-3xl"><SizeFinder/></Reveal>
   </section>
 
-  <Measurements />
   <section id="specs" className="border-y hairline bg-milk">
    <div className="mx-auto max-w-6xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-28">
     <Reveal><p className="eyebrow text-center text-goldbright">Tech specs</p>
@@ -358,7 +361,7 @@ function Home(){
     <h2 className="mt-4 font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Every side. Up close." /></h2></div>
    <div className="mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:px-10">
     {homeGallery.map(([src,title,caption],i)=><Reveal key={src} variant="clip" delay={i*70} className="shrink-0 snap-center"><figure className="w-[82vw] max-w-[520px] shrink-0 snap-center overflow-hidden rounded-[20px] border hairline bg-[#eadfc9] sm:w-[520px]">
-     <img src={src} alt={title} className="aspect-[4/3] w-full object-cover" loading="lazy"/>
+     <img src={src} alt={title} className="aspect-[4/3] w-full object-contain p-3" loading="lazy"/>
      <figcaption className="bg-milk px-5 py-4"><strong className="font-serif text-[22px] font-normal text-gold">{title}</strong>
       <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span></figcaption></figure></Reveal>)}
    </div>
@@ -372,7 +375,7 @@ function Home(){
 
   <section id="buy" className="mx-auto max-w-5xl scroll-mt-32 px-5 pb-24 text-center sm:px-10">
    <Reveal>
-    <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square liners" className="mx-auto aspect-[16/8] w-full max-w-3xl rounded-[24px] bg-[#eadfc9] object-cover" loading="lazy"/>
+    <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square liners" className="mx-auto aspect-[16/8] w-full max-w-3xl rounded-[24px] bg-[#eadfc9] object-contain p-4" loading="lazy"/>
     <h2 className="mt-12 font-serif text-[48px] leading-tight text-gold sm:text-7xl"><Letters text="Yours, in three steps." /></h2>
     <p className="mx-auto mt-5 max-w-[52ch] text-xl leading-relaxed text-gold">Enter delivery details. Pay by UPI QR and enter the UTR number. Submit — your order reaches Morphera Home on WhatsApp for confirmation. Price ₹999/- for each liner. Also available on Amazon.</p>
     <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -392,7 +395,7 @@ function Home(){
       <a href={wa('Hi Morphera Home, I have a question about your liners.')} target="_blank" rel="noreferrer" className="btn btn-gold">WhatsApp us <ArrowUpRight size={14}/></a>
      </div></Reveal>
     <Reveal variant="scale"><figure className="img-zoom overflow-hidden rounded-[24px] bg-[#eadfc9]">
-     <img src="/img/v15/pair-hand.webp" alt="Morphera Home liners held in hand" className="aspect-[4/3] w-full object-cover" loading="lazy"/></figure></Reveal>
+     <img src="/img/v15/pair-hand.webp" alt="Morphera Home liners held in hand" className="aspect-[4/3] w-full object-contain p-3" loading="lazy"/></figure></Reveal>
    </div>
   </section>
  </>
@@ -456,12 +459,13 @@ function ProductPage({ p }: { p: P }) {
         </div>
       </div>
     </section>
+    <Measurements />
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
       <p className="eyebrow text-goldbright">More views</p>
       <h2 className="mt-3 font-serif text-[36px] text-gold"><Letters text={`${p.name} from every side`} /></h2>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {p.gallery.slice(1).map((g, i) => <Reveal key={g} variant="clip" delay={i*70}><figure className="img-zoom overflow-hidden rounded-[12px] border hairline bg-[#eadfc9]">
-          <img src={g} alt={`${p.name} detail view ${i + 2}`} className="parallax-img aspect-[4/3] w-full object-cover" loading="lazy" />
+          <img src={g} alt={`${p.name} detail view ${i + 2}`} className="parallax-img aspect-[4/3] w-full object-contain p-3" loading="lazy" />
         </figure></Reveal>)}
       </div>
     </section>
@@ -478,7 +482,7 @@ function Checkout() {
   const q = new URLSearchParams(location.search)
   const initial = products.find(p => p.slug === q.get('product')) || products[0]
   const [slug, setSlug] = useState(initial.slug); const [qty, setQty] = useState(1)
-  const [f, setF] = useState({ name: '', phone: '', address: '', city: '', state: '', pin: '', note: '' })
+  const [f, setF] = useState({ name: '', phone: '', address: '', cityPin: '' })
   const [utr, setUtr] = useState(''); const [step, setStep] = useState(1); const [qr, setQr] = useState('')
   const [tried, setTried] = useState(false); const [utrTried, setUtrTried] = useState(false)
   const p = products.find(x => x.slug === slug)!; const total = p.price ? p.price * qty : null
@@ -490,15 +494,13 @@ function Checkout() {
   const errors: Record<string, string> = {}
   if (f.name.trim().length < 3) errors.name = 'Enter your full name'
   if (!/^[6-9]\d{9}$/.test(f.phone.trim())) errors.phone = 'Enter a valid 10-digit mobile number starting 6–9'
-  if (f.address.trim().length < 10) errors.address = 'Enter full address with house number and street'
-  if (!f.city.trim()) errors.city = 'Enter your city'
-  if (!f.state.trim()) errors.state = 'Enter your state'
-  if (!/^\d{6}$/.test(f.pin.trim())) errors.pin = 'Enter the 6-digit PIN code'
+  if (f.address.trim().length < 10) errors.address = 'Enter address in one line — house no, street, area'
+  if (!/^[A-Za-z][A-Za-z .'-]*\s+\d{6}$/.test(f.cityPin.trim())) errors.cityPin = 'Enter city and 6-digit PIN in one line, e.g. Hyderabad 500049'
   const utrOk = /^[A-Za-z0-9]{12}$/.test(utr.trim())
   const next = () => { setTried(true); if (!Object.keys(errors).length) { setStep(2); scrollTo(0, 0) } }
   const submit = () => {
     setUtrTried(true); if (!utrOk) return
-    const msg = `New Morphera Home order\n\nProduct: ${p.name} (${p.size}, ${p.fit})\nQuantity: ${qty}\n${total ? `Amount paid: ${inr(total)}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity: ${f.city}\nState: ${f.state}\nPIN: ${f.pin}${f.note ? `\nNote: ${f.note}` : ''}\n\nPlease confirm my order.`
+    const msg = `New Morphera Home order\n\nProduct: ${p.name} (${p.size}, ${p.fit})\nQuantity: ${qty}\n${total ? `Amount paid: ${inr(total)}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity & PIN: ${f.cityPin}\n\nPlease confirm my order.`
     window.open(wa(msg), '_blank'); setStep(3); scrollTo(0, 0)
   }
   const field = (k: string) => `mt-1.5 w-full rounded-[10px] border bg-cream px-4 py-3.5 text-lg text-gold outline-none transition placeholder:text-gold/40 focus:border-goldbright focus:ring-2 focus:ring-goldbg/60 ${tried && errors[k] ? 'border-red-700' : 'hairline'}`
@@ -540,19 +542,16 @@ function Checkout() {
             </span>
           </div>
           <h2 className="mt-10 font-serif text-4xl text-gold">Delivery details</h2>
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
-            <label className={label}>Full name
+          <p className="mt-2 text-gold/80">Only 4 one-line details — nothing extra.</p>
+          <div className="mt-6 grid gap-5">
+            <label className={label}>Name
               <input className={field('name')} value={f.name} onChange={e => set('name', e.target.value)} autoComplete="name" placeholder="Your full name" />{errText('name')}</label>
-            <label className={label}>Mobile / WhatsApp number
+            <label className={label}>Phone / WhatsApp
               <input className={field('phone')} inputMode="numeric" maxLength={10} value={f.phone} onChange={e => set('phone', e.target.value.replace(/\D/g, ''))} autoComplete="tel" placeholder="10-digit number" />{errText('phone')}</label>
-            <label className={`${label} sm:col-span-2`}>Full address
-              <textarea className={field('address')} rows={3} value={f.address} onChange={e => set('address', e.target.value)} autoComplete="street-address" placeholder="House no, street, area, landmark" />{errText('address')}</label>
-            <label className={label}>City<input className={field('city')} value={f.city} onChange={e => set('city', e.target.value)} autoComplete="address-level2" />{errText('city')}</label>
-            <label className={label}>State<input className={field('state')} value={f.state} onChange={e => set('state', e.target.value)} autoComplete="address-level1" />{errText('state')}</label>
-            <label className={label}>PIN code
-              <input className={field('pin')} inputMode="numeric" maxLength={6} value={f.pin} onChange={e => set('pin', e.target.value.replace(/\D/g, ''))} autoComplete="postal-code" placeholder="6-digit PIN" />{errText('pin')}</label>
-            <label className={label}>Note (optional)
-              <input className={field('note')} value={f.note} onChange={e => set('note', e.target.value)} placeholder="Air fryer model / size" /></label>
+            <label className={label}>Address (one line)
+              <input className={field('address')} value={f.address} onChange={e => set('address', e.target.value)} autoComplete="street-address" placeholder="House no, street, area, landmark" />{errText('address')}</label>
+            <label className={label}>City + PIN code (one line)
+              <input className={field('cityPin')} value={f.cityPin} onChange={e => set('cityPin', e.target.value)} autoComplete="postal-code" placeholder="e.g. Hyderabad 500049" />{errText('cityPin')}</label>
           </div>
           {tried && Object.keys(errors).length > 0 && <p role="alert" className="mt-6 rounded-[10px] bg-red-50 px-4 py-3 font-bold text-red-900">Please fix the highlighted fields above.</p>}
           <button onClick={next} className="btn btn-gold mt-8 w-full !min-h-14 text-lg">Continue to payment <ArrowRight size={17} /></button>
@@ -561,7 +560,7 @@ function Checkout() {
         {step === 2 && <>
           <h2 className="font-serif text-4xl text-gold">Pay by UPI</h2>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border hairline bg-cream px-4 py-3.5">
-            <p className="text-gold"><strong>{f.name}</strong> · {f.phone}<br /><span className="text-sm">{f.address}, {f.city}, {f.state} {f.pin}</span></p>
+            <p className="text-gold"><strong>{f.name}</strong> · {f.phone}<br /><span className="text-sm">{f.address}, {f.cityPin}</span></p>
             <button onClick={() => setStep(1)} className="font-bold text-gold underline underline-offset-4">Edit details</button>
           </div>
           <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>{inr(total)}</strong> ({priceText(p)} × {qty}).</> : ' Confirm the amount on WhatsApp before paying.'}</p>
@@ -594,7 +593,7 @@ function Checkout() {
           <dl className="mx-auto mt-7 max-w-sm space-y-2 rounded-[14px] border hairline bg-cream p-5 text-left text-gold">
             <div className="flex justify-between"><dt>Product</dt><dd className="font-bold">{p.name} × {qty}</dd></div>
             <div className="flex justify-between"><dt>UTR</dt><dd className="font-bold tracking-wider">{utr}</dd></div>
-            <div className="flex justify-between"><dt>Deliver to</dt><dd className="font-bold">{f.city} {f.pin}</dd></div>
+            <div className="flex justify-between gap-4"><dt>Deliver to</dt><dd className="text-right font-bold">{f.cityPin}</dd></div>
           </dl>
           <a href="/" className="btn btn-gold mt-8">Back to home</a>
         </div>}
@@ -637,10 +636,10 @@ function ProductsPage() {
         <ProductPanel p={products[0]} /><ProductPanel p={products[1]} />
       </div>
       <Reveal className="mx-auto mt-14 max-w-3xl"><SizeFinder /></Reveal>
-    </section><ImageGallery compact /></>
+    </section><Measurements /><ImageGallery compact /></>
 }
 function How() {
-  return <><Head t="Size guide" s="Most liner problems are size problems. Measure the inside of your basket before ordering." />
+  return <><Head t="Size guide" s="Most liner problems are size problems. Measure the inside of your basket before ordering." /><Measurements />
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-8 lg:py-20">
       <div className="grid gap-6 sm:grid-cols-2">
         {products.map(p => <Reveal key={p.slug}><article className="overflow-hidden rounded-[12px] border hairline bg-milk">
@@ -662,7 +661,7 @@ function How() {
       <Reveal><div className="mt-10 grid gap-4 sm:grid-cols-3">
         {[['/img/v15/pair-taupe.webp', 'Place the liner in the basket'], ['/img/v15/round-wings.webp', 'Cook without basket drips'], ['/img/v15/round-hand.webp', 'Wash, dry and fold away']].map(([src, alt]) =>
           <figure key={src} className="img-zoom overflow-hidden rounded-[12px] border hairline bg-[#eadfc9]">
-            <img src={src} alt={alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            <img src={src} alt={alt} className="aspect-[4/3] w-full object-contain p-3" loading="lazy" />
             <figcaption className="bg-milk px-4 py-3 font-serif text-[19px] text-gold">{alt}</figcaption>
           </figure>)}
       </div></Reveal>
@@ -714,7 +713,7 @@ function About() {
       <div className="mb-12 grid gap-4 sm:grid-cols-3">
         {[['/img/v15/round-wings.webp', 'Round liner with food'], ['/img/v15/square-fries.webp', 'Square liner with food'], ['/img/v15/closeup-white.webp', 'Liner handles and depth']].map(([src, alt]) =>
           <figure key={src} className="img-zoom overflow-hidden rounded-[12px] border hairline bg-[#eadfc9]">
-            <img src={src} alt={alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            <img src={src} alt={alt} className="aspect-[4/3] w-full object-contain p-3" loading="lazy" />
           </figure>)}
       </div>
       <CompanyTable rows={company} />
@@ -733,8 +732,8 @@ function Contact() {
   return <><Head t="Contact" s="Orders and questions are handled on WhatsApp — no call option." />
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-8 lg:py-20">
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
-        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/round-wings.webp" alt="Morphera Home round liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
-        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/square-fries.webp" alt="Morphera Home square liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
+        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/round-wings.webp" alt="Morphera Home round liner with cooked food" className="aspect-[16/9] w-full object-contain p-3" loading="lazy" /></figure>
+        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/square-fries.webp" alt="Morphera Home square liner with cooked food" className="aspect-[16/9] w-full object-contain p-3" loading="lazy" /></figure>
       </div>
       <CompanyTable rows={company.slice(1, 9)} />
       <div className="mt-10 flex flex-wrap gap-3">

@@ -314,3 +314,4 @@ html.motion.hero-ready .spec-in{animation:wordIn .8s cubic-bezier(.22,1,.36,1) b
 .brand-tm{font-size:.42em;letter-spacing:.08em;vertical-align:super;margin-left:.18em;color:#9a6a06;-webkit-text-fill-color:#9a6a06}
 .loader-word{font-size:clamp(30px,7.5vw,54px)}
 @media(max-width:420px){.brand-word{font-size:15px!important;letter-spacing:.06em}}
+@media(max-width:374px){.brand-word{font-size:13px!important;letter-spacing:.04em}.brand-mark img{height:26px!important}.nav-shell{gap:.5rem;padding-left:.75rem;padding-right:.75rem}.nav-buy{padding:.3rem .65rem .3rem .3rem}}
