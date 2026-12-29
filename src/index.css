@@ -315,3 +315,10 @@ html.motion.hero-ready .spec-in{animation:wordIn .8s cubic-bezier(.22,1,.36,1) b
 .loader-word{font-size:clamp(30px,7.5vw,54px)}
 @media(max-width:420px){.brand-word{font-size:15px!important;letter-spacing:.06em}}
 @media(max-width:374px){.brand-word{font-size:13px!important;letter-spacing:.04em}.brand-mark img{height:26px!important}.nav-shell{gap:.5rem;padding-left:.75rem;padding-right:.75rem}.nav-buy{padding:.3rem .65rem .3rem .3rem}}
+
+/* v24: header/loader fit at 320-430px */
+@media(max-width:560px){.brand-sub{display:none}.brand-word{font-size:16px!important;letter-spacing:.07em}}
+@media(max-width:420px){.loader-word{font-size:clamp(24px,7vw,30px);letter-spacing:.1em;padding-left:.1em}.loader-sub{letter-spacing:.22em;padding-left:.22em}}
+@media(max-width:420px){.brand-word{font-size:15px!important;letter-spacing:.06em}}
+@media(max-width:374px){.brand-word{font-size:13px!important;letter-spacing:.04em}}
+@media(max-width:374px){.nav-shell{padding-left:.65rem;padding-right:.65rem;gap:.4rem}}

@@ -89,7 +89,7 @@ function Header({ path }: { path: string }) {
           <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} className={linkCls('/contact')}>Contact</a>
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <a href="/checkout" className="nav-buy"><span className="nav-buy-icon"><ShoppingCart size={15} /></span><span className="hidden min-[420px]:inline">Buy now</span><span className="min-[420px]:hidden">Buy</span></a>
+          <a href="/checkout" className="nav-buy"><span className="nav-buy-icon"><ShoppingCart size={15} /></span><span className="hidden min-[480px]:inline">Buy now</span><span className="min-[480px]:hidden">Buy</span></a>
           <button onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} className="nav-menu-btn lg:hidden">{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
@@ -105,7 +105,10 @@ function Header({ path }: { path: string }) {
 }
 
 function AmazonButtons({ className = '' }: { className?: string }) {
-  return <>{CONFIG.AMAZON_URLS.map((url, i) => <a key={url} href={url} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>Amazon listing {i + 1} <ArrowUpRight size={14} /></a>)}</>
+  return <>
+    <a href={CONFIG.AMAZON_ROUND_URL} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>Round on Amazon <ArrowUpRight size={14} /></a>
+    <a href={CONFIG.AMAZON_SQUARE_URL} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>Square on Amazon <ArrowUpRight size={14} /></a>
+  </>
 }
 function BuyButtons({ p, compact = false }: { p: P; compact?: boolean }) {
   return <div>
@@ -113,7 +116,7 @@ function BuyButtons({ p, compact = false }: { p: P; compact?: boolean }) {
       <a href={`/checkout?product=${p.slug}`} className="btn btn-gold">Buy now · {priceText(p)} <ArrowRight size={15} /></a>
       <AmazonButtons />
     </div>
-    <p className="mt-2 text-[13px] leading-relaxed text-gold/80">Two Amazon listings are linked above — open each listing to confirm the shape before ordering on Amazon.</p>
+    <p className="mt-2 text-[13px] leading-relaxed text-gold/80">On Amazon: use “Round on Amazon” for the round liner and “Square on Amazon” for the square liner.</p>
   </div>
 }
 
@@ -403,7 +406,7 @@ function Home(){
 const faqs: [string,string][] = [
   ['Which size should I buy?','Round basket: Round Liner Ø 220 mm, fits 5L+. Square basket: Square Liner 22 × 23 cm (19 × 19 cm base), fits 5.5L+. Measure the inside first and use the compatibility checker.'],
   ['What does platinum-cure mean?','Morphera Home describes the liner as premium platinum-cure, LFGB, 100% food-grade silicone. It is BPA free and heat resistant up to 220°C. Use it only within the stated temperature and follow the care and safety guidance.'],
-  ['Can I order on Amazon?','Yes — two Amazon listings are linked from the product and buy sections. Open each listing and confirm the round or square shape on Amazon before ordering.'],
+  ['Can I order on Amazon?','Yes — use the “Round on Amazon” button for the round liner and the “Square on Amazon” button for the square liner, linked from the product and buy sections.'],
   ['Will masala or turmeric stain it?','Strong spices and turmeric can leave colour or odour on silicone over time. Wash promptly after cooking, avoid sharp scrubbers, and dry fully. A light colour change does not by itself mean the liner has stopped working; stop using it if it is cut, torn or damaged.'],
   ['Do you take bulk or business orders?','Yes. For bulk, reseller or business enquiries, contact the operator TARAPRIME GLOBAL at taraprimeglobal@gmail.com or WhatsApp Morphera Home with quantity, city and GST details if a GST invoice is needed. Pricing and invoice details are confirmed before payment.'],
   ['How does ordering work?','Buy now: delivery details, UPI QR payment, UTR number, submit to WhatsApp. Morphera Home confirms the order after payment verification.'],
@@ -481,17 +484,23 @@ function ProductPage({ p }: { p: P }) {
 function Checkout() {
   const q = new URLSearchParams(location.search)
   const initial = products.find(p => p.slug === q.get('product')) || products[0]
-  const [slug, setSlug] = useState(initial.slug); const [qty, setQty] = useState(1)
+  const [qtys, setQtys] = useState<Record<string, number>>(() => Object.fromEntries(products.map(x => [x.slug, x.slug === initial.slug ? 1 : 0])))
   const [f, setF] = useState({ name: '', phone: '', address: '', cityPin: '' })
   const [utr, setUtr] = useState(''); const [step, setStep] = useState(1); const [qr, setQr] = useState('')
   const [tried, setTried] = useState(false); const [utrTried, setUtrTried] = useState(false)
-  const p = products.find(x => x.slug === slug)!; const total = p.price ? p.price * qty : null
+  const selected = products.filter(x => (qtys[x.slug] || 0) > 0)
+  const totalQty = selected.reduce((sum, x) => sum + qtys[x.slug], 0)
+  const total = selected.length && selected.every(x => x.price) ? selected.reduce((sum, x) => sum + (x.price! * qtys[x.slug]), 0) : null
+  const orderLines = selected.map(x => `${x.name} (${x.size}, ${x.fit}) × ${qtys[x.slug]}${x.price ? ` — ${inr(x.price * qtys[x.slug])}` : ''}`)
+  const setQtyFor = (slug: string, next: number) => setQtys(prev => ({ ...prev, [slug]: Math.max(0, Math.min(10, next)) }))
+  const toggleProduct = (slug: string) => setQtys(prev => ({ ...prev, [slug]: (prev[slug] || 0) > 0 ? 0 : 1 }))
   const upiLink = useMemo(() => upiReady()
-    ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera Home ' + p.name + ' x' + qty)}`
-    : 'Morphera Home — UPI ID pending. Please confirm payment on WhatsApp.', [p, qty, total])
+    ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera Home ' + selected.map(x => `${x.name} x${qtys[x.slug]}`).join(', '))}`
+    : 'Morphera Home — UPI ID pending. Please confirm payment on WhatsApp.', [qtys, total])
   useEffect(() => { QRCode.toDataURL(upiLink, { width: 520, margin: 2, color: { dark: '#000000', light: '#ffffff' } }).then(setQr).catch(() => setQr('')) }, [upiLink])
   const set = (k: string, v: string) => setF({ ...f, [k]: v })
   const errors: Record<string, string> = {}
+  if (!selected.length) errors.selection = 'Select at least one liner — Round, Square, or both'
   if (f.name.trim().length < 3) errors.name = 'Enter your full name'
   if (!/^[6-9]\d{9}$/.test(f.phone.trim())) errors.phone = 'Enter a valid 10-digit mobile number starting 6–9'
   if (f.address.trim().length < 10) errors.address = 'Enter address in one line — house no, street, area'
@@ -500,7 +509,7 @@ function Checkout() {
   const next = () => { setTried(true); if (!Object.keys(errors).length) { setStep(2); scrollTo(0, 0) } }
   const submit = () => {
     setUtrTried(true); if (!utrOk) return
-    const msg = `New Morphera Home order\n\nProduct: ${p.name} (${p.size}, ${p.fit})\nQuantity: ${qty}\n${total ? `Amount paid: ${inr(total)}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity & PIN: ${f.cityPin}\n\nPlease confirm my order.`
+    const msg = `New Morphera Home order\n\nProducts:\n${orderLines.map(line => `- ${line}`).join('\n')}\nTotal quantity: ${totalQty}\n${total ? `Amount paid: ${inr(total)}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity & PIN: ${f.cityPin}\n\nPlease confirm my order.`
     window.open(wa(msg), '_blank'); setStep(3); scrollTo(0, 0)
   }
   const field = (k: string) => `mt-1.5 w-full rounded-[10px] border bg-cream px-4 py-3.5 text-lg text-gold outline-none transition placeholder:text-gold/40 focus:border-goldbright focus:ring-2 focus:ring-goldbg/60 ${tried && errors[k] ? 'border-red-700' : 'hairline'}`
@@ -522,25 +531,34 @@ function Checkout() {
     <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_360px]">
       <div key={step} className="swap-in order-2 rounded-[18px] border hairline bg-milk p-5 shadow-[0_24px_60px_rgba(90,64,20,.14)] sm:p-10 lg:order-1">
         {step === 1 && <>
-          <h2 className="font-serif text-4xl text-gold">Choose your liner</h2>
-          <div className="mt-6 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Product">
-            {products.map(x => <button key={x.slug} type="button" role="radio" aria-checked={slug === x.slug} onClick={() => setSlug(x.slug)}
-              className={`overflow-hidden rounded-[14px] border-2 text-left transition ${slug === x.slug ? 'border-goldbright bg-cream shadow-lg' : 'hairline bg-cream/60 opacity-80 hover:opacity-100'}`}>
-              <span className="block bg-[#eadfc9]"><img src={x.img} alt="" className="aspect-[4/3] w-full object-contain p-3" /></span>
-              <span className="block p-3.5">
-                <span className="flex items-center justify-between gap-2 font-serif text-xl text-gold">{x.name}{slug === x.slug && <span className="grid h-6 w-6 place-items-center rounded-full bg-goldbg text-black"><Check size={14} /></span>}</span>
-                <span className="mt-1 block text-sm leading-snug text-gold/80">{x.oneLiner}</span>
-                <span className="mt-1 block text-sm font-bold text-gold">{priceText(x)}</span>
-              </span></button>)}
+          <h2 className="font-serif text-4xl text-gold">Choose your liners</h2>
+          <p className="mt-2 text-gold/80">Select one or both — tick Round, Square, or both, then set quantity for each.</p>
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Products — select one or both">
+            {products.map(x => { const q = qtys[x.slug] || 0; const isSelected = q > 0; return <article key={x.slug}
+              className={`min-w-0 overflow-hidden rounded-[14px] border-2 transition ${isSelected ? 'border-goldbright bg-cream shadow-lg' : 'hairline bg-cream/60'}`}>
+              <button type="button" role="checkbox" aria-checked={isSelected} aria-label={`${isSelected ? 'Remove' : 'Add'} ${x.name}`} onClick={() => toggleProduct(x.slug)} className="block w-full text-left">
+                <span className="relative block bg-[#eadfc9]"><img src={x.img} alt="" className="aspect-[4/3] w-full object-contain p-3" />
+                  <span aria-hidden="true" className={`absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-[7px] border-2 shadow ${isSelected ? 'border-goldbright bg-goldbg text-black' : 'border-gold/50 bg-white/90 text-transparent'}`}><Check size={17} strokeWidth={3.5} /></span>
+                </span>
+                <span className="block p-3 sm:p-3.5">
+                  <span className="block font-serif text-xl leading-tight text-gold">{x.name}</span>
+                  <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${isSelected ? 'bg-goldbg text-black' : 'border hairline text-gold/75'}`}>{isSelected ? '✓ Selected' : 'Tap to add'}</span>
+                  <span className="mt-1.5 block text-sm leading-snug text-gold/80">{x.oneLiner}</span>
+                  <span className="mt-1 block text-sm font-bold text-gold">{priceText(x)} each</span>
+                </span>
+              </button>
+              <div className="flex items-center justify-center gap-1 border-t hairline px-2 py-2.5 min-[380px]:justify-between sm:px-3.5">
+                <span className="hidden text-sm font-bold text-gold min-[380px]:inline">Qty</span>
+                <span className="flex items-center gap-1.5 sm:gap-2">
+                  <button type="button" aria-label={`Decrease ${x.name} quantity`} onClick={() => setQtyFor(x.slug, q - 1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border hairline text-lg font-bold text-gold disabled:opacity-40" disabled={q <= 0}>−</button>
+                  <strong className="w-5 text-center text-lg text-gold min-[380px]:w-6" aria-live="polite" aria-label={`${x.name} quantity ${q}`}>{q}</strong>
+                  <button type="button" aria-label={`Increase ${x.name} quantity`} onClick={() => setQtyFor(x.slug, q + 1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-goldbg text-lg font-bold text-black disabled:opacity-40" disabled={q >= 10}>+</button>
+                </span>
+              </div>
+            </article> })}
           </div>
-          <div className="mt-6 flex items-center justify-between rounded-[14px] border hairline bg-cream px-4 py-3">
-            <span className="font-bold text-gold">Quantity</span>
-            <span className="flex items-center gap-3">
-              <button type="button" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-10 w-10 place-items-center rounded-full border hairline text-xl font-bold text-gold disabled:opacity-40" disabled={qty <= 1}>−</button>
-              <strong className="w-8 text-center text-xl text-gold" aria-live="polite">{qty}</strong>
-              <button type="button" aria-label="Increase quantity" onClick={() => setQty(Math.min(10, qty + 1))} className="grid h-10 w-10 place-items-center rounded-full bg-goldbg text-xl font-bold text-black disabled:opacity-40" disabled={qty >= 10}>+</button>
-            </span>
-          </div>
+          {tried && errors.selection && <p role="alert" className="mt-4 rounded-[10px] bg-red-50 px-4 py-3 font-bold text-red-900">{errors.selection}</p>}
+          {selected.length > 0 && <p className="mt-4 rounded-[10px] bg-cream px-4 py-3 font-bold text-gold" aria-live="polite">{selected.map(x => `${x.name} × ${qtys[x.slug]}`).join(' + ')}{total ? ` = ${inr(total)}` : ''}</p>}
           <h2 className="mt-10 font-serif text-4xl text-gold">Delivery details</h2>
           <p className="mt-2 text-gold/80">Only 4 one-line details — nothing extra.</p>
           <div className="mt-6 grid gap-5">
@@ -563,7 +581,7 @@ function Checkout() {
             <p className="text-gold"><strong>{f.name}</strong> · {f.phone}<br /><span className="text-sm">{f.address}, {f.cityPin}</span></p>
             <button onClick={() => setStep(1)} className="font-bold text-gold underline underline-offset-4">Edit details</button>
           </div>
-          <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>{inr(total)}</strong> ({priceText(p)} × {qty}).</> : ' Confirm the amount on WhatsApp before paying.'}</p>
+          <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>{inr(total)}</strong> ({selected.map(x => `${x.name} ${priceText(x)} × ${qtys[x.slug]}`).join(' + ')}).</> : ' Confirm the amount on WhatsApp before paying.'}</p>
           {!upiReady() && <p role="alert" className="mt-5 rounded-[12px] bg-black px-5 py-4 text-center font-bold leading-relaxed text-goldbg">UPI ID pending from company — do not pay yet. Confirm payment on WhatsApp first; the QR activates once Morphera Home shares its UPI ID.</p>}
           <div className="relative mx-auto mt-8 w-fit rounded-[18px] border-2 border-goldbright/60 bg-white p-5 shadow-[0_20px_50px_rgba(90,64,20,.18)]">
             {qr && <img src={qr} alt={upiReady() ? 'UPI payment QR code' : 'Placeholder QR — UPI ID pending'} className={`h-64 w-64 ${upiReady() ? '' : 'opacity-30 blur-[1px]'}`} />}
@@ -574,7 +592,7 @@ function Checkout() {
                 <p className="text-gold">UPI ID: <strong>{CONFIG.UPI_ID}</strong> · {CONFIG.UPI_PAYEE_NAME}</p>
                 <a href={upiLink} className="btn btn-line mx-auto mt-4 flex w-fit">Open UPI app to pay</a>
               </div>
-            : <a href={wa(`Hi Morphera Home, I want to order ${p.name} x${qty}. Please confirm the amount and payment details.`)} target="_blank" rel="noreferrer" className="btn btn-gold mx-auto mt-6 flex w-fit"><MessageCircle size={17} /> Confirm payment on WhatsApp</a>}
+            : <a href={wa(`Hi Morphera Home, I want to order:\n${orderLines.map(line => `- ${line}`).join('\n')}\n${total ? `Total: ${inr(total)}\n` : ''}Please confirm the amount and payment details.`)} target="_blank" rel="noreferrer" className="btn btn-gold mx-auto mt-6 flex w-fit"><MessageCircle size={17} /> Confirm payment on WhatsApp</a>}
           <div className="mt-10 border-t hairline pt-8">
             <label className={label}>UTR / reference number after payment
               <input className={`${field('utr')} tracking-[.18em] ${utrTried && !utrOk ? '!border-red-700' : ''} ${utrOk ? '!border-green-700' : ''}`}
@@ -591,7 +609,8 @@ function Checkout() {
           <h2 className="mt-6 font-serif text-5xl text-gold">Order sent to WhatsApp</h2>
           <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gold">Press send in WhatsApp if the message is not sent yet. Morphera Home will verify your UTR and confirm dispatch in chat.</p>
           <dl className="mx-auto mt-7 max-w-sm space-y-2 rounded-[14px] border hairline bg-cream p-5 text-left text-gold">
-            <div className="flex justify-between"><dt>Product</dt><dd className="font-bold">{p.name} × {qty}</dd></div>
+            {selected.map(x => <div key={x.slug} className="flex justify-between gap-4"><dt>{x.name}</dt><dd className="font-bold">× {qtys[x.slug]}{x.price ? ` · ${inr(x.price * qtys[x.slug])}` : ''}</dd></div>)}
+            {total ? <div className="flex justify-between border-t hairline pt-2"><dt>Total</dt><dd className="font-bold">{inr(total)}</dd></div> : null}
             <div className="flex justify-between"><dt>UTR</dt><dd className="font-bold tracking-wider">{utr}</dd></div>
             <div className="flex justify-between gap-4"><dt>Deliver to</dt><dd className="text-right font-bold">{f.cityPin}</dd></div>
           </dl>
@@ -600,18 +619,22 @@ function Checkout() {
       </div>
       <aside className="order-1 min-w-0 rounded-[18px] border hairline bg-milk p-4 shadow-[0_24px_60px_rgba(90,64,20,.14)] sm:p-7 lg:order-2 lg:sticky lg:top-28">
         <h2 className="font-serif text-3xl text-gold">Order summary</h2>
-        <div className="mt-5 flex items-start gap-3 min-[380px]:gap-4 lg:block">
-          <div className="aspect-square w-[72px] shrink-0 self-start overflow-hidden rounded-[14px] bg-[#eadfc9] min-[380px]:w-28 lg:w-full lg:aspect-[4/3]">
-            <img src={p.img} alt={p.name} className="h-full w-full object-contain p-2.5 lg:p-4" /></div>
-          <dl className="min-w-0 flex-1 text-gold lg:mt-5">
-            <div><dt className="font-serif text-xl leading-tight min-[380px]:text-[22px]">{p.name}</dt>
-              <dd className="mt-1 text-sm leading-snug min-[380px]:text-[15px] opacity-90">{p.oneLiner}</dd></div>
-            <div className="mt-3 flex items-baseline justify-between gap-4"><dt>Price</dt><dd className="font-bold">{priceText(p)}</dd></div>
-            <div className="mt-2 flex items-baseline justify-between gap-4"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
-            <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t hairline pt-3 text-base min-[380px]:text-lg"><dt>Amount</dt><dd className="whitespace-nowrap font-bold">{total ? inr(total) : 'On WhatsApp'}</dd></div>
-          </dl>
-        </div>
-        {!total && <p className="mt-3 rounded-[10px] bg-cream px-3.5 py-2.5 text-sm font-bold text-gold">Price is confirmed on WhatsApp before you pay — no hidden amount.</p>}
+        {selected.length ? <ul className="mt-5 space-y-4">
+          {selected.map(x => <li key={x.slug} className="flex items-start gap-3">
+            <span className="block aspect-square w-14 shrink-0 overflow-hidden rounded-[12px] bg-[#eadfc9] min-[380px]:w-16">
+              <img src={x.img} alt={x.name} className="h-full w-full object-contain p-1.5" /></span>
+            <dl className="min-w-0 flex-1 text-gold">
+              <div><dt className="font-serif text-xl leading-tight">{x.name}</dt>
+                <dd className="mt-0.5 text-sm leading-snug opacity-90">{x.oneLiner}</dd></div>
+              <div className="mt-1.5 flex items-baseline justify-between gap-3 text-[15px]"><dt>{priceText(x)} × {qtys[x.slug]}</dt><dd className="whitespace-nowrap font-bold">{x.price ? inr(x.price * qtys[x.slug]) : 'On WhatsApp'}</dd></div>
+            </dl>
+          </li>)}
+        </ul> : <p className="mt-5 rounded-[10px] bg-cream px-3.5 py-3 font-bold text-gold">No liner selected yet — tick Round, Square, or both.</p>}
+        <dl className="mt-4 text-gold">
+          <div className="flex items-baseline justify-between gap-4"><dt>Total quantity</dt><dd className="font-bold">{totalQty}</dd></div>
+          <div className="mt-2 flex items-baseline justify-between gap-4 border-t hairline pt-3 text-lg"><dt>Amount</dt><dd className="whitespace-nowrap font-bold">{total ? inr(total) : selected.length ? 'On WhatsApp' : '—'}</dd></div>
+        </dl>
+        {selected.length > 0 && !total && <p className="mt-3 rounded-[10px] bg-cream px-3.5 py-2.5 text-sm font-bold text-gold">Price is confirmed on WhatsApp before you pay — no hidden amount.</p>}
         <ul className="mt-5 space-y-2.5 border-t hairline pt-5 text-gold">
           <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 shrink-0 text-goldbright" size={19} /> 100% food-grade platinum-cure silicone</li>
           <li className="flex gap-2.5"><Flame className="mt-0.5 shrink-0 text-goldbright" size={19} /> Heat resistant up to 220°C · BPA free</li>
