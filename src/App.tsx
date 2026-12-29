@@ -6,12 +6,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const wa = (m: string) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m)}`
-type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; gallery: string[]; desc: string }
+type P = { slug: string; name: string; shape: string; size: string; fit: string; price: number | null; img: string; food: string; gallery: string[]; desc: string; oneLiner: string }
 const products: P[] = [
-  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v15/round-folded-white.webp', food: '/img/v15/round-wings.webp', gallery: ['/img/v15/round-folded-white.webp', '/img/v15/round-basket.webp', '/img/v15/round-wings.webp', '/img/v15/round-hand.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.' },
-  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/v15/square-folded-white.webp', food: '/img/v15/square-fries.webp', gallery: ['/img/v15/square-folded-white.webp', '/img/v15/square-basket.webp', '/img/v15/square-fries.webp', '/img/v15/square-mug.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.' },
+  { slug: 'round-liner', name: 'Round Liner', shape: 'Round basket', size: 'Ø 220 mm', fit: 'Fits 5L+ air fryers', price: CONFIG.PRICE_ROUND, img: '/img/v15/round-folded-white.webp', food: '/img/v15/round-wings.webp', gallery: ['/img/v15/round-folded-white.webp', '/img/v15/round-basket.webp', '/img/v15/round-wings.webp', '/img/v15/round-hand.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For round baskets. 60 mm deep, side handles, raised ribbed base.', oneLiner: 'Round Ø 220 mm liner for 5L+ baskets — cook crisp, lift clean.' },
+  { slug: 'square-liner', name: 'Square Liner', shape: 'Square basket', size: '22 × 23 cm', fit: 'Fits 5.5L+ air fryers', price: CONFIG.PRICE_SQUARE, img: '/img/v15/square-folded-white.webp', food: '/img/v15/square-fries.webp', gallery: ['/img/v15/square-folded-white.webp', '/img/v15/square-basket.webp', '/img/v15/square-fries.webp', '/img/v15/square-mug.webp', '/img/v15/closeup-white.webp', '/img/v15/pair-hand.webp', '/img/v15/pair-taupe.webp'], desc: 'For square baskets. 19 × 19 cm base, 60 mm deep, side handles.', oneLiner: 'Square 22 × 23 cm liner for 5.5L+ baskets — more room, less cleanup.' },
 ]
-const priceText = (p: P) => p.price ? `₹${p.price}` : 'Price confirmed on WhatsApp'
+const priceText = (p: P) => p.price ? `₹${p.price}/-` : 'Price confirmed on WhatsApp'
+const inr = (n:number) => `₹${n.toLocaleString('en-IN')}/-`
 
 function useInView<T extends HTMLElement>(threshold = .12) {
   const ref = useRef<T>(null)
@@ -55,11 +56,11 @@ function Marquee() {
 }
 
 function Logo({ footer = false }: { footer?: boolean }) {
-  return <a href="/" className="brand-logo group flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Morphera Home">
+  return <a href="/" className="brand-logo group flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Morphera Home TM">
     <span className="brand-mark"><img src="/img/logo-mark-gold.png" alt="" className={footer ? 'h-12 w-auto object-contain' : 'h-9 w-auto object-contain sm:h-11'} /></span>
     <span className="leading-none">
-      <span className={`brand-word block font-serif ${footer ? 'text-[30px]' : 'text-[19px] sm:text-[26px]'}`}>MORPHERA</span>
-      <span className="brand-sub mt-1 block">Home &amp; Kitchen Essentials</span>
+      <span className={`brand-word block font-serif ${footer ? 'text-[30px]' : 'text-[19px] sm:text-[26px]'}`}>MORPHERA HOME<sup className="brand-tm">TM</sup></span>
+      <span className="brand-sub mt-1 block">Premium Home &amp; Kitchen Essentials</span>
     </span>
   </a>
 }
@@ -103,10 +104,16 @@ function Header({ path }: { path: string }) {
   </>
 }
 
+function AmazonButtons({ className = '' }: { className?: string }) {
+  return <>{CONFIG.AMAZON_URLS.map((url, i) => <a key={url} href={url} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>Amazon listing {i + 1} <ArrowUpRight size={14} /></a>)}</>
+}
 function BuyButtons({ p, compact = false }: { p: P; compact?: boolean }) {
-  return <div className="flex flex-wrap gap-2 sm:gap-3">
-    <a href={`/checkout?product=${p.slug}`} className="btn btn-gold">Buy now <ArrowRight size={15} /></a>
-    <a href={CONFIG.AMAZON_URL || wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className="btn btn-line">Amazon <ArrowUpRight size={14} /></a>
+  return <div>
+    <div className="flex flex-wrap gap-2 sm:gap-3">
+      <a href={`/checkout?product=${p.slug}`} className="btn btn-gold">Buy now · {priceText(p)} <ArrowRight size={15} /></a>
+      <AmazonButtons />
+    </div>
+    <p className="mt-2 text-[13px] leading-relaxed text-gold/80">Two Amazon listings are linked above — open each listing to confirm the shape before ordering on Amazon.</p>
   </div>
 }
 
@@ -121,16 +128,16 @@ function ProductPanel({ p }: { p: P; flip?: boolean }) {
     <p className="mt-3 text-[15px] leading-relaxed text-gold">{p.desc}</p>
     <div className="mt-6 grid grid-cols-3 gap-2" aria-label={`${p.name} more photos`}>
       {p.gallery.slice(1, 4).map((g, i) => <a key={g} href={`/products/${p.slug}`} className="img-zoom overflow-hidden rounded-[8px] bg-[#eadfc9]">
-        <img src={g} alt={`${p.name} view ${i + 2}`} className="aspect-[4/3] w-full object-cover" loading="lazy" /></a>)}
+        <img src={g} alt={`${p.name} view ${i + 2}`} className="aspect-[4/3] w-full object-contain p-2" loading="lazy" /></a>)}
     </div>
-    <p className="mt-4 font-normal text-gold">{priceText(p)}</p>
+    <p className="mt-5 font-serif text-[30px] leading-none text-gold">Price: {priceText(p)}</p><p className="mt-2 text-[15px] text-gold">{p.oneLiner}</p>
     <div className="mt-auto pt-7"><BuyButtons p={p} compact /></div>
     <a href={`/products/${p.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-normal text-gold underline decoration-goldbright underline-offset-6">All photos &amp; details <ArrowRight size={15} /></a>
   </article></Reveal>
 }
 
 const features = [
-  [BadgeCheck, 'LFGB certified', 'Premium LFGB silicone, as stated by Morphera'],
+  [BadgeCheck, 'LFGB certified', 'Premium LFGB silicone, as stated by Morphera Home'],
   [ShieldCheck, '100% food-grade', 'Premium platinum-cure silicone'],
   [Flame, 'Up to 220°C', 'Heat resistant for daily cooking'],
   [Leaf, 'BPA free', 'Made for food contact'],
@@ -203,12 +210,36 @@ function ImageGallery({ compact = false }: { compact?: boolean }) {
     <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([src, title, caption], i) => <Reveal key={src} variant="clip" delay={i * 90} className={i === 0 && !compact ? 'sm:col-span-2 lg:col-span-1' : ''}>
         <figure className="img-zoom group overflow-hidden rounded-[12px] border hairline bg-[#eadfc9]">
-          <img src={src} alt={title} className="parallax-img aspect-[4/3] w-full object-cover" loading="lazy" />
+          <img src={src} alt={title} className="parallax-img aspect-[4/3] w-full object-contain p-3" loading="lazy" />
           <figcaption className="bg-milk px-5 py-4">
             <strong className="font-serif text-[21px] font-normal text-gold">{title}</strong>
             <span className="mt-1 block text-sm leading-relaxed text-gold">{caption}</span>
           </figcaption>
         </figure></Reveal>)}
+    </div>
+  </section>
+}
+
+function Measurements() {
+  const cards = [
+    { p: products[0], title: 'Round measurements', dims: [['Diameter', 'Ø 220 mm'], ['Depth', '60 mm'], ['Fits', '5L+ round baskets']], shape: <svg viewBox="0 0 260 190" role="img" aria-label="Round liner diameter 220 millimetres and depth 60 millimetres" className="mx-auto w-full max-w-[300px]"><circle cx="130" cy="82" r="62" fill="#171310"/><circle cx="130" cy="82" r="46" fill="none" stroke="#d9a92f" strokeWidth="3" strokeDasharray="5 6"/><path d="M68 82h124" stroke="#f6d878" strokeWidth="2"/><path d="M68 76v12M192 76v12" stroke="#f6d878" strokeWidth="2"/><text x="130" y="76" textAnchor="middle" fill="#fff7df" fontSize="17" fontWeight="700">Ø 220 mm</text><path d="M218 35v94" stroke="#9a6a06" strokeWidth="2"/><path d="M211 35h14M211 129h14" stroke="#9a6a06" strokeWidth="2"/><text x="232" y="86" fill="#6e4c07" fontSize="15" fontWeight="700" transform="rotate(90 232 86)">60 mm deep</text></svg> },
+    { p: products[1], title: 'Square measurements', dims: [['Top size', '22 × 23 cm'], ['Base', '19 × 19 cm'], ['Depth', '60 mm'], ['Fits', '5.5L+ square baskets']], shape: <svg viewBox="0 0 260 190" role="img" aria-label="Square liner 22 by 23 centimetres, 19 by 19 centimetre base and 60 millimetres deep" className="mx-auto w-full max-w-[300px]"><rect x="58" y="28" width="144" height="118" rx="24" fill="#171310"/><rect x="82" y="48" width="96" height="78" rx="16" fill="none" stroke="#d9a92f" strokeWidth="3" strokeDasharray="5 6"/><path d="M58 162h144" stroke="#9a6a06" strokeWidth="2"/><path d="M58 155v14M202 155v14" stroke="#9a6a06" strokeWidth="2"/><text x="130" y="185" textAnchor="middle" fill="#6e4c07" fontSize="16" fontWeight="700">22 × 23 cm</text><text x="130" y="91" textAnchor="middle" fill="#fff7df" fontSize="15" fontWeight="700">Base 19 × 19 cm</text><path d="M224 28v118" stroke="#9a6a06" strokeWidth="2"/><text x="240" y="91" fill="#6e4c07" fontSize="15" fontWeight="700" transform="rotate(90 240 91)">60 mm deep</text></svg> },
+  ]
+  return <section id="measurements" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-24">
+    <Reveal><div className="text-center"><p className="eyebrow text-goldbright">Measurements</p>
+      <h2 className="mt-4 font-serif text-[44px] leading-tight text-gold sm:text-6xl"><Letters text="Check the fit." /></h2>
+      <p className="mx-auto mt-5 max-w-[56ch] text-lg leading-relaxed text-gold">Measure the inside of your basket, not the outside. Leave a little space around the liner for hot air to circulate.</p></div></Reveal>
+    <div className="mt-12 grid gap-5 md:grid-cols-2">
+      {cards.map(({p,title,dims,shape}) => <Reveal key={p.slug}><article className="h-full overflow-hidden rounded-[20px] border hairline bg-milk">
+        <div className="grid sm:grid-cols-2">
+          <figure className="bg-[#eadfc9]"><img src={p.gallery[1]} alt={`${p.name} in the basket`} className="aspect-[4/3] h-full w-full object-contain p-4 sm:aspect-auto sm:min-h-[260px]" loading="lazy" /></figure>
+          <div className="flex items-center bg-cream p-5">{shape}</div>
+        </div>
+        <div className="p-6 sm:p-8"><h3 className="font-serif text-[32px] text-gold">{title}</h3>
+          <dl className="mt-5 divide-y divide-[rgba(122,96,58,.28)] border-y hairline">{dims.map(([k,v]) => <div key={k} className="flex items-baseline justify-between gap-5 py-3"><dt className="text-[12px] font-bold uppercase tracking-[.16em] text-goldbright">{k}</dt><dd className="text-right text-lg font-bold text-gold">{v}</dd></div>)}</dl>
+          <p className="mt-5 font-serif text-[26px] text-gold">Price: {priceText(p)}</p>
+        </div>
+      </article></Reveal>)}
     </div>
   </section>
 }
@@ -230,7 +261,7 @@ function Home(){
    <div className="hero-glow hero-glow-right" aria-hidden="true" />
    <div className="hero-ring" aria-hidden="true" />
    <div className="hero-copy relative z-10 mx-auto max-w-5xl">
-    <p className="eyebrow hero-eyebrow text-goldbright">Morphera Silicone Liner</p>
+    <p className="eyebrow hero-eyebrow text-goldbright">Morphera Home™ Silicone Liner</p>
     <h1 className="hero-title mt-5 font-serif text-[52px] leading-[1.02] text-gold sm:text-7xl lg:text-[96px]"><Letters text="Cook crisp." delay={90} /><br/><Letters text="Lift clean." delay={430} /></h1>
     <div className="hero-rule" aria-hidden="true"><i /></div>
     <p className="hero-sub mx-auto mt-6 max-w-[54ch] text-xl leading-relaxed text-gold"><Words text="Elevate your cooking. Simplify your cleanup. Engineered matte-black silicone liners for cleaner, crisper everyday cooking." delay={760} /></p>
@@ -240,7 +271,7 @@ function Home(){
     </div>
    </div>
    <figure className="hero-figure relative z-10 mx-auto mt-14 max-w-6xl overflow-hidden rounded-[24px] bg-[#eadfc9]">
-    <img src="/img/v15/pair-taupe.webp" alt="Morphera round and square silicone air fryer liners" className="hero-product aspect-[16/10] w-full object-cover sm:aspect-[16/8]"/>
+    <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square silicone air fryer liners" className="hero-product aspect-[16/10] w-full object-cover object-center sm:aspect-[16/8]"/>
     <span className="hero-sheen" aria-hidden="true" />
    </figure>
    <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-3 divide-x divide-[rgba(122,96,58,.34)] border-y hairline py-6">
@@ -260,7 +291,7 @@ function Home(){
   </section>
 
   <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
-   <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera</p>
+   <Reveal><p className="eyebrow text-center text-goldbright">Why Morphera Home</p>
     <h2 className="mt-4 text-center font-serif text-[40px] text-gold sm:text-5xl"><Letters text="Eight reasons it stays in the basket" /></h2></Reveal>
    <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
     {features.map(([Icon,t,d],i)=><Reveal key={t} delay={i*80}><div className="border-t hairline pt-6">
@@ -271,19 +302,19 @@ function Home(){
   </section>
 
   <Chapter id="design" eyebrow="Design" title="Shaped for the basket." copy="A 60 mm wall. Side handles. A raised ribbed base that lifts food above the drips. Nothing decorative. Everything earns its place."
-   img="/img/v15/closeup-white.webp" alt="Close-up of Morphera liner handles and depth">
+   img="/img/v15/closeup-white.webp" alt="Close-up of Morphera Home liner handles and depth">
    <ul className="mt-8 space-y-3 text-lg text-gold">
     {['Side handles for a controlled lift','Ribbed base keeps food above drips','Flexible walls fold for storage','Engineered thickness: 2.5 mm walls · 5 mm handles · 6 mm ridges'].map(x=><li key={x} className="flex gap-3"><Check className="mt-1 shrink-0 text-goldbright" size={19}/>{x}</li>)}
    </ul>
   </Chapter>
 
   <section className="px-5 sm:px-10"><figure className="img-zoom relative mx-auto max-w-7xl overflow-hidden rounded-[24px]">
-   <img src="/img/v15/round-wings.webp" alt="Food cooking in Morphera round liner" className="parallax-img aspect-[4/3] w-full scale-[1.08] object-cover sm:aspect-[16/7]" loading="lazy"/>
+   <img src="/img/v15/round-wings.webp" alt="Food cooking in Morphera Home round liner" className="parallax-img aspect-[4/3] w-full scale-[1.08] object-cover sm:aspect-[16/7]" loading="lazy"/>
    <figcaption className="float-caption absolute bottom-5 left-5 rounded-[12px] bg-goldbg px-5 py-3 font-serif text-[22px] text-black sm:bottom-8 sm:left-8">Dinner in. Drips contained.</figcaption>
   </figure></section>
 
   <Chapter id="cook" flip eyebrow="Cook" title="Heat, handled." copy="100% food-grade, BPA-free platinum-cure silicone, heat resistant up to 220°C. Cook the way you already cook. The liner takes the mess."
-   img="/img/v15/square-fries.webp" alt="Food cooking in Morphera square liner">
+   img="/img/v15/square-fries.webp" alt="Food cooking in Morphera Home square liner">
    <div className="mt-8 grid grid-cols-2 gap-4">
     {[['220°C','Heat resistant'],['BPA free','Food contact'],['60 mm','Deep wall'],['Reusable','Wash and repeat']].map(([a,b])=>
      <div key={a} className="border-t hairline pt-4"><p className="font-serif text-[30px] text-gold">{a}</p><p className="text-sm font-semibold uppercase tracking-[.12em] text-goldbright">{b}</p></div>)}
@@ -291,7 +322,7 @@ function Home(){
   </Chapter>
 
   <Chapter id="clean" eyebrow="How to use" title="The basket stays clean." copy="Lift the batch out by the handles. Wash the liner with soap and water, or put it in the dishwasher. Dry it. Fold it into a drawer."
-   img="/img/v15/round-hand.webp" alt="Morphera liners folded for storage">
+   img="/img/v15/round-hand.webp" alt="Morphera Home liners folded for storage">
    <ol className="mt-8 space-y-4">
     {[['Place','Flat in the basket, a little space around it.'],['Cook','As usual, up to 220°C.'],['Lift & wash','Handles out. Liner washed. Basket untouched.']].map(([t,d],i)=>
      <li key={t} className="flex gap-5 border-t hairline pt-4"><span className="font-serif text-[28px] leading-none text-goldbright">{i+1}</span><span className="text-lg text-gold"><strong className="font-serif text-[22px] font-normal">{t}. </strong>{d}</span></li>)}
@@ -305,6 +336,7 @@ function Home(){
    <Reveal className="mx-auto mt-12 max-w-3xl"><SizeFinder/></Reveal>
   </section>
 
+  <Measurements />
   <section id="specs" className="border-y hairline bg-milk">
    <div className="mx-auto max-w-6xl scroll-mt-32 px-5 py-20 sm:px-10 lg:py-28">
     <Reveal><p className="eyebrow text-center text-goldbright">Tech specs</p>
@@ -340,12 +372,12 @@ function Home(){
 
   <section id="buy" className="mx-auto max-w-5xl scroll-mt-32 px-5 pb-24 text-center sm:px-10">
    <Reveal>
-    <img src="/img/v15/pair-taupe.webp" alt="Morphera round and square liners" className="mx-auto aspect-[16/8] w-full max-w-3xl rounded-[24px] bg-[#eadfc9] object-cover" loading="lazy"/>
+    <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square liners" className="mx-auto aspect-[16/8] w-full max-w-3xl rounded-[24px] bg-[#eadfc9] object-cover" loading="lazy"/>
     <h2 className="mt-12 font-serif text-[48px] leading-tight text-gold sm:text-7xl"><Letters text="Yours, in three steps." /></h2>
-    <p className="mx-auto mt-5 max-w-[52ch] text-xl leading-relaxed text-gold">Enter delivery details. Pay by UPI QR and enter the UTR number. Submit — your order reaches Morphera on WhatsApp for confirmation. Also available on Amazon.</p>
+    <p className="mx-auto mt-5 max-w-[52ch] text-xl leading-relaxed text-gold">Enter delivery details. Pay by UPI QR and enter the UTR number. Submit — your order reaches Morphera Home on WhatsApp for confirmation. Price ₹999/- for each liner. Also available on Amazon.</p>
     <div className="mt-9 flex flex-wrap justify-center gap-3">
      <a href="/checkout" className="btn btn-gold">Buy now <ArrowRight size={15}/></a>
-     <a href={CONFIG.AMAZON_URL||wa('Hi Morphera Home, please share your Amazon buying link.')} target="_blank" rel="noreferrer" className="btn btn-line">Amazon <ArrowUpRight size={14}/></a>
+     <AmazonButtons />
     </div>
    </Reveal>
   </section>
@@ -353,25 +385,25 @@ function Home(){
   <section id="company" className="border-y hairline bg-milk">
    <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-10 lg:grid-cols-[1.2fr_.8fr] lg:py-20">
     <Reveal><p className="eyebrow text-goldbright">Company</p>
-     <h2 className="mt-4 font-serif text-[40px] leading-tight text-gold sm:text-5xl"><Letters text="Morphera Home, Hyderabad." /></h2>
+     <h2 className="mt-4 font-serif text-[40px] leading-tight text-gold sm:text-5xl"><Letters text="Morphera Home™, Hyderabad." /></h2>
      <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-gold">Premium home and kitchen essentials, operated by TARAPRIME GLOBAL from New Hafeezpet, Miyapur, Hyderabad. Order on WhatsApp after payment, or buy on Amazon.</p>
      <div className="mt-7 flex flex-wrap gap-3">
       <a href="/about" className="btn btn-line">About the company</a>
       <a href={wa('Hi Morphera Home, I have a question about your liners.')} target="_blank" rel="noreferrer" className="btn btn-gold">WhatsApp us <ArrowUpRight size={14}/></a>
      </div></Reveal>
     <Reveal variant="scale"><figure className="img-zoom overflow-hidden rounded-[24px] bg-[#eadfc9]">
-     <img src="/img/v15/pair-hand.webp" alt="Morphera liners held in hand" className="aspect-[4/3] w-full object-cover" loading="lazy"/></figure></Reveal>
+     <img src="/img/v15/pair-hand.webp" alt="Morphera Home liners held in hand" className="aspect-[4/3] w-full object-cover" loading="lazy"/></figure></Reveal>
    </div>
   </section>
  </>
 }
 const faqs: [string,string][] = [
   ['Which size should I buy?','Round basket: Round Liner Ø 220 mm, fits 5L+. Square basket: Square Liner 22 × 23 cm (19 × 19 cm base), fits 5.5L+. Measure the inside first and use the compatibility checker.'],
-  ['What does platinum-cure mean?','Morphera describes the liner as premium platinum-cure, LFGB, 100% food-grade silicone. It is BPA free and heat resistant up to 220°C. Use it only within the stated temperature and follow the care and safety guidance.'],
-  ['Can I order on Amazon?','Yes — Morphera liners are also offered through Amazon. Use the Amazon button; if the buying link is not active yet, WhatsApp Morphera and the team will share the current link.'],
+  ['What does platinum-cure mean?','Morphera Home describes the liner as premium platinum-cure, LFGB, 100% food-grade silicone. It is BPA free and heat resistant up to 220°C. Use it only within the stated temperature and follow the care and safety guidance.'],
+  ['Can I order on Amazon?','Yes — two Amazon listings are linked from the product and buy sections. Open each listing and confirm the round or square shape on Amazon before ordering.'],
   ['Will masala or turmeric stain it?','Strong spices and turmeric can leave colour or odour on silicone over time. Wash promptly after cooking, avoid sharp scrubbers, and dry fully. A light colour change does not by itself mean the liner has stopped working; stop using it if it is cut, torn or damaged.'],
-  ['Do you take bulk or business orders?','Yes. For bulk, reseller or business enquiries, contact the operator TARAPRIME GLOBAL at taraprimeglobal@gmail.com or WhatsApp Morphera with quantity, city and GST details if a GST invoice is needed. Pricing and invoice details are confirmed before payment.'],
-  ['How does ordering work?','Buy now: delivery details, UPI QR payment, UTR number, submit to WhatsApp. Morphera confirms the order after payment verification.'],
+  ['Do you take bulk or business orders?','Yes. For bulk, reseller or business enquiries, contact the operator TARAPRIME GLOBAL at taraprimeglobal@gmail.com or WhatsApp Morphera Home with quantity, city and GST details if a GST invoice is needed. Pricing and invoice details are confirmed before payment.'],
+  ['How does ordering work?','Buy now: delivery details, UPI QR payment, UTR number, submit to WhatsApp. Morphera Home confirms the order after payment verification.'],
 ]
 function Faqs({items=faqs}:{items?:[string,string][]}) {
   return <div className="text-left">{items.map(([q,a])=>
@@ -408,10 +440,10 @@ function ProductPage({ p }: { p: P }) {
           <h1 className="mt-4 font-serif text-[52px] leading-[1.05] tracking-[.02em] text-gold sm:text-6xl"><Letters text={p.name} /></h1>
           <p className="mt-4 font-serif text-[28px] text-goldbright">{p.size} · 60 mm deep</p>
           <p className="mt-6 max-w-lg text-xl leading-relaxed text-gold">{p.desc} 100% food-grade, BPA free and reusable — made to protect your air fryer basket.</p>
-          <p className="mt-6 text-xl font-bold text-gold">{priceText(p)}</p>
+          <p className="mt-6 font-serif text-[34px] leading-none text-gold">Price: {priceText(p)}</p><p className="mt-3 text-lg text-gold">{p.oneLiner}</p>
           <div className="mt-7"><BuyButtons p={p} /></div>
           <p className="mt-5 flex gap-2.5 leading-relaxed text-gold"><MessageCircle className="mt-0.5 shrink-0 text-goldbright" size={19} />
-            Buy now: enter delivery details, pay by UPI QR, enter the UTR number — your order reaches Morphera on WhatsApp.</p>
+            Buy now: enter delivery details, pay by UPI QR, enter the UTR number — your order reaches Morphera Home on WhatsApp.</p>
           <dl className="mt-10 divide-y divide-[rgba(122,96,58,.34)] border-y hairline">
             {specs.map(([k, v]) => <div key={k} className="flex justify-between gap-6 py-3.5">
               <dt className="text-[12px] font-bold uppercase tracking-[.18em] text-goldbright">{k}</dt>
@@ -451,7 +483,7 @@ function Checkout() {
   const [tried, setTried] = useState(false); const [utrTried, setUtrTried] = useState(false)
   const p = products.find(x => x.slug === slug)!; const total = p.price ? p.price * qty : null
   const upiLink = useMemo(() => upiReady()
-    ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera ' + p.name + ' x' + qty)}`
+    ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.UPI_PAYEE_NAME)}&cu=INR${total ? `&am=${total}` : ''}&tn=${encodeURIComponent('Morphera Home ' + p.name + ' x' + qty)}`
     : 'Morphera Home — UPI ID pending. Please confirm payment on WhatsApp.', [p, qty, total])
   useEffect(() => { QRCode.toDataURL(upiLink, { width: 520, margin: 2, color: { dark: '#000000', light: '#ffffff' } }).then(setQr).catch(() => setQr('')) }, [upiLink])
   const set = (k: string, v: string) => setF({ ...f, [k]: v })
@@ -466,7 +498,7 @@ function Checkout() {
   const next = () => { setTried(true); if (!Object.keys(errors).length) { setStep(2); scrollTo(0, 0) } }
   const submit = () => {
     setUtrTried(true); if (!utrOk) return
-    const msg = `New Morphera order\n\nProduct: ${p.name} (${p.size}, ${p.fit})\nQuantity: ${qty}\n${total ? `Amount paid: ₹${total}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity: ${f.city}\nState: ${f.state}\nPIN: ${f.pin}${f.note ? `\nNote: ${f.note}` : ''}\n\nPlease confirm my order.`
+    const msg = `New Morphera Home order\n\nProduct: ${p.name} (${p.size}, ${p.fit})\nQuantity: ${qty}\n${total ? `Amount paid: ${inr(total)}\n` : ''}UTR number: ${utr.trim()}\n\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nCity: ${f.city}\nState: ${f.state}\nPIN: ${f.pin}${f.note ? `\nNote: ${f.note}` : ''}\n\nPlease confirm my order.`
     window.open(wa(msg), '_blank'); setStep(3); scrollTo(0, 0)
   }
   const field = (k: string) => `mt-1.5 w-full rounded-[10px] border bg-cream px-4 py-3.5 text-lg text-gold outline-none transition placeholder:text-gold/40 focus:border-goldbright focus:ring-2 focus:ring-goldbg/60 ${tried && errors[k] ? 'border-red-700' : 'hairline'}`
@@ -475,7 +507,7 @@ function Checkout() {
     ? <span role="alert" className="mt-1.5 block text-sm font-bold text-red-800">{errors[k]}</span> : null
   const steps = ['Your details', 'Pay by UPI QR', 'UTR & submit']
   return <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 lg:py-16">
-    <p className="eyebrow text-goldbright">Morphera Home · Secure order</p>
+    <p className="eyebrow text-goldbright">Morphera Home™ · Secure order</p>
     <h1 className="mt-4 font-serif text-[48px] leading-tight text-gold sm:text-6xl"><Letters text="Checkout" /></h1>
     <p className="mt-3 max-w-xl text-lg text-gold">Three steps: your details, pay by UPI QR, then send the UTR on WhatsApp. We confirm every order in chat.</p>
     <ol className="mt-9 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Checkout progress">
@@ -495,7 +527,7 @@ function Checkout() {
               <span className="block bg-[#eadfc9]"><img src={x.img} alt="" className="aspect-[4/3] w-full object-contain p-3" /></span>
               <span className="block p-3.5">
                 <span className="flex items-center justify-between gap-2 font-serif text-xl text-gold">{x.name}{slug === x.slug && <span className="grid h-6 w-6 place-items-center rounded-full bg-goldbg text-black"><Check size={14} /></span>}</span>
-                <span className="mt-1 block text-sm text-gold/80">{x.size} · {x.fit}</span>
+                <span className="mt-1 block text-sm leading-snug text-gold/80">{x.oneLiner}</span>
                 <span className="mt-1 block text-sm font-bold text-gold">{priceText(x)}</span>
               </span></button>)}
           </div>
@@ -532,8 +564,8 @@ function Checkout() {
             <p className="text-gold"><strong>{f.name}</strong> · {f.phone}<br /><span className="text-sm">{f.address}, {f.city}, {f.state} {f.pin}</span></p>
             <button onClick={() => setStep(1)} className="font-bold text-gold underline underline-offset-4">Edit details</button>
           </div>
-          <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>₹{total}</strong>.</> : ' Confirm the amount on WhatsApp before paying.'}</p>
-          {!upiReady() && <p role="alert" className="mt-5 rounded-[12px] bg-black px-5 py-4 text-center font-bold leading-relaxed text-goldbg">UPI ID pending from company — do not pay yet. Confirm payment on WhatsApp first; the QR activates once Morphera shares its UPI ID.</p>}
+          <p className="mt-6 text-lg leading-relaxed text-gold">Scan with any UPI app — GPay, PhonePe, Paytm.{total ? <> Amount to pay: <strong>{inr(total)}</strong> ({priceText(p)} × {qty}).</> : ' Confirm the amount on WhatsApp before paying.'}</p>
+          {!upiReady() && <p role="alert" className="mt-5 rounded-[12px] bg-black px-5 py-4 text-center font-bold leading-relaxed text-goldbg">UPI ID pending from company — do not pay yet. Confirm payment on WhatsApp first; the QR activates once Morphera Home shares its UPI ID.</p>}
           <div className="relative mx-auto mt-8 w-fit rounded-[18px] border-2 border-goldbright/60 bg-white p-5 shadow-[0_20px_50px_rgba(90,64,20,.18)]">
             {qr && <img src={qr} alt={upiReady() ? 'UPI payment QR code' : 'Placeholder QR — UPI ID pending'} className={`h-64 w-64 ${upiReady() ? '' : 'opacity-30 blur-[1px]'}`} />}
             {!upiReady() && <p className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-[10px] bg-goldbg px-3 py-3 text-center font-bold text-black">QR not active yet</p>}
@@ -543,7 +575,7 @@ function Checkout() {
                 <p className="text-gold">UPI ID: <strong>{CONFIG.UPI_ID}</strong> · {CONFIG.UPI_PAYEE_NAME}</p>
                 <a href={upiLink} className="btn btn-line mx-auto mt-4 flex w-fit">Open UPI app to pay</a>
               </div>
-            : <a href={wa(`Hi Morphera, I want to order ${p.name} x${qty}. Please confirm the amount and payment details.`)} target="_blank" rel="noreferrer" className="btn btn-gold mx-auto mt-6 flex w-fit"><MessageCircle size={17} /> Confirm amount on WhatsApp</a>}
+            : <a href={wa(`Hi Morphera Home, I want to order ${p.name} x${qty}. Please confirm the amount and payment details.`)} target="_blank" rel="noreferrer" className="btn btn-gold mx-auto mt-6 flex w-fit"><MessageCircle size={17} /> Confirm payment on WhatsApp</a>}
           <div className="mt-10 border-t hairline pt-8">
             <label className={label}>UTR / reference number after payment
               <input className={`${field('utr')} tracking-[.18em] ${utrTried && !utrOk ? '!border-red-700' : ''} ${utrOk ? '!border-green-700' : ''}`}
@@ -558,7 +590,7 @@ function Checkout() {
         {step === 3 && <div className="py-8 text-center">
           <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-goldbg text-black shadow-lg"><Check size={38} /></span>
           <h2 className="mt-6 font-serif text-5xl text-gold">Order sent to WhatsApp</h2>
-          <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gold">Press send in WhatsApp if the message is not sent yet. Morphera will verify your UTR and confirm dispatch in chat.</p>
+          <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gold">Press send in WhatsApp if the message is not sent yet. Morphera Home will verify your UTR and confirm dispatch in chat.</p>
           <dl className="mx-auto mt-7 max-w-sm space-y-2 rounded-[14px] border hairline bg-cream p-5 text-left text-gold">
             <div className="flex justify-between"><dt>Product</dt><dd className="font-bold">{p.name} × {qty}</dd></div>
             <div className="flex justify-between"><dt>UTR</dt><dd className="font-bold tracking-wider">{utr}</dd></div>
@@ -574,16 +606,17 @@ function Checkout() {
             <img src={p.img} alt={p.name} className="h-full w-full object-contain p-2.5 lg:p-4" /></div>
           <dl className="min-w-0 flex-1 text-gold lg:mt-5">
             <div><dt className="font-serif text-xl leading-tight min-[380px]:text-[22px]">{p.name}</dt>
-              <dd className="mt-1 text-sm leading-snug min-[380px]:text-[15px] opacity-90">{p.size} · 60 mm deep<br />{p.fit}</dd></div>
-            <div className="mt-3 flex items-baseline justify-between gap-4"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
-            <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t hairline pt-3 text-base min-[380px]:text-lg"><dt>Amount</dt><dd className="whitespace-nowrap font-bold">{total ? `₹${total}` : 'On WhatsApp'}</dd></div>
+              <dd className="mt-1 text-sm leading-snug min-[380px]:text-[15px] opacity-90">{p.oneLiner}</dd></div>
+            <div className="mt-3 flex items-baseline justify-between gap-4"><dt>Price</dt><dd className="font-bold">{priceText(p)}</dd></div>
+            <div className="mt-2 flex items-baseline justify-between gap-4"><dt>Quantity</dt><dd className="font-bold">{qty}</dd></div>
+            <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t hairline pt-3 text-base min-[380px]:text-lg"><dt>Amount</dt><dd className="whitespace-nowrap font-bold">{total ? inr(total) : 'On WhatsApp'}</dd></div>
           </dl>
         </div>
         {!total && <p className="mt-3 rounded-[10px] bg-cream px-3.5 py-2.5 text-sm font-bold text-gold">Price is confirmed on WhatsApp before you pay — no hidden amount.</p>}
         <ul className="mt-5 space-y-2.5 border-t hairline pt-5 text-gold">
           <li className="flex gap-2.5"><BadgeCheck className="mt-0.5 shrink-0 text-goldbright" size={19} /> 100% food-grade platinum-cure silicone</li>
           <li className="flex gap-2.5"><Flame className="mt-0.5 shrink-0 text-goldbright" size={19} /> Heat resistant up to 220°C · BPA free</li>
-          <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 shrink-0 text-goldbright" size={19} /> Details go only to Morphera on WhatsApp. Nothing is stored on this website.</li>
+          <li className="flex gap-2.5"><ShieldCheck className="mt-0.5 shrink-0 text-goldbright" size={19} /> Details go only to Morphera Home on WhatsApp. Nothing is stored on this website.</li>
         </ul>
       </aside>
     </div>
@@ -592,7 +625,7 @@ function Checkout() {
 
 function Head({ t, s }: { t: string; s: string }) {
   return <div className="mx-auto max-w-3xl px-4 pt-16 text-center sm:px-10 lg:pt-24">
-    <p className="eyebrow text-goldbright">Morphera Home</p>
+    <p className="eyebrow text-goldbright">Morphera Home™</p>
     <h1 className="mt-5 font-serif text-[44px] leading-[1.1] tracking-[.02em] text-gold sm:text-6xl"><Letters text={t} /></h1>
     <p className="mt-4 text-xl leading-relaxed text-gold">{s}</p>
   </div>
@@ -647,7 +680,7 @@ function How() {
           {[['Before first use','Wash with warm water and mild soap, rinse and dry fully. Check the liner sits flat with a small gap for hot-air circulation.'],
             ['While cooking','Use up to 220°C. Keep handles clear of the heating element, do not overfill, and lift with oven gloves — silicone and food will be hot.'],
             ['Cleaning','Wash promptly after masala-heavy food. Use a soft sponge or dishwasher; avoid knives, metal scrubbers and harsh abrasives that can cut the surface.'],
-            ['Storage & replacement','Dry fully before folding. Store away from sharp edges. Stop using the liner if it is cut, torn, warped or damaged, and ask Morphera on WhatsApp if unsure.']].map(([t,d])=>
+            ['Storage & replacement','Dry fully before folding. Store away from sharp edges. Stop using the liner if it is cut, torn, warped or damaged, and ask Morphera Home on WhatsApp if unsure.']].map(([t,d])=>
             <div key={t} className="border-t hairline pt-5"><h3 className="font-serif text-[26px] text-gold">{t}</h3><p className="mt-2 text-lg leading-relaxed text-gold">{d}</p></div>)}
         </div>
       </div></Reveal>
@@ -676,7 +709,7 @@ function About() {
   return <><Head t="Company details" s="Morphera Home provides premium home & kitchen essentials from Hyderabad." />
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-8 lg:py-20">
       <Reveal><div className="img-zoom mb-12 overflow-hidden rounded-[12px] border hairline bg-[#eadfc9]">
-        <img src="/img/v15/pair-taupe.webp" alt="Morphera round and square silicone liners" className="aspect-[16/9] w-full object-contain p-6" loading="lazy" />
+        <img src="/img/v15/pair-taupe.webp" alt="Morphera Home round and square silicone liners" className="aspect-[16/9] w-full object-contain p-6" loading="lazy" />
       </div></Reveal>
       <div className="mb-12 grid gap-4 sm:grid-cols-3">
         {[['/img/v15/round-wings.webp', 'Round liner with food'], ['/img/v15/square-fries.webp', 'Square liner with food'], ['/img/v15/closeup-white.webp', 'Liner handles and depth']].map(([src, alt]) =>
@@ -700,8 +733,8 @@ function Contact() {
   return <><Head t="Contact" s="Orders and questions are handled on WhatsApp — no call option." />
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-8 lg:py-20">
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
-        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/round-wings.webp" alt="Morphera round liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
-        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/square-fries.webp" alt="Morphera square liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
+        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/round-wings.webp" alt="Morphera Home round liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
+        <figure className="img-zoom overflow-hidden rounded-[12px] bg-[#eadfc9]"><img src="/img/v15/square-fries.webp" alt="Morphera Home square liner with cooked food" className="aspect-[16/9] w-full object-cover" loading="lazy" /></figure>
       </div>
       <CompanyTable rows={company.slice(1, 9)} />
       <div className="mt-10 flex flex-wrap gap-3">
@@ -712,25 +745,25 @@ function Contact() {
     </section></>
 }
 const policies: Record<string,{title:string;intro:string;sections:[string,string][]}> = {
-  '/shipping-policy': {title:'Shipping policy',intro:'How Morphera orders are confirmed and dispatched.',sections:[
+  '/shipping-policy': {title:'Shipping policy',intro:'How Morphera Home orders are confirmed and dispatched.',sections:[
     ['Order confirmation','Website orders are confirmed on WhatsApp after delivery details and UPI payment/UTR are verified. Please check the product, quantity, address and phone number in the confirmation message.'],
     ['Dispatch & delivery','Dispatch timing, courier and delivery estimate are confirmed for your PIN code before dispatch. Delivery times can vary by location and courier conditions.'],
-    ['Address problems','If the address or phone number is wrong, tell Morphera on WhatsApp immediately. Changes may not be possible after dispatch.'],
-    ['Damaged or wrong item','Message Morphera on WhatsApp promptly after delivery with photos of the outer package and product so the team can check and help.']]},
+    ['Address problems','If the address or phone number is wrong, tell Morphera Home on WhatsApp immediately. Changes may not be possible after dispatch.'],
+    ['Damaged or wrong item','Message Morphera Home on WhatsApp promptly after delivery with photos of the outer package and product so the team can check and help.']]},
   '/returns-policy': {title:'Returns policy',intro:'What to do if something is wrong with your order.',sections:[
-    ['Wrong or damaged item','Contact Morphera on WhatsApp promptly with your order details and clear photos. The team will verify the issue and confirm the next step.'],
-    ['Size issues','Please measure your basket inside before ordering and use the compatibility checker. If the size is wrong, contact Morphera before using the liner; return eligibility is confirmed in chat.'],
-    ['Condition','Keep the product and packaging until Morphera confirms how to proceed. Used or damaged items may not be eligible unless the issue is a product defect.'],
+    ['Wrong or damaged item','Contact Morphera Home on WhatsApp promptly with your order details and clear photos. The team will verify the issue and confirm the next step.'],
+    ['Size issues','Please measure your basket inside before ordering and use the compatibility checker. If the size is wrong, contact Morphera Home before using the liner; return eligibility is confirmed in chat.'],
+    ['Condition','Keep the product and packaging until Morphera Home confirms how to proceed. Used or damaged items may not be eligible unless the issue is a product defect.'],
     ['Refunds','Approved refunds are processed to the original payment method after verification. Timing depends on the payment provider and bank.']]},
-  '/cancellation-policy': {title:'Cancellation policy',intro:'Cancelling or changing a Morphera order.',sections:[
-    ['Before dispatch','Message Morphera on WhatsApp as soon as possible. Orders can normally be changed or cancelled before dispatch.'],
-    ['After dispatch','Once an order has been dispatched, cancellation may not be possible. Contact Morphera and the team will explain the available options.'],
+  '/cancellation-policy': {title:'Cancellation policy',intro:'Cancelling or changing a Morphera Home order.',sections:[
+    ['Before dispatch','Message Morphera Home on WhatsApp as soon as possible. Orders can normally be changed or cancelled before dispatch.'],
+    ['After dispatch','Once an order has been dispatched, cancellation may not be possible. Contact Morphera Home and the team will explain the available options.'],
     ['Refunds','Approved cancellations are refunded to the original payment method after verification. Any non-recoverable charges, if applicable, will be explained before confirmation.']]},
-  '/privacy-policy': {title:'Privacy policy',intro:'What information Morphera uses to fulfil orders.',sections:[
+  '/privacy-policy': {title:'Privacy policy',intro:'What information Morphera Home uses to fulfil orders.',sections:[
     ['Information you share','Checkout asks for name, phone, delivery address and order details. Submitting opens WhatsApp with those details; this website does not store your checkout form.'],
     ['How it is used','Your details are used to verify payment, confirm and deliver the order, and respond to support or bulk enquiries.'],
-    ['Sharing','Details may be shared only where needed for delivery, payment verification or legal compliance. Morphera does not sell customer contact details.'],
-    ['Your choices','You can ask Morphera on WhatsApp or by email to correct your details or stop non-essential messages.']]},
+    ['Sharing','Details may be shared only where needed for delivery, payment verification or legal compliance. Morphera Home does not sell customer contact details.'],
+    ['Your choices','You can ask Morphera Home on WhatsApp or by email to correct your details or stop non-essential messages.']]},
   '/terms': {title:'Terms of use',intro:'Basic terms for ordering from Morphera Home.',sections:[
     ['Product & fit','Check basket shape, inside measurements and capacity before ordering. Product colour and appearance may vary slightly by screen and lighting.'],
     ['Prices & payment','Prices, offers, delivery charges and Amazon availability can change. The amount confirmed on WhatsApp or shown on Amazon at payment applies.'],
@@ -744,7 +777,7 @@ function PolicyPage({path}:{path:string}) {
       {policy.sections.map(([t,d])=><Reveal key={t}><div className="border-t hairline py-7">
         <h2 className="font-serif text-[30px] text-gold">{t}</h2>
         <p className="mt-2 text-lg leading-relaxed text-gold">{d}</p></div></Reveal>)}
-      <p className="mt-8 text-gold">Questions? WhatsApp Morphera at +91 90598 78774 or email <a className="underline decoration-goldbright underline-offset-4" href="mailto:support.morpherahome@gmail.com">support.morpherahome@gmail.com</a>.</p>
+      <p className="mt-8 text-gold">Questions? WhatsApp Morphera Home at +91 90598 78774 or email <a className="underline decoration-goldbright underline-offset-4" href="mailto:support.morpherahome@gmail.com">support.morpherahome@gmail.com</a>.</p>
     </section></>
 }
 function Footer({ path = '' }: { path?: string }) {
@@ -769,7 +802,7 @@ function Footer({ path = '' }: { path?: string }) {
       {col('Shop', [['Round Liner', '/products/round-liner'], ['Square Liner', '/products/square-liner'], ['All products', '/products'], ['Checkout', '/checkout'], ['How to use', '/how-to-use']])}
       {col('Company', [['About', '/about'], ['Contact', '/contact'], ['Instagram', 'https://www.instagram.com/morphera.home'], ['www.morpherahome.in', 'https://www.morpherahome.in']])}
       <div><p className="footer-head">Support</p>
-        <p className="footer-contact">Morphera Home<br />Operated by TARAPRIME GLOBAL<br />New Hafeezpet, Miyapur, Hyderabad</p>
+        <p className="footer-contact">Morphera Home<sup>TM</sup><br />Operated by TARAPRIME GLOBAL<br />New Hafeezpet, Miyapur, Hyderabad</p>
         <a className="footer-link" href="mailto:support.morpherahome@gmail.com">support.morpherahome@gmail.com</a>
         <a className="footer-link" href={wa('Hi Morphera Home, I have a question about your liners.')} target="_blank" rel="noreferrer">WhatsApp +91 90598 78774</a>
         <p className="footer-note">Bulk / GST orders: taraprimeglobal@gmail.com</p></div>
@@ -782,7 +815,7 @@ function Footer({ path = '' }: { path?: string }) {
     </div>
     <div className="footer-bottom">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm font-medium sm:px-10">
-        <span>© 2026 Morphera Home · Premium Home &amp; Kitchen Essentials</span>
+        <span>© 2026 Morphera Home<sup>TM</sup> · Premium Premium Home &amp; Kitchen Essentials</span>
         <span>Website by <strong>StaffArc</strong></span>
       </div>
     </div>
@@ -812,9 +845,9 @@ function Loader() {
     <div className="loader-inner">
       <span className="loader-ring"><img src="/img/logo-mark-gold.png" alt="" /></span>
       <span className="loader-word font-serif" aria-hidden="true">
-        {[...'MORPHERA'].map((ch, i) => <span key={i} className="loader-letter" style={{ '--i': i } as React.CSSProperties}>{ch}</span>)}
+        {[...'MORPHERA HOME'].map((ch, i) => <span key={i} className="loader-letter" style={{ '--i': i } as React.CSSProperties}>{ch}</span>)}
       </span>
-      <span className="loader-sub">Home &amp; Kitchen Essentials</span>
+      <span className="loader-sub">Premium Home &amp; Kitchen Essentials</span>
       <span className="loader-line" aria-hidden="true"><i /></span>
     </div>
   </div>
