@@ -827,7 +827,7 @@ function Footer({ path = '' }: { path?: string }) {
     <div className="footer-bottom">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm font-medium sm:px-10">
         <span>© 2026 Morphera Home<sup>TM</sup> · Premium Premium Home &amp; Kitchen Essentials</span>
-        <span>Website by <strong>StaffArc</strong></span>
+        <a href="https://www.webmark.co.in" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2">Designed &amp; Developed by <img src="https://webmark.co.in/WEBMARK-01.png" alt="WebMark" className="h-6 w-6 object-contain" /> <strong>WebMark</strong></a>
       </div>
     </div>
     {path !== '/checkout' && <div className="fixed right-3 bottom-3 z-50 sm:hidden">
