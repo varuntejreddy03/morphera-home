@@ -104,19 +104,16 @@ function Header({ path }: { path: string }) {
   </>
 }
 
-function AmazonButtons({ className = '' }: { className?: string }) {
-  return <>
-    <a href={CONFIG.AMAZON_ROUND_URL} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>Round on Amazon <ArrowUpRight size={14} /></a>
-    <a href={CONFIG.AMAZON_SQUARE_URL} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>Square on Amazon <ArrowUpRight size={14} /></a>
-  </>
+function AmazonButton({ p, className = '' }: { p: P; className?: string }) {
+  const isRound = p.slug === 'round-liner'
+  return <a href={isRound ? CONFIG.AMAZON_ROUND_URL : CONFIG.AMAZON_SQUARE_URL} target="_blank" rel="noreferrer" className={`btn btn-line ${className}`}>{isRound ? 'Round' : 'Square'} on Amazon <ArrowUpRight size={14} /></a>
 }
 function BuyButtons({ p, compact = false }: { p: P; compact?: boolean }) {
   return <div>
     <div className="flex flex-wrap gap-2 sm:gap-3">
       <a href={`/checkout?product=${p.slug}`} className="btn btn-gold">Buy now · {priceText(p)} <ArrowRight size={15} /></a>
-      <AmazonButtons />
+      <AmazonButton p={p} />
     </div>
-    <p className="mt-2 text-[13px] leading-relaxed text-gold/80">On Amazon: use “Round on Amazon” for the round liner and “Square on Amazon” for the square liner.</p>
   </div>
 }
 
@@ -383,7 +380,6 @@ function Home(){
     <p className="mx-auto mt-5 max-w-[52ch] text-xl leading-relaxed text-gold">Enter delivery details. Pay by UPI QR and enter the UTR number. Submit — your order reaches Morphera Home on WhatsApp for confirmation. Price ₹999/- for each liner. Also available on Amazon.</p>
     <div className="mt-9 flex flex-wrap justify-center gap-3">
      <a href="/checkout" className="btn btn-gold">Buy now <ArrowRight size={15}/></a>
-     <AmazonButtons />
     </div>
    </Reveal>
   </section>
@@ -406,7 +402,7 @@ function Home(){
 const faqs: [string,string][] = [
   ['Which size should I buy?','Round basket: Round Liner Ø 220 mm, fits 5L+. Square basket: Square Liner 22 × 23 cm (19 × 19 cm base), fits 5.5L+. Measure the inside first and use the compatibility checker.'],
   ['What does platinum-cure mean?','Morphera Home describes the liner as premium platinum-cure, LFGB, 100% food-grade silicone. It is BPA free and heat resistant up to 220°C. Use it only within the stated temperature and follow the care and safety guidance.'],
-  ['Can I order on Amazon?','Yes — use the “Round on Amazon” button for the round liner and the “Square on Amazon” button for the square liner, linked from the product and buy sections.'],
+  ['Can I order on Amazon?','Yes — each liner’s product card and page links to its own Amazon listing.'],
   ['Will masala or turmeric stain it?','Strong spices and turmeric can leave colour or odour on silicone over time. Wash promptly after cooking, avoid sharp scrubbers, and dry fully. A light colour change does not by itself mean the liner has stopped working; stop using it if it is cut, torn or damaged.'],
   ['Do you take bulk or business orders?','Yes. For bulk, reseller or business enquiries, contact the operator TARAPRIME GLOBAL at taraprimeglobal@gmail.com or WhatsApp Morphera Home with quantity, city and GST details if a GST invoice is needed. Pricing and invoice details are confirmed before payment.'],
   ['How does ordering work?','Buy now: delivery details, UPI QR payment, UTR number, submit to WhatsApp. Morphera Home confirms the order after payment verification.'],
